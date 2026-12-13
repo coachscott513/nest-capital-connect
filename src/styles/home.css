@@ -110,6 +110,7 @@ html.nest-public-dark .cdn-home {
 .hp-calc-result dd { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
 .hp-calc-flow dt, .hp-calc-flow dd { color: hsl(var(--hp-ok)); font-weight: 700; }
 .hp-calc-flow[data-negative='true'] :is(dt, dd) { color: hsl(var(--hp-danger)); }
+.hp-calc-prompt dd { max-width: 16rem; color: hsl(var(--hp-muted)); font-weight: 500; }
 .hp-calc-note { margin-top: 14px; color: hsl(var(--hp-muted)); font-size: 0.875rem; line-height: 1.5; }
 
 .hp-spotlight { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }

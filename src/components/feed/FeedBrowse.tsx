@@ -1,4 +1,4 @@
-import { useSearchParams, Link } from 'react-router-dom';
+import { useSearchParams, useLocation, Link } from 'react-router-dom';
 import { useState } from 'react';
 import { Bookmark, ChevronDown, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -19,7 +19,7 @@ import FeaturedPhotoListings from './FeaturedPhotoListings';
 const plain=(e:React.MouseEvent)=>!(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button!==0);
 
 export default function FeedBrowse({edition,towns,saved,savedOnly,onSavedOnly,onSave,version}:{edition:FeedEdition;towns:{slug:string;name:string}[];saved:FeedRow[];savedOnly:boolean;onSavedOnly:()=>void;onSave:(row:FeedRow)=>void;version:FeedRow[]}) {
-  const [params,setParams]=useSearchParams();const {town,category,view,search,cat}=readBrowseState(params);const [moreOpen,setMoreOpen]=useState(false);
+  const {pathname}=useLocation();const [params,setParams]=useSearchParams();const {town,category,view,search,cat}=readBrowseState(params);const [moreOpen,setMoreOpen]=useState(false);
   const change=(values:Record<string,string>,replace=false)=>setParams(updateBrowseState(params,values),{replace,preventScrollReset:true});
   const active=!savedOnly; const key=snapshotKey(version);
   const browseSource:InventorySource|null=view!=='browse' ? null : category==='property' ? 'homes' : category==='rentals' ? 'rentals' : category==='events' ? 'events' : ['local_news','finance'].includes(category) ? 'news' : null;
@@ -41,7 +41,7 @@ export default function FeedBrowse({edition,towns,saved,savedOnly,onSavedOnly,on
   const contextLabel=activeLink?.label || (category==='all' ? (view==='latest' ? 'Latest updates' : 'Choose a category') : {property:'Homes',rentals:'Rentals',business:'Local businesses',events:'Events',local_news:'Local news',finance:'Finance updates',sales:'Sales',price_changes:'Price changes'}[category]);
   const render=(row:FeedRow)=>{
     const id=row.category==='rentals' ? row.id.replace(/^rental:/,'') : '';
-    const display=validRentalId(id) ? {...row,href:rentalInPlaceHref(params.toString(),id)} : row;
+    const display=validRentalId(id) ? {...row,href:rentalInPlaceHref(params.toString(),id,pathname)} : row;
     return <FeedLine key={row.id} row={display} saved={saved.some(r=>r.id===row.id)} onSave={()=>onSave(row)}/>;
   };
   const pager=(source:string,label:string,start:number,shown:number,total:number|null,hasNext:boolean)=>{

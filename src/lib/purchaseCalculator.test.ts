@@ -42,3 +42,13 @@ describe('purchase calculator', () => {
     expect(parseAmount('$350,000', { label: 'Price', min: 1000, max: 100000000 }).value).toBe(350000);
   });
 });
+
+describe('multifamily rent entry', () => {
+  const base = { price: 350000, downPct: 20, ratePct: 7, termYears: 30, annualTaxes: 8400, annualInsurance: 1500 };
+  it('shows no cash flow until rent is supplied', () => {
+    expect(calculatePurchase(base).cashFlow).toBeUndefined();
+  });
+  it('treats an explicit zero rent as a valid entry', () => {
+    expect(Math.round(calculatePurchase({ ...base, monthlyRent: 0 }).cashFlow!)).toBe(-2688);
+  });
+});

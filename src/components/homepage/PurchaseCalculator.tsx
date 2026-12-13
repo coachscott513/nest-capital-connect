@@ -17,7 +17,7 @@ const BASE_FIELDS: FieldDef[] = [
   { key: 'annualTaxes', label: 'Annual school & property taxes', min: 0, max: 1000000, prefix: '$', hint: 'Combined school, town/city and county bills.' },
   { key: 'annualInsurance', label: 'Annual insurance', min: 0, max: 250000, prefix: '$' },
 ];
-const RENT_FIELD: FieldDef = { key: 'monthlyRent', label: 'Total monthly rent', min: 0, max: 1000000, prefix: '$', hint: 'All units combined.' };
+const RENT_FIELD: FieldDef = { key: 'monthlyRent', label: 'Total monthly rent', min: 0, max: 1000000, prefix: '$', optional: true, hint: 'All units combined. Enter it to see cash flow; 0 is allowed.' };
 const HOA_FIELD: FieldDef = { key: 'monthlyHoa', label: 'Monthly HOA', min: 0, max: 50000, prefix: '$', optional: true, hint: 'Optional.' };
 
 interface TabDef {
@@ -37,7 +37,7 @@ const TABS: TabDef[] = [
   },
   {
     kind: 'multi', label: '2–4 Unit Multifamily', fields: [...BASE_FIELDS, RENT_FIELD], terms: [30, 20, 15],
-    defaults: { price: '350,000', downPct: '20', ratePct: '7', annualTaxes: '8,400', annualInsurance: '1,500', monthlyRent: '3,200', term: '30' },
+    defaults: { price: '350,000', downPct: '20', ratePct: '7', annualTaxes: '8,400', annualInsurance: '1,500', monthlyRent: '', term: '30' },
     note: 'Cash flow is combined rent minus principal, interest, taxes and insurance. It excludes repairs, vacancy, owner-paid utilities, water and sewer, management, capital reserves and closing costs.',
   },
   {
@@ -85,12 +85,13 @@ export default function PurchaseCalculator() {
   const parsed = Object.fromEntries(tab.fields.map(f => [f.key, parseAmount(state[f.key] ?? '', f)])) as Record<FieldKey, { value?: number; error?: string }>;
   const valid = tab.fields.every(f => parsed[f.key].error === undefined);
   const termYears = Number(state.term);
+  const rentEntered = tab.kind === 'multi' && (state.monthlyRent ?? '').trim() !== '';
   const result = valid
     ? calculatePurchase({
         price: parsed.price.value!, downPct: parsed.downPct.value!, ratePct: parsed.ratePct.value!, termYears,
         annualTaxes: parsed.annualTaxes.value!, annualInsurance: parsed.annualInsurance.value!,
         monthlyHoa: tab.kind === 'condo' ? parsed.monthlyHoa.value : undefined,
-        monthlyRent: tab.kind === 'multi' ? parsed.monthlyRent.value : undefined,
+        monthlyRent: rentEntered ? parsed.monthlyRent.value : undefined,
       })
     : null;
   const show = (n: number | undefined) => (result && n !== undefined ? money(n) : '—');
@@ -146,12 +147,15 @@ export default function PurchaseCalculator() {
             <div><dt>Taxes</dt><dd>{show(result?.monthlyTaxes)}</dd></div>
             <div><dt>Insurance</dt><dd>{show(result?.monthlyInsurance)}</dd></div>
             {tab.kind === 'condo' && <div><dt>HOA</dt><dd>{show(result?.monthlyHoa)}</dd></div>}
-            {tab.kind === 'multi' && <div><dt>Total monthly rent</dt><dd>{show(parsed.monthlyRent.value)}</dd></div>}
-            {tab.kind === 'multi' && (
+            {tab.kind === 'multi' && <div><dt>Total monthly rent</dt><dd>{rentEntered ? show(parsed.monthlyRent.value) : '—'}</dd></div>}
+            {tab.kind === 'multi' && rentEntered && (
               <div className="hp-calc-flow" data-negative={result && result.cashFlow! < 0 ? 'true' : undefined}>
                 <dt>Monthly cash flow</dt>
                 <dd>{result ? `${result.cashFlow! < 0 ? '−' : ''}${money(Math.abs(result.cashFlow!))}` : '—'}</dd>
               </div>
+            )}
+            {tab.kind === 'multi' && !rentEntered && (
+              <div className="hp-calc-prompt"><dt>Monthly cash flow</dt><dd>Enter total monthly rent to see cash flow.</dd></div>
             )}
           </dl>
           <p className="hp-calc-note">{tab.note}</p>

@@ -37,3 +37,9 @@ describe('safe rental and town links',()=>{
   expect(href.toString()).toBe('view=browse&type=business&search=coffee&town=delmar');
  });
 });
+it('keeps rental detail links on the legacy route that shows the feed', () => {
+  const id='11111111-1111-4111-8111-111111111111';
+  expect(rentalInPlaceHref('town=delmar',id,'/about')).toBe(`/about?town=delmar&rental=${id}`);
+  expect(rentalInPlaceHref('',id)).toBe(`/?rental=${id}`);
+  expect(rentalInPlaceHref('',id,'//evil.example')).toBe(`/?rental=${id}`);
+});

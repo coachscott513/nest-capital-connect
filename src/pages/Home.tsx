@@ -17,6 +17,10 @@ export const HOME_CONFIG = {
   LICENSE_TITLE: 'Licensed Real Estate Salesperson',
   BROKERAGE_NAME: 'Coldwell Banker Prime Properties',
   EYEBROW_TITLE: 'Licensed NY Real Estate Professional',
+  // Coldwell Banker's official NY index of affiliate procedures. Replace with Prime Properties' own PDF when supplied
+  // and set SOP_IS_INDEX to false: the label changes and the email request link disappears.
+  SOP_IS_INDEX: true,
+  MLS_SEARCH_PATH: '/homes/search',
   SOP_URL: 'https://d1e1jt2fj4r8r.cloudfront.net/c758aeb2-1244-4d9c-9ef4-58e4f49ac2e0/cVTyohD4R/COLDWELL%20BANKER%20NYS%20SOP.pdf',
   FAIR_HOUSING_URL: 'https://dos.ny.gov/system/files/documents/2025/03/nys-housing-and-anti-discrimination-notice_02.2025.pdf',
   FLORIDA_URL: 'https://northfloridanest.com',
@@ -109,7 +113,7 @@ export default function Home() {
             <p className="hp-lede">Single-family homes, 2–4 unit cash-flow properties, and rural land across Albany, Saratoga, Schenectady, Rensselaer, and Schoharie counties.</p>
             <div className="hp-actions">
               <Link className="hp-btn hp-btn-solid" to="/#analyze">Analyze Your Purchase</Link>
-              <Link className="hp-btn hp-btn-line" to="/homes">Search Live MLS Homes</Link>
+              <Link className="hp-btn hp-btn-line" to={HOME_CONFIG.MLS_SEARCH_PATH}>Search Live MLS Homes</Link>
             </div>
             <p className="hp-hero-contact">
               <a href={PHONE_HREF}>{PHONE_DISPLAY}</a><span aria-hidden> · </span><a href={EMAIL_HREF}>{HOME_CONFIG.EMAIL}</a>
@@ -135,6 +139,14 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="analyze" className="hp-section hp-tint" tabIndex={-1} aria-labelledby="analyze-heading">
+          <div className="hp-wrap">
+            <h2 id="analyze-heading">Analyze Your Purchase</h2>
+            <p className="hp-section-lede">Enter the real tax bill and insurance quote for the address you are considering. The monthly figure updates as you type.</p>
+            <PurchaseCalculator />
+          </div>
+        </section>
+
         <section className="hp-section hp-benchmark" aria-labelledby="benchmark-heading">
           <div className="hp-wrap">
             <h2 id="benchmark-heading">Beyond the list price — school taxes, municipal taxes, and carry costs matter.</h2>
@@ -144,14 +156,6 @@ export default function Home() {
             </dl>
             <p className="hp-benchmark-total"><strong>$2,688/mo</strong><span>Total PITI before utilities &amp; maintenance</span></p>
             <p className="hp-benchmark-note">Illustrative 30-year fixed example. Actual taxes vary by town, school district and assessment.</p>
-          </div>
-        </section>
-
-        <section id="analyze" className="hp-section hp-tint" tabIndex={-1} aria-labelledby="analyze-heading">
-          <div className="hp-wrap">
-            <h2 id="analyze-heading">Analyze Your Purchase</h2>
-            <p className="hp-section-lede">Enter the real tax bill and insurance quote for the address you are considering. The monthly figure updates as you type.</p>
-            <PurchaseCalculator />
           </div>
         </section>
 
@@ -204,7 +208,8 @@ export default function Home() {
             <nav aria-label="Legal and disclosures">
               <h2>Disclosures</h2>
               <a href={HOME_CONFIG.FAIR_HOUSING_URL} target="_blank" rel="noopener">New York State Fair Housing Notice</a>
-              <a href={HOME_CONFIG.SOP_URL} target="_blank" rel="noopener">NY Standard Operating Procedures</a>
+              <a href={HOME_CONFIG.SOP_URL} target="_blank" rel="noopener">{HOME_CONFIG.SOP_IS_INDEX ? 'NY Standard Operating Procedures index' : 'NY Standard Operating Procedures'}</a>
+              {HOME_CONFIG.SOP_IS_INDEX && <a href={`${EMAIL_HREF}?subject=${encodeURIComponent(`${HOME_CONFIG.BROKERAGE_NAME} Standard Operating Procedures`)}`}>Request Prime Properties’ procedures</a>}
               <Link to="/privacy">Privacy</Link>
             </nav>
           </div>

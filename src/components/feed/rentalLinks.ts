@@ -16,9 +16,10 @@ export function isSafeSavedHref(href:unknown):href is string {
   return Array.from(url.searchParams.keys()).every(key=>['rental','town'].includes(key) && url.searchParams.getAll(key).length===1)
     && (!url.searchParams.has('town') || safeTown(url.searchParams.get('town') || ''));
 }
-export function rentalInPlaceHref(search:string,id:string) {
+/** In-place rental detail link on whichever route is showing the feed (legacy feed routes pass their own pathname). */
+export function rentalInPlaceHref(search:string,id:string,pathname='/') {
   const params=new URLSearchParams(search);params.set('rental',id);
-  return `/?${params}`;
+  return `${/^\/[a-z0-9-]*$/i.test(pathname) ? pathname : '/'}?${params}`;
 }
 export function hydrateSavedRows(value:unknown):FeedRow[] {
   if(!Array.isArray(value)) return [];
