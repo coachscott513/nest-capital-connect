@@ -16,6 +16,7 @@ export const HOME_CONFIG = {
   EMAIL: 'scott@capitaldistrictnest.com',
   LICENSE_TITLE: 'Licensed Real Estate Salesperson',
   BROKERAGE_NAME: 'Coldwell Banker Prime Properties',
+  BROKERAGE_URL: 'https://www.coldwellbankerprime.com/',
   EYEBROW_TITLE: 'Licensed NY Real Estate Professional',
   // Coldwell Banker's official NY index of affiliate procedures. Replace with Prime Properties' own PDF when supplied
   // and set SOP_IS_INDEX to false: the label changes and the email request link disappears.
@@ -198,7 +199,7 @@ export default function Home() {
             <div>
               <p className="hp-footer-brand">Capital District Nest</p>
               <p>{HOME_CONFIG.AGENT_NAME}, {HOME_CONFIG.LICENSE_TITLE}</p>
-              <p>{HOME_CONFIG.BROKERAGE_NAME}</p>
+              <p><a className="hp-footer-inline" href={HOME_CONFIG.BROKERAGE_URL} target="_blank" rel="noopener">{HOME_CONFIG.BROKERAGE_NAME}</a></p>
             </div>
             <div>
               <h2>Contact</h2>

@@ -133,6 +133,7 @@ html.nest-public-dark .cdn-home {
 .cdn-home .hp-footer h2 { margin-bottom: 10px; color: hsl(var(--hp-muted)); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
 .hp-footer p { color: hsl(var(--hp-muted)); }
 .hp-footer a { display: block; padding: 10px 0; color: hsl(var(--hp-ink)); text-decoration: none; overflow-wrap: anywhere; }
+.hp-footer a.hp-footer-inline { display: inline-block; text-decoration: underline; text-underline-offset: 3px; }
 .hp-footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .hp-footer-legal { margin-top: 40px; padding-top: 24px; border-top: 1px solid hsl(var(--hp-line)); font-size: 0.875rem; line-height: 1.6; }
 
