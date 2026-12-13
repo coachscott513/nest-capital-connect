@@ -1,0 +1,97 @@
+/* Homepage "Areas We Cover" only. Everything is scoped to #towns inside .cdn-home so the
+   full-width layout cannot move the hero, calculator, forms or any other route. */
+.cdn-home #towns { padding-bottom: clamp(40px, 5vw, 64px); }
+.cdn-home #towns .ar-head { text-align: center; }
+.cdn-home #towns .ar-head h2 { font-size: clamp(2.25rem, 5vw, 4rem); }
+.cdn-home #towns .ar-head .hp-section-lede { margin-inline: auto; }
+.cdn-home #towns .ar-wide { width: 100%; margin-top: clamp(28px, 4vw, 48px); padding: 0 12px; }
+
+/* Four cities */
+.cdn-home #towns .ar-cities { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.cdn-home #towns .ar-city { position: relative; display: block; aspect-ratio: 1 / 1; border-radius: 22px; overflow: hidden; background: hsl(var(--hp-band)); color: #fff; text-decoration: none; isolation: isolate; }
+.cdn-home #towns .ar-city img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms ease; }
+.cdn-home #towns .ar-city:hover img { transform: scale(1.035); }
+.cdn-home #towns .ar-city-label { position: absolute; inset: auto 0 0 0; display: block; padding: 72px 24px 22px; background: linear-gradient(to top, rgb(0 0 0 / 0.82) 0%, rgb(0 0 0 / 0.62) 45%, rgb(0 0 0 / 0) 100%); }
+.cdn-home #towns .ar-city-name { display: block; font-size: clamp(1.5rem, 2.3vw, 2.5rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; text-shadow: 0 1px 2px rgb(0 0 0 / 0.5); }
+.cdn-home #towns .ar-city-county { display: block; margin-top: 6px; font-size: 1rem; font-weight: 500; color: rgb(255 255 255 / 0.9); text-shadow: 0 1px 2px rgb(0 0 0 / 0.5); }
+.cdn-home #towns .ar-city:focus-visible { outline-offset: 2px; border-radius: 22px; }
+
+/* The Catskills: shallow photo + text band */
+.cdn-home #towns .ar-cats { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); margin-top: 12px; min-height: 236px; border-radius: 22px; overflow: hidden; background: hsl(var(--hp-band)); color: hsl(var(--hp-band-ink)); }
+.cdn-home #towns .ar-cats-photo { position: relative; min-height: 180px; }
+.cdn-home #towns .ar-cats-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; }
+.cdn-home #towns .ar-cats-panel { display: flex; flex-direction: column; justify-content: center; padding: 26px clamp(24px, 3vw, 48px); }
+.cdn-home #towns .ar-cats h3 { font-size: clamp(2rem, 3.2vw, 3rem); line-height: 1.04; font-weight: 700; letter-spacing: -0.033em; }
+.cdn-home #towns .ar-cats-panel p { margin-top: 10px; max-width: 34rem; color: hsl(var(--hp-band-muted)); font-size: 1.0625rem; line-height: 1.45; }
+.cdn-home #towns .ar-cats nav ul { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 10px; }
+.cdn-home #towns .ar-cats nav a { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; font-size: 1.25rem; font-weight: 650; letter-spacing: -0.02em; text-decoration: underline; text-decoration-color: hsl(var(--hp-band-ink) / 0.4); text-underline-offset: 6px; }
+.cdn-home #towns .ar-cats nav a:hover { text-decoration-color: currentColor; }
+.cdn-home #towns .ar-cats a:focus-visible { outline-color: hsl(var(--hp-band-ink)); }
+.cdn-home #towns .ar-arrow { color: hsl(var(--hp-band-muted)); font-size: 1.0625rem; transition: transform 160ms ease; }
+.cdn-home #towns a:hover .ar-arrow { transform: translateX(3px); }
+
+/* County browser */
+.cdn-home #towns .ar-counties { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; align-items: start; }
+.cdn-home #towns .ar-county-col { display: grid; gap: 12px; min-width: 0; }
+.cdn-home #towns .ar-county { padding: 28px clamp(20px, 2.2vw, 36px) 24px; border-radius: 22px; background: hsl(var(--hp-tint)); }
+.cdn-home #towns .ar-county h3 { font-size: clamp(1.375rem, 1.8vw, 1.75rem); line-height: 1.15; font-weight: 700; letter-spacing: -0.025em; }
+.cdn-home #towns .ar-group { margin-top: 20px; }
+.cdn-home #towns .ar-group h4, .cdn-home #towns .ar-county summary { margin: 0; color: hsl(var(--hp-muted)); font-size: 0.875rem; font-weight: 600; line-height: 1.3; letter-spacing: 0.01em; }
+.cdn-home #towns .ar-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin-top: 6px; }
+.cdn-home #towns .ar-links li:only-child { grid-column: 1 / -1; }
+.cdn-home #towns .ar-links a { display: flex; align-items: center; min-height: 48px; padding: 8px 0; border-bottom: 1px solid hsl(var(--hp-line)); font-size: 1.0625rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; text-decoration: none; }
+.cdn-home #towns .ar-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.cdn-home #towns .ar-county details { margin-top: 16px; }
+.cdn-home #towns .ar-county summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; color: hsl(var(--hp-ink)); cursor: pointer; list-style: none; border-radius: 6px; }
+.cdn-home #towns .ar-county summary::-webkit-details-marker { display: none; }
+.cdn-home #towns .ar-county summary::after { content: '+'; flex: none; font-size: 1.25rem; font-weight: 400; line-height: 1; color: hsl(var(--hp-muted)); }
+.cdn-home #towns .ar-county details[open] summary::after { content: '–'; }
+.cdn-home #towns summary:focus-visible { outline: 3px solid hsl(var(--hp-ink)); outline-offset: 3px; }
+
+/* Photo credits */
+.cdn-home #towns .ar-credits { margin-top: 16px; padding: 0 clamp(8px, 2.2vw, 36px); color: hsl(var(--hp-muted)); font-size: 0.875rem; line-height: 1.55; }
+.cdn-home #towns .ar-credits summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; border-radius: 6px; }
+.cdn-home #towns .ar-credits ul { margin-top: 4px; max-width: 60rem; }
+.cdn-home #towns .ar-credits li { padding: 6px 0; }
+.cdn-home #towns .ar-credits p { margin-top: 6px; }
+.cdn-home #towns .ar-credits a { color: hsl(var(--hp-ink)); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+
+@media (min-width: 1500px) {
+  .cdn-home #towns .ar-wide { padding: 0 16px; }
+}
+@media (max-width: 1099px) {
+  .cdn-home #towns .ar-cities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cdn-home #towns .ar-city { aspect-ratio: 16 / 10; }
+  .cdn-home #towns .ar-city-name { font-size: clamp(1.5rem, 4vw, 2.25rem); }
+  .cdn-home #towns .ar-counties { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cdn-home #towns .ar-county-col:first-child { grid-row: span 2; }
+  .cdn-home #towns .ar-cats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cdn-home #towns .ar-cats .ar-arrow { display: none; }
+  .cdn-home #towns .ar-cats nav ul { gap: 0 22px; }
+}
+@media (max-width: 760px) {
+  .cdn-home #towns .ar-cats { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .cdn-home #towns .ar-cats-photo { min-height: 0; aspect-ratio: 5 / 2; }
+  .cdn-home #towns .ar-cats-panel { padding: 20px 20px 14px; }
+  .cdn-home #towns .ar-cats nav ul { gap: 0 22px; }
+  .cdn-home #towns .ar-counties { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 599px) {
+  .cdn-home #towns .ar-wide { padding: 0 10px; }
+  .cdn-home #towns .ar-cities, .cdn-home #towns .ar-counties, .cdn-home #towns .ar-county-col { gap: 10px; }
+  .cdn-home #towns .ar-cats, .cdn-home #towns .ar-counties { margin-top: 10px; }
+  .cdn-home #towns .ar-city { aspect-ratio: 1 / 1; border-radius: 18px; }
+  .cdn-home #towns .ar-city-label { padding: 48px 14px 14px; }
+  .cdn-home #towns .ar-city-name { font-size: 1.25rem; letter-spacing: -0.02em; }
+  .cdn-home #towns .ar-city-county { margin-top: 3px; font-size: 0.875rem; }
+  .cdn-home #towns .ar-cats, .cdn-home #towns .ar-county { border-radius: 18px; }
+  .cdn-home #towns .ar-cats nav a { font-size: 1.125rem; }
+  .cdn-home #towns .ar-county { padding: 22px 18px 18px; }
+  .cdn-home #towns .ar-links { gap: 0 16px; }
+  .cdn-home #towns .ar-links a { font-size: 1rem; overflow-wrap: anywhere; }
+}
+@media (max-width: 359px) {
+  .cdn-home #towns .ar-cats nav ul { gap: 0 16px; }
+  .cdn-home #towns .ar-cats nav a { font-size: 1.0625rem; }
+  .cdn-home #towns .ar-city-name { font-size: 1.125rem; }
+}
