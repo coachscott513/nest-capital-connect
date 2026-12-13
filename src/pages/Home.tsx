@@ -4,6 +4,7 @@ import SEOHead from '@/components/SEOHead';
 import PublicNavigation from '@/components/PublicNavigation';
 import PurchaseCalculator from '@/components/homepage/PurchaseCalculator';
 import SellerForm from '@/components/homepage/SellerForm';
+import AreasSection from '@/components/homepage/AreasSection';
 import '@/styles/home.css';
 
 /* ────────────────────────────────────────────────────────────────────────────
@@ -31,21 +32,6 @@ const phoneDigits = HOME_CONFIG.PHONE.replace(/\D/g, '');
 const PHONE_DISPLAY = `(${phoneDigits.slice(0, 3)}) ${phoneDigits.slice(3, 6)}-${phoneDigits.slice(6)}`;
 const PHONE_HREF = `tel:+1${phoneDigits}`;
 const EMAIL_HREF = `mailto:${HOME_CONFIG.EMAIL}`;
-
-const AREAS = [
-  { name: 'Albany', county: 'Albany County', slug: 'albany' },
-  { name: 'Saratoga Springs', county: 'Saratoga County', slug: 'saratoga-springs' },
-  { name: 'Clifton Park', county: 'Saratoga County', slug: 'clifton-park' },
-  { name: 'Delmar / Bethlehem', county: 'Albany County', slug: 'delmar' },
-  { name: 'Schenectady', county: 'Schenectady County', slug: 'schenectady' },
-  { name: 'Troy', county: 'Rensselaer County', slug: 'troy' },
-  { name: 'Colonie', county: 'Albany County', slug: 'colonie' },
-  { name: 'Latham', county: 'Albany County', slug: 'latham' },
-  { name: 'Niskayuna', county: 'Schenectady County', slug: 'niskayuna' },
-  { name: 'Guilderland', county: 'Albany County', slug: 'guilderland' },
-  { name: 'East Greenbush', county: 'Rensselaer County', slug: 'east-greenbush' },
-  { name: 'Schoharie & Rural Land', county: 'Schoharie County', slug: 'schoharie' },
-];
 
 const BENCHMARK = [
   { value: '$1,863/mo', label: 'Principal & interest' },
@@ -122,23 +108,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="towns" className="hp-section" tabIndex={-1} aria-labelledby="towns-heading">
-          <div className="hp-wrap">
-            <h2 id="towns-heading">Areas We Cover</h2>
-            <p className="hp-section-lede">Town guides with schools, neighborhoods and what homes there actually cost to carry.</p>
-            <ul className="hp-areas">
-              {AREAS.map(area => (
-                <li key={area.slug}>
-                  <Link to={`/living-in/${area.slug}`}>
-                    <span className="hp-area-name">{area.name}</span>
-                    <span className="hp-area-county">{area.county}</span>
-                    <span className="hp-area-arrow" aria-hidden>→</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <AreasSection />
 
         <section id="analyze" className="hp-section hp-tint" tabIndex={-1} aria-labelledby="analyze-heading">
           <div className="hp-wrap">
