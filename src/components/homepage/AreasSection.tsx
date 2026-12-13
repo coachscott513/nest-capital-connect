@@ -16,6 +16,8 @@ import '@/styles/home-areas.css';
  * (`src/data/livingInTowns.ts`) or a named neighborhood guide (`src/data/neighborhoods.ts`,
  * served at /living-in/<town>/<neighborhood>). Town slugs that only render the general
  * template are left out, except the Catskills and Schoharie guides the owner approved.
+ * Communities without a guide appear only under "Municipal resources", as external links
+ * to their official government sites, never as guide rows.
  */
 const guide = (slug: string) => `/living-in/${slug}`;
 
@@ -34,7 +36,8 @@ const CATSKILLS = [
 ];
 
 interface GuideGroup { label: string; more?: boolean; links: { name: string; to: string }[] }
-interface CountyModule { county: string; groups: GuideGroup[] }
+interface MunicipalResource { name: string; href: string }
+interface CountyModule { county: string; groups: GuideGroup[]; resources?: MunicipalResource[] }
 
 const COUNTIES: CountyModule[] = [
   {
@@ -85,6 +88,12 @@ const COUNTIES: CountyModule[] = [
         { name: 'Balltown Road Corridor', to: guide('niskayuna/balltown-road') },
       ] },
     ],
+    /* Official government pages, not guides: these communities have no guide of their own here. */
+    resources: [
+      { name: 'Rotterdam', href: 'https://www.schenectadycountyny.gov/municipalities/rotterdam' },
+      { name: 'Glenville', href: 'https://www.schenectadycountyny.gov/municipalities/glenville' },
+      { name: 'Scotia', href: 'https://www.schenectadycountyny.gov/municipalities/scotia' },
+    ],
   },
   {
     county: 'Rensselaer County',
@@ -96,6 +105,11 @@ const COUNTIES: CountyModule[] = [
         { name: 'Monument Square', to: guide('troy/monument-square') },
         { name: 'Hoosick Street Corridor', to: guide('troy/hoosick-street') },
       ] },
+    ],
+    resources: [
+      { name: 'City of Rensselaer', href: 'https://www.rensselaerny.gov/' },
+      { name: 'Brunswick', href: 'https://brunswickny.gov/' },
+      { name: 'North Greenbush', href: 'https://www.northgreenbush.gov/' },
     ],
   },
   {
@@ -224,6 +238,22 @@ const AreasSection = () => (
                     <GuideLinks links={group.links} />
                   </div>
                 ))}
+                {module.resources && (
+                  <div className="ar-group ar-muni">
+                    <h4>Municipal resources</h4>
+                    <p>Local offices for property assessments, permits and zoning.</p>
+                    <ul className="ar-links">
+                      {module.resources.map(resource => (
+                        <li key={resource.href}>
+                          <a href={resource.href} target="_blank" rel="noopener noreferrer">
+                            <span>{resource.name}<span className="sr-only"> municipal resource, official government website (opens in a new tab)</span></span>
+                            <span className="ar-ext" aria-hidden>↗</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </section>
             ))}
           </div>

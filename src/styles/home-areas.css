@@ -41,6 +41,9 @@
 .cdn-home #towns .ar-links li:only-child { grid-column: 1 / -1; }
 .cdn-home #towns .ar-links a { display: flex; align-items: center; min-height: 48px; padding: 8px 0; border-bottom: 1px solid hsl(var(--hp-line)); font-size: 1.0625rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; text-decoration: none; }
 .cdn-home #towns .ar-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.cdn-home #towns .ar-muni p { margin-top: 4px; color: hsl(var(--hp-muted)); font-size: 0.875rem; line-height: 1.4; }
+.cdn-home #towns .ar-muni .ar-links a { justify-content: space-between; gap: 10px; font-weight: 500; }
+.cdn-home #towns .ar-ext { flex: none; color: hsl(var(--hp-muted)); font-size: 0.9375rem; }
 .cdn-home #towns .ar-county details { margin-top: 16px; }
 .cdn-home #towns .ar-county summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; color: hsl(var(--hp-ink)); cursor: pointer; list-style: none; border-radius: 6px; }
 .cdn-home #towns .ar-county summary::-webkit-details-marker { display: none; }
