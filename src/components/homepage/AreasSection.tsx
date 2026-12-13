@@ -92,7 +92,7 @@ const AreasSection = () => (
         <div className="hp-cats-panel">
           <div>
             <h3 id="catskills-heading">The Catskills</h3>
-            <p>Greene County mountain towns about an hour south of Albany: two ski mountains, state-forest trailheads and a Hudson River village.</p>
+            <p>Explore Tannersville’s Main Street, the slopes around Hunter and Windham, and Catskill’s Hudson River waterfront.</p>
           </div>
           <nav aria-label="Catskills town guides">
             <ul>
