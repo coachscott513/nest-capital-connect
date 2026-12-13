@@ -96,9 +96,9 @@ html.nest-public-dark .cdn-home {
 .hp-credits { margin-top: 20px; color: hsl(var(--hp-muted)); font-size: 0.875rem; line-height: 1.55; }
 .hp-credits summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .hp-credits ul { margin-top: 4px; }
-.hp-credits li { padding: 4px 0; }
+.hp-credits li { padding: 6px 0; }
 .hp-credits p { margin-top: 6px; }
-.hp-credits a { display: inline-block; padding: 6px 0; color: hsl(var(--hp-ink)); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.hp-credits a { color: hsl(var(--hp-ink)); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 
 .hp-benchmark { border-top: 0; background: hsl(var(--hp-band)); color: hsl(var(--hp-band-ink)); }
 .hp-benchmark h2 { max-width: 22ch; }
@@ -182,6 +182,7 @@ html.nest-public-dark .cdn-home {
   .hp-cats-panel p { font-size: 1.0625rem; }
   .hp-cats nav ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 14px; }
   .hp-cats nav a { min-height: 52px; font-size: 1.125rem; gap: 4px; }
+  @media (max-width: 359px) { .hp-cats-panel { padding: 22px 16px 18px; } .hp-cats nav ul { gap: 0 10px; } .hp-cats nav a { font-size: 1rem; letter-spacing: -0.01em; } }
   .hp-area-photos { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 28px; }
   .hp-area-groups { columns: 2; column-gap: 24px; margin-top: 40px; padding-top: 28px; }
   .hp-area-group a { font-size: 1.0625rem; }
