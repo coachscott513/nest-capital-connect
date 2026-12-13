@@ -230,7 +230,7 @@ const handler = async (req: Request): Promise<Response> => {
     const { data, error } = await supabase
       .from('leads')
       .insert({
-        name: formData.name,
+        full_name: formData.name,
         email: formData.email,
         phone: formData.phone || null,
         message: formData.message || '',

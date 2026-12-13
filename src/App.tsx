@@ -16,6 +16,7 @@ import PublicPalette from "@/components/PublicPalette";
 import GARouteTracker from "@/components/GARouteTracker";
 import { DelmarConfirmationProvider } from "@/contexts/DelmarConfirmationContext";
 import Index from "./pages/Index";
+import Home from "./pages/Home";
 import Auth from "./pages/Auth";
 import AdminMediaStories from "./pages/AdminMediaStories";
 import AdminDashboard from "./pages/admin/AdminDashboard";
@@ -421,7 +422,7 @@ const App = () => {
               <PrerenderReadySignal />
             <RouteFade>
             <Routes>
-          <Route path="/" element={<Index />} />
+          <Route path="/" element={<Home />} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/go/:slug" element={<GoRedirect />} />
           <Route path="/admin/outreach" element={<AdminOutreach />} />
