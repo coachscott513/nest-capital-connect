@@ -1,4 +1,5 @@
 import React, { useMemo, useState, useEffect, useRef } from "react";
+import "./BusinessDirectory.css";
 import { Link, useSearchParams } from "react-router-dom";
 import { feedTownHref } from '@/components/feed/feedModel';
 import { normalizeLocalSearch } from "@/lib/redundantGeoSearch";
@@ -862,7 +863,7 @@ const BusinessCard = ({ b, onOpen }: { b: Business; onOpen: () => void }) => {
           </span>
         ) : (
           <div className="mt-auto pt-5 flex items-center gap-2">
-            <span className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-white text-[#0B0F19] text-[13px] font-semibold transition group-hover:bg-[#5eead4]">
+            <span className="directory-profile-cta flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-[13px] font-semibold transition">
               View Profile <ArrowUpRight className="w-3.5 h-3.5" />
             </span>
             <a

@@ -1,0 +1,16 @@
+/* Explicit local colors avoid the public palette's legacy substring selectors. */
+#directory .directory-profile-cta {
+  background-color: #0058b8 !important;
+  color: #fff !important;
+}
+
+#directory button:hover .directory-profile-cta,
+#directory button:focus-visible .directory-profile-cta {
+  background-color: #00448f !important;
+  color: #fff !important;
+}
+
+#directory .directory-profile-cta svg {
+  color: inherit !important;
+  stroke: currentColor;
+}
