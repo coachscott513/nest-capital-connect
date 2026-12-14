@@ -1,4 +1,4 @@
-/* Shared public navigation: one slim white/charcoal bar with six links and a single call to action. */
+/* Shared public navigation: one slim white/charcoal bar with seven links and a single call to action. */
 :is(.nest-public-nav, .nest-nav-mobile-panel) {
   --nav-bg: 0 0% 100%;
   --nav-ink: 240 3% 12%;
@@ -38,7 +38,11 @@ html.nest-public-dark :is(.nest-public-nav, .nest-nav-mobile-panel) {
 .nest-nav-mobile-panel nav a { display: flex; align-items: center; min-height: 60px; border-bottom: 1px solid hsl(var(--nav-line)); font-size: 26px; font-weight: 650; letter-spacing: -0.025em; }
 .nest-nav-mobile-panel .nest-nav-cta { min-height: 52px; margin-top: 28px; font-size: 17px; }
 
-@media (max-width: 900px) {
+@media (min-width: 1101px) and (max-width: 1200px) {
+  .nest-nav-bar { gap: 12px; }
+  .nest-nav-desktop a { padding-inline: 8px; }
+}
+@media (max-width: 1100px) {
   .nest-nav-bar { gap: 12px; padding: 0 12px 0 20px; }
   .nest-nav-desktop { display: none; }
   .nest-nav-mobile-trigger { display: grid; }

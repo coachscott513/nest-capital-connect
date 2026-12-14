@@ -10,6 +10,7 @@ interface NavigationProps { settings?: ReactNode; towns?: unknown; townsLoading?
 /** Homepage sections are addressed as /#id so every link works from any public page. */
 export const PUBLIC_NAV_LINKS = [
   { label: 'Towns', to: '/#towns' },
+  { label: 'Local Businesses', to: '/local' },
   { label: 'Analyze', to: '/#analyze' },
   { label: 'Multi-Family', to: '/#multifamily' },
   { label: 'Homes', to: '/homes' },
@@ -22,7 +23,7 @@ export default function PublicNavigation({ settings }: NavigationProps) {
   const { pathname, hash } = useLocation();
   const [mobile, setMobile] = useState(false);
   useEffect(() => { setMobile(false); }, [pathname, hash]);
-  const current = (to: string) => (to === '/homes' && /^\/homes(?:\/|$)/.test(pathname) ? 'page' as const : undefined);
+  const current = (to: string) => ((to === '/homes' && /^\/homes(?:\/|$)/.test(pathname)) || (to === '/local' && pathname === '/local') ? 'page' as const : undefined);
   const close = () => setMobile(false);
   return (
     <header className="nest-public-nav">
