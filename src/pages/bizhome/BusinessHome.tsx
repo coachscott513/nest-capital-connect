@@ -1,13 +1,14 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, MapPin, Search } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Search } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
 import BizShell, { AdvisoryCta } from '@/components/biz/BizShell';
-import CompanyList from '@/components/biz/CompanyList';
+import CompanyList, { ART_NOTE } from '@/components/biz/CompanyList';
+import CategoryGallery from '@/components/biz/CategoryGallery';
 import { resolveMarket } from '@/markets/config';
 import { useDailyCompanies, useFounderStories, useMarketInsights } from '@/markets/useMarketData';
-import heroLarge from '@/assets/biz/owner-at-storefront-1920.webp.asset.json';
-import heroSmall from '@/assets/biz/owner-at-storefront-1100.webp.asset.json';
+import heroLarge from '@/assets/biz/owner-doorway-stage-1260.webp.asset.json';
+import heroSmall from '@/assets/biz/owner-doorway-stage-760.webp.asset.json';
 import bakery from '@/assets/biz/bakery-worktable-1200.webp.asset.json';
 
 const BASE = 'https://www.capitaldistrictnest.com';
@@ -41,7 +42,6 @@ export default function BusinessHome() {
     const q = query.trim();
     navigate(q ? `/companies?q=${encodeURIComponent(q)}` : '/companies');
   };
-  const [first, ...rest] = market.brand.headline.split(' ');
 
   // Preserve old homepage deep links without putting real-estate sections on the business home.
   const legacySections: Record<string,string> = { towns:'/home-search#towns', analyze:'/home-search#analyze', multifamily:'/home-search#multifamily', selling:'/home-search#selling', contact:'/home-search#contact', 'weekly-feed':'/weekly', search:'/homes/search', 'investment-properties':'/investment-properties', 'rehab-properties':'/rehab-properties', financing:'/financing', owners:'/home-search#selling', 'due-diligence':'/home-search#analyze', neighborhoods:'/home-search#towns', 'albany-rentals':'/rentals', 'troy-rentals':'/rentals', 'schenectady-rentals':'/rentals', 'saratoga-rentals':'/rentals', 'first-time-buyers':'/first-time-buyers', about:'/about-editorial' };
@@ -62,90 +62,119 @@ export default function BusinessHome() {
         ]}
       />
 
-      <section className="bz-hero" aria-labelledby="bz-hero-h">
-        <div className="bz-hero-media">
-          <img src={heroLarge.url} srcSet={`${heroSmall.url} 1100w, ${heroLarge.url} 1920w`} sizes="100vw" width={1920} height={1080}
-            alt="A shop owner in a dark apron stands in the doorway of her brick storefront on a tree-lined street" {...{ fetchpriority: 'high' }} decoding="async" />
-        </div>
-        <div className="bz-hero-in">
-          <div className="bz-hero-copy">
-            <p className="bz-pin"><MapPin aria-hidden /> {market.brand.pin}</p>
-            <h1 id="bz-hero-h">{first}<br /><span>{rest.join(' ')}</span></h1>
-            <p className="bz-hero-lede">{market.brand.lede}</p>
-            <form className="bz-search" role="search" onSubmit={submit} aria-label={`Search ${market.name} companies, services and stories`}>
-              <Search aria-hidden />
-              <label className="bz-sr" htmlFor="bz-home-q">{market.brand.searchPlaceholder}</label>
-              <input id="bz-home-q" type="search" name="q" value={query} onChange={e => setQuery(e.target.value)} placeholder={market.brand.searchPlaceholder} maxLength={80} autoComplete="off" enterKeyHint="search" />
-              <button type="submit" aria-label="Search"><ArrowRight aria-hidden /></button>
-            </form>
-            <ul className="bz-hamlets" aria-label={`${market.name} hamlets`}>
-              {market.submarkets.map(s => <li key={s.slug}><Link to={`/companies?area=${s.slug}`}>{s.name}</Link></li>)}
-            </ul>
+      <div className="bz-stages">
+        <section className="bz-stage" aria-labelledby="bz-hero-h">
+          <div className="bz-stage-copy">
+            <p className="bz-stage-eyebrow">{market.brand.pin}</p>
+            <h1 id="bz-hero-h">{market.brand.headline}</h1>
+            <p className="bz-stage-sub">{market.brand.lede}</p>
+            <div className="bz-stage-actions">
+              <Link to="/#companies" className="bz-pill">Explore companies</Link>
+              <Link to="/claim-business" className="bz-pill bz-pill-line">Claim your profile</Link>
+            </div>
           </div>
-        </div>
-      </section>
-
-      <div className="bz-features">
-        <section className="bz-card bz-card-growth" aria-labelledby="bz-growth-h">
-          <p className="bz-eyebrow">Planning</p>
-          <h2 id="bz-growth-h">Business Planning</h2>
-          <p className="bz-card-text">See how a change affects cash, costs and the sales you need.</p>
-          <Link to="/owner-tools" className="bz-card-go">Open planning tools <ArrowRight aria-hidden /></Link>
-          {/* Conceptual diagram only: two paths from one starting point. No axis values, no data. */}
-          <svg className="bz-graph" viewBox="0 0 300 190" fill="none" aria-hidden="true" focusable="false">
-            <g stroke="#d8d8dc" strokeWidth="1"><path d="M28 30h260M28 70h260M28 110h260" /></g>
-            <path d="M28 150h260" stroke="#a1a1a6" strokeWidth="1" />
-            <path d="M28 96 288 52" stroke="#8a8a8f" strokeWidth="2" strokeDasharray="5 5" strokeLinecap="round" />
-            <path d="M28 96 288 128" stroke="#111111" strokeWidth="2.5" strokeLinecap="round" />
-            <circle cx="28" cy="96" r="4.5" fill="#111111" /><circle cx="288" cy="52" r="3.5" fill="#8a8a8f" /><circle cx="288" cy="128" r="4" fill="#111111" />
-            <g fontSize="12" fontFamily="inherit" fill="#6e6e73"><text x="282" y="42" textAnchor="end">Baseline</text><text x="282" y="146" textAnchor="end" fill="#111111">Scenario</text><text x="28" y="172">Today</text><text x="288" y="172" textAnchor="end">Later</text></g>
-          </svg>
+          <div className="bz-stage-media bz-stage-owner">
+            <img src={heroLarge.url} srcSet={`${heroSmall.url} 760w, ${heroLarge.url} 1260w`} sizes="(min-width: 735px) 870px, 100vw" width={1260} height={1330}
+              alt="A shop owner in a dark apron stands in the doorway of her brick storefront on a tree-lined street" {...{ fetchpriority: 'high' }} decoding="async" />
+          </div>
         </section>
 
-        <section className="bz-card bz-card-founder" aria-labelledby="bz-founder-h">
-          <img src={feature?.photo_url || bakery.url} alt="" width={1200} height={675} loading="lazy" decoding="async" />
-          <p className="bz-eyebrow">Founder Stories</p>
-          {feature ? (
-            <>
-              <h2 id="bz-founder-h">{feature.headline}</h2>
-              <Link to={`/founder-stories/${feature.slug}`} className="bz-card-link">Meet the owners <ArrowUpRight aria-hidden /></Link>
-            </>
-          ) : (
-            <>
-              <h2 id="bz-founder-h">The people behind {market.name} business.</h2>
-              <Link to="/founder-stories/share" className="bz-card-link">Tell your founder story <ArrowUpRight aria-hidden /></Link>
-            </>
-          )}
+        <section className="bz-follow" aria-label={`Search ${market.name}`}>
+          <form className="bz-search" role="search" onSubmit={submit} aria-label={`Search ${market.name} companies, services and stories`}>
+            <Search aria-hidden />
+            <label className="bz-sr" htmlFor="bz-home-q">{market.brand.searchPlaceholder}</label>
+            <input id="bz-home-q" type="search" name="q" value={query} onChange={e => setQuery(e.target.value)} placeholder={market.brand.searchPlaceholder} maxLength={80} autoComplete="off" enterKeyHint="search" />
+            <button type="submit" aria-label="Search"><ArrowRight aria-hidden /></button>
+          </form>
+          <ul className="bz-hamlets" aria-label={`${market.name} hamlets`}>
+            {market.submarkets.map(s => <li key={s.slug}><Link to={`/companies?area=${s.slug}`}>{s.name}</Link></li>)}
+          </ul>
+        </section>
+
+        <section className="bz-stage bz-stage-black bz-on-dark" aria-labelledby="bz-founder-h">
+          <div className="bz-stage-copy">
+            <p className="bz-stage-eyebrow">Founder Stories</p>
+            {feature ? (
+              <>
+                <h2 id="bz-founder-h">{feature.headline}</h2>
+                <p className="bz-stage-sub">{feature.dek || feature.business_name}</p>
+                <div className="bz-stage-actions">
+                  <Link to={`/founder-stories/${feature.slug}`} className="bz-pill">Meet the owners</Link>
+                  <Link to="/founder-stories/share" className="bz-pill bz-pill-line">Tell your founder story</Link>
+                </div>
+              </>
+            ) : (
+              <>
+                <h2 id="bz-founder-h">The people behind {market.name} business.</h2>
+                <p className="bz-stage-sub">How it began, what changed and what comes next.</p>
+                <div className="bz-stage-actions">
+                  <Link to="/founder-stories/share" className="bz-pill">Tell your founder story</Link>
+                  <Link to="/founder-stories" className="bz-pill bz-pill-line">Read founder stories</Link>
+                </div>
+              </>
+            )}
+          </div>
+          <div className="bz-stage-media bz-stage-bakery">
+            <img src={feature?.photo_url || bakery.url} alt="" width={1200} height={675} loading="lazy" decoding="async" />
+            {feature?.photo_url && feature.photo_credit && <p className="bz-stage-credit">Photo: {feature.photo_credit}</p>}
+          </div>
+        </section>
+
+        <section className="bz-stage bz-stage-pale" aria-labelledby="bz-growth-h">
+          <div className="bz-stage-copy">
+            <p className="bz-stage-eyebrow">Planning</p>
+            <h2 id="bz-growth-h">Business Planning</h2>
+            <p className="bz-stage-sub">See how a change affects cash, costs and the sales you need.</p>
+            <div className="bz-stage-actions">
+              <Link to="/owner-tools" className="bz-pill">Open planning tools</Link>
+              <Link to="/owner-tools?view=cost-impact" className="bz-pill bz-pill-line">Cost impact</Link>
+            </div>
+          </div>
+          {/* A drawing of the planning tool, not data: two paths from one starting point, no values. */}
+          <div className="bz-stage-media bz-stage-plan" aria-hidden="true">
+            <div className="bz-sheet">
+              <div className="bz-sheet-bar">
+                <div className="bz-sheet-tabs"><span>Cash runway</span><span>Cost impact</span></div>
+                <span className="bz-sheet-tag">Example scenario</span>
+              </div>
+              <svg viewBox="0 0 840 300" fill="none" focusable="false">
+                <defs><linearGradient id="bz-plan-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2563eb" stopOpacity=".16" /><stop offset="1" stopColor="#2563eb" stopOpacity="0" /></linearGradient></defs>
+                <g stroke="#e8e8ed" strokeWidth="1"><path d="M40 40h780M40 100h780M40 160h780M40 220h780" /></g>
+                <path d="M40 250h780" stroke="#c7c7cc" strokeWidth="1" />
+                <path d="M40 170 C 200 150, 360 128, 520 104 S 760 66, 820 58 L820 250 L40 250Z" fill="url(#bz-plan-fill)" />
+                <path d="M40 170 C 220 164, 420 150, 820 132" stroke="#86868b" strokeWidth="2.5" strokeDasharray="6 7" strokeLinecap="round" />
+                <path d="M40 170 C 200 150, 360 128, 520 104 S 760 66, 820 58" stroke="#2563eb" strokeWidth="3.5" strokeLinecap="round" />
+                <circle cx="40" cy="170" r="6" fill="#1d1d1f" /><circle cx="820" cy="132" r="5" fill="#86868b" /><circle cx="820" cy="58" r="6.5" fill="#2563eb" />
+                <g fontFamily="inherit" fill="#6e6e73"><text x="806" y="156" textAnchor="end">Baseline</text><text x="806" y="42" textAnchor="end" fill="#2563eb" fontWeight="600">Scenario</text><text x="40" y="278">Today</text><text x="820" y="278" textAnchor="end">Month 12</text></g>
+              </svg>
+            </div>
+          </div>
         </section>
       </div>
 
-      <section id="companies" className="bz-section bz-directory-section" tabIndex={-1} aria-labelledby="bz-companies-h">
-        <div className="bz-wrap">
-          <div className="bz-section-head">
-            <div>
-              <h2 id="bz-companies-h">Companies in {market.name}</h2>
-              <p className="bz-section-note">A changing selection from the directory. No company pays to appear here.</p>
-            </div>
-            <Link to="/companies" className="bz-text-link">Browse all companies <ArrowRight aria-hidden /></Link>
-          </div>
-          {companies.isLoading && <p className="bz-status" role="status">Loading companies…</p>}
-          {companies.isError && <p className="bz-status" role="alert">The directory could not be loaded. <Link to="/companies" className="bz-text-link">Open the directory</Link></p>}
-          {companies.data && (companies.data.rows.length
-            ? <CompanyList rows={companies.data.rows} />
-            : <div className="bz-empty"><h3>No companies are listed here yet.</h3><Link to="/claim-business" className="bz-pill">Add a new business free</Link></div>)}
+      <section id="companies" tabIndex={-1} aria-labelledby="bz-companies-h">
+        <div className="bz-center">
+          <h2 id="bz-companies-h">Companies in {market.name}</h2>
+          <p>A changing selection from the directory. No company pays to appear here.</p>
+          <Link to="/companies" className="bz-go">Browse all companies</Link>
         </div>
+        {companies.isLoading && <p className="bz-status" role="status" style={{ textAlign: 'center' }}>Loading companies…</p>}
+        {companies.isError && <p className="bz-status" role="alert" style={{ textAlign: 'center' }}>The directory could not be loaded. <Link to="/companies" className="bz-text-link">Open the directory</Link></p>}
+        {companies.data && (companies.data.rows.length
+          ? <><CompanyList rows={companies.data.rows} variant="panels" /><p className="bz-art-note">{ART_NOTE}</p></>
+          : <div className="bz-wrap"><div className="bz-empty"><h3>No companies are listed here yet.</h3><Link to="/claim-business" className="bz-pill">Add a new business free</Link></div></div>)}
       </section>
 
-      <section id="insights" className="bz-section bz-tint" tabIndex={-1} aria-labelledby="bz-insights-h">
+      <CategoryGallery market={market} />
+
+      <section id="insights" className="bz-tint" tabIndex={-1} aria-labelledby="bz-insights-h" style={{ paddingBottom: 'clamp(44px,6vw,80px)' }}>
+        <div className="bz-center">
+          <h2 id="bz-insights-h">Local insights</h2>
+          <p>Dated local items, each linked to its original source.</p>
+          {market.features.radar && <Link to="/radar" className="bz-go">Nearby Property Updates</Link>}
+        </div>
         <div className="bz-wrap">
-          <div className="bz-section-head">
-            <div>
-              <h2 id="bz-insights-h">Local insights</h2>
-              <p className="bz-section-note">Dated local items, each linked to its original source.</p>
-            </div>
-            {market.features.radar && <Link to="/radar" className="bz-text-link">Nearby Property Updates <ArrowRight aria-hidden /></Link>}
-          </div>
-          {insights.isLoading && <p className="bz-status" role="status">Loading insights…</p>}
+          {insights.isLoading && <p className="bz-status" role="status" style={{ textAlign: 'center' }}>Loading insights…</p>}
           {insights.data && insights.data.length > 0 && (
             <ul className="bz-insights">
               {insights.data.map(item => (

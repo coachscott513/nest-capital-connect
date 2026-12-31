@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import SEOHead from '@/components/SEOHead';
 import BizShell, { AdvisoryCta, PageIntro } from '@/components/biz/BizShell';
-import CompanyList from '@/components/biz/CompanyList';
+import CompanyList, { ART_NOTE } from '@/components/biz/CompanyList';
 import { findSubmarket, resolveMarket } from '@/markets/config';
 import { COMPANY_PAGE_SIZE, useFounderStories, useMarketCompanies } from '@/markets/useMarketData';
 
@@ -53,7 +53,7 @@ export default function Companies() {
         </nav>
       </PageIntro>
 
-      <section className="bz-section bz-directory-section bz-directory-results" aria-labelledby="bz-co-results">
+      <section className="bz-section" aria-labelledby="bz-co-results">
         <div className="bz-wrap">
           <div className="bz-section-head" style={{ marginBottom: 14 }}>
             <p id="bz-co-results" className="bz-status" role="status" aria-live="polite">
@@ -63,7 +63,7 @@ export default function Companies() {
           </div>
           {sub?.note && <p className="bz-notice" style={{ marginBottom: 18 }}>{sub.note}</p>}
           {isError && <div className="bz-empty" role="alert"><h3>The directory could not be loaded.</h3><button type="button" className="bz-pill" onClick={() => refetch()}>Try again</button></div>}
-          {data && data.rows.length > 0 && <CompanyList rows={data.rows} />}
+          {data && data.rows.length > 0 && <><CompanyList rows={data.rows} /><p className="bz-art-note">{ART_NOTE}</p></>}
           {data && data.rows.length === 0 && (
             <div className="bz-empty">
               <h3>{page > 1 && data.total > 0 ? 'There is no page here.' : `No ${scope} companies match${q ? ` “${q}”` : ''}.`}</h3>
@@ -84,7 +84,7 @@ export default function Companies() {
         </div>
       </section>
       {q && stories.data && stories.data.length > 0 && (
-        <section className="bz-section" style={{ paddingTop: 48 }}>
+        <section className="bz-section bz-tint">
           <div className="bz-wrap">
             <div>
               <h2>Founder stories matching “{q}”</h2>

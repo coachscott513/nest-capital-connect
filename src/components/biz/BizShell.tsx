@@ -6,7 +6,8 @@ import { DEFAULT_MARKET, type MarketConfig } from '@/markets/config';
 import { useFooterDisclosure } from '@/markets/useMarketData';
 import { HOME_CONFIG } from '@/pages/Home';
 import { BIZ_CTA, bizNavGroups } from './bizNav';
-import '@fontsource-variable/geist';
+import { CATEGORY_ART, type CategoryArt } from '@/lib/categoryArt';
+import bakery from '@/assets/biz/bakery-worktable-1200.webp.asset.json';
 import '@/styles/biz.css';
 
 export { BIZ_CTA };
@@ -158,13 +159,31 @@ export const AdvisoryCta = ({ line = 'Media, technology and planning-tool questi
   <section className="bz-desk-band" aria-labelledby="bz-desk-band-h">
     <div className="bz-wrap bz-desk-band-in">
       <div><h2 id="bz-desk-band-h">Private Advisory Desk</h2><p>{line}</p></div>
-      <Link to="/advisory-desk" className="bz-pill bz-pill-light">Speak privately <ArrowUpRight aria-hidden /></Link>
+      <Link to="/advisory-desk" className="bz-pill">Speak privately</Link>
     </div>
   </section>
 );
 
-export const PageIntro = ({ eyebrow, title, lede, children }: { eyebrow: string; title: string; lede?: string; children?: ReactNode }) => (
-  <section className="bz-intro"><div className="bz-wrap">
-    <p className="bz-eyebrow">{eyebrow}</p><h1>{title}</h1>{lede && <p className="bz-lede">{lede}</p>}{children}
-  </div></section>
-);
+/** Contextual photograph for each business page's masthead; all are illustrative local images. */
+const MASTHEAD: [RegExp, { src: string; focus: string }][] = [
+  [/^\/companies/, CATEGORY_ART.mainStreetEvening],
+  [/^\/owner-tools/, CATEGORY_ART.meetingRoom],
+  [/^\/radar/, CATEGORY_ART.rooftopsAerial],
+  [/^\/founder-stories/, { src: bakery.url, focus: '70% 62%' }],
+  [/^\/advisory-desk/, CATEGORY_ART.officeWindows],
+  [/^\/(claim-business|get-listed)/, CATEGORY_ART.shopWindow],
+];
+
+/** Centered page title, then a shallow photo band so the task below stays close to the top. */
+export const PageIntro = ({ eyebrow, title, lede, children, art }: { eyebrow: string; title: string; lede?: string; children?: ReactNode; art?: Pick<CategoryArt, 'src' | 'focus'> | null }) => {
+  const { pathname } = useLocation();
+  const photo = art === null ? null : art ?? MASTHEAD.find(([re]) => re.test(pathname))?.[1] ?? CATEGORY_ART.autumnStreet;
+  return (
+    <section className="bz-intro">
+      <div className="bz-wrap">
+        <p className="bz-eyebrow">{eyebrow}</p><h1>{title}</h1>{lede && <p className="bz-lede">{lede}</p>}{children}
+      </div>
+      {photo && <div className="bz-intro-media" aria-hidden="true"><img src={photo.src} alt="" width={1200} height={675} decoding="async" style={{ objectPosition: photo.focus }} /></div>}
+    </section>
+  );
+};

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { categoryArtFor } from '@/lib/categoryArt';
 import { useParams, Link } from "react-router-dom";
 import "@fontsource-variable/geist";
 import "@/styles/business-surface.css";
@@ -341,6 +342,7 @@ const FreeProfile = ({ biz }: { biz: Business }) => {
   const directionsHref = fullAddress
     ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(fullAddress)}`
     : null;
+  const profileArt = categoryArtFor({ id: biz.slug, category: biz.category, subcategory: (biz as { subcategory?: string | null }).subcategory });
   const handleShare = async () => {
     const url = window.location.href;
     if (navigator.share) {
@@ -353,9 +355,9 @@ const FreeProfile = ({ biz }: { biz: Business }) => {
 
   return (
     <>
-      <section className="px-6 md:px-10 pt-28 md:pt-32 pb-12">
+      <section className="nb-profile-head px-6 md:px-10 pt-12 md:pt-16 pb-8">
         <div className="max-w-4xl mx-auto">
-          <div className="flex items-center gap-3 mb-5">
+          <div className="flex flex-wrap items-center gap-3 mb-5">
             <TierBadge tier={biz.plan_tier} />
             {!biz.is_claimed && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-[0.2em] text-white/70 border border-white/15 bg-white/[0.04]">
@@ -385,7 +387,13 @@ const FreeProfile = ({ biz }: { biz: Business }) => {
         </div>
       </section>
 
-      <section className="px-6 md:px-10 pb-20">
+      {/* Category art only: decorative, never offered as this business's own photo or used in page metadata. */}
+      <div className="nb-profile-band" aria-hidden="true">
+        <img src={profileArt.src} alt="" width={1200} height={675} decoding="async" style={{ objectPosition: profileArt.focus }} />
+      </div>
+      <p className="nb-art-note" style={{ marginTop: 8 }}>Image illustrates this business category. It is not a photo of {biz.name}.</p>
+
+      <section className="px-6 md:px-10 pt-8 pb-20">
         <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8">
           <div className="space-y-6">
             <div className="nb-panel p-6 space-y-4">

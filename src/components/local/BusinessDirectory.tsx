@@ -54,6 +54,7 @@ import {
   type TierFilter,
 } from "@/hooks/usePaginatedBusinesses";
 import { hasRealBusinessMedia } from "@/lib/businessImages";
+import { assignCategoryArt, categoryArtFor, CATEGORY_ART_FALLBACK, type CategoryArt } from "@/lib/categoryArt";
 import { trackGAEvent } from "@/components/GARouteTracker";
 import { businessSmsHref, businessTelHref, isValidBusinessPhone } from "@/lib/businessContact";
 
@@ -232,6 +233,12 @@ const BusinessDirectory = ({ townSlug, title, embedded }: Props) => {
     return map;
   }, [results]);
 
+  // Category art per listing, stepping to an alternative image when neighbours would match.
+  const resultArt = useMemo(
+    () => assignCategoryArt(results.map((b) => ({ id: b.slug, category: b.category, subcategory: b.subcategory }))),
+    [results],
+  );
+
   // Infinite-scroll sentinel: load more when the bottom marker enters view.
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
@@ -288,7 +295,7 @@ const BusinessDirectory = ({ townSlug, title, embedded }: Props) => {
                 </h2>
               </div>
             </div>
-            <div className="grid md:grid-cols-3 gap-5">
+            <div className="nb-grid grid md:grid-cols-3 gap-3">
               {featured.map((b) => (
                 <FeaturedTile key={b.slug} b={b} onOpen={() => { trackGAEvent.businessProfileOpen(bizPayload(b, "directory_featured")); setOpenBiz(b); }} />
               ))}
@@ -400,7 +407,7 @@ const BusinessDirectory = ({ townSlug, title, embedded }: Props) => {
       <section className={embedded ? "py-10" : "py-14 md:py-16 px-6 md:px-10"}>
         <div className="max-w-6xl mx-auto">
           {loading ? (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="nb-grid grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {Array.from({ length: 9 }).map((_, i) => (
                 <BusinessCardSkeleton key={i} />
               ))}
@@ -422,10 +429,10 @@ const BusinessDirectory = ({ townSlug, title, embedded }: Props) => {
             </div>
           ) : (
             <>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div className="nb-grid grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {results.map((b, i) => (
                   <React.Fragment key={b.slug}>
-                    <BusinessCard b={b} onOpen={() => { trackGAEvent.businessProfileOpen(bizPayload(b, "local_directory")); setOpenBiz(b); }} />
+                    <BusinessCard b={b} art={resultArt[i]} onOpen={() => { trackGAEvent.businessProfileOpen(bizPayload(b, "local_directory")); setOpenBiz(b); }} />
                     {i === 5 && <ClaimCtaCard />}
                     {i === 11 && <PromoteCtaCard />}
                   </React.Fragment>
@@ -435,6 +442,8 @@ const BusinessDirectory = ({ townSlug, title, embedded }: Props) => {
                   <BusinessCardSkeleton key={`more-${i}`} />
                 ))}
               </div>
+
+              <p className="nb-art-note">Images illustrate business categories. Photos supplied by a business appear on its own profile.</p>
 
               {/* Infinite-scroll sentinel + manual Load More */}
               {hasMore && (
@@ -568,6 +577,22 @@ const ContactPreview = ({ b, claimed }: { b: Business; claimed: boolean }) => (
   </div>
 );
 
+/** Category photograph for listings with no media of their own. Decorative: it never depicts the listed business. */
+const CategoryArtBand = ({ art, fill }: { art: CategoryArt; fill?: boolean }) => (
+  <div className={fill ? "nb-art nb-art-fill" : "nb-art"} aria-hidden="true">
+    <img
+      src={art.src}
+      alt=""
+      width={1200}
+      height={675}
+      loading="lazy"
+      decoding="async"
+      style={{ objectPosition: art.focus }}
+      onError={(e) => { const img = e.currentTarget; if (!img.dataset.fallback) { img.dataset.fallback = "1"; img.src = CATEGORY_ART_FALLBACK.src; } }}
+    />
+  </div>
+);
+
 const GhostPill = ({ icon, label }: { icon: React.ReactNode; label: string }) => (
   <span
     title="Business owners can personalize this profile."
@@ -597,24 +622,7 @@ const FeaturedTile = ({ b, onOpen }: { b: Business; onOpen: () => void }) => {
           <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19] via-[#0B0F19]/40 to-transparent" />
         </>
       ) : (
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(120% 80% at 0% 0%, rgba(94,234,212,0.16) 0%, transparent 55%), linear-gradient(180deg, #10141F 0%, #0B0F19 100%)",
-          }}
-        >
-          <div className="h-full w-full flex items-end p-5">
-            <div>
-              <p className="nb-eyebrow">
-                {b.category}
-              </p>
-              <p className="nb-card-title nb-card-title-lg mt-1.5">
-                {b.name}
-              </p>
-            </div>
-          </div>
-        </div>
+        <CategoryArtBand fill art={categoryArtFor({ id: b.slug, category: b.category, subcategory: b.subcategory })} />
       )}
       <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#5eead4]/15 backdrop-blur text-[#5eead4] text-[10px] font-semibold uppercase tracking-wider border border-[#5eead4]/30">
         <Sparkles className="w-3 h-3" /> Featured
@@ -703,7 +711,7 @@ const FeaturedTile = ({ b, onOpen }: { b: Business; onOpen: () => void }) => {
   );
 };
 
-const BusinessCard = ({ b, onOpen }: { b: Business; onOpen: () => void }) => {
+const BusinessCard = ({ b, onOpen, art }: { b: Business; onOpen: () => void; art?: CategoryArt }) => {
   const claimed = isMember(b);
   const elevated = Boolean(b.featured || claimed);
   const accent = b.featured ? "#c9a449" : "#5eead4";
@@ -794,8 +802,10 @@ const BusinessCard = ({ b, onOpen }: { b: Business; onOpen: () => void }) => {
       ) : (
         /* Text-first editorial header — for free/unclaimed AND elevated-without-media.
            No fake stock photo, no clipped acronym badge. Typography carries the card. */
-        <div className="relative px-6 pt-6">
-          <div className="flex items-center justify-between gap-3">
+        <div className="relative">
+          {/* Category art, not a photo of this business: decorative, and labelled beside the list. */}
+          <CategoryArtBand art={art ?? categoryArtFor({ id: b.slug, category: b.category, subcategory: b.subcategory })} />
+          <div className="flex items-center justify-between gap-3 px-6 pt-5">
             <span className="nb-eyebrow">
               {b.category}
             </span>

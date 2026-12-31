@@ -152,7 +152,7 @@ export default function OwnerTools() {
                     <ReferenceLine y={0} stroke="#b3261e" strokeWidth={1} />
                     <Tooltip formatter={(v: number, name: string) => [usd(v), name]} labelFormatter={m => `Month ${m}`} contentStyle={{ borderRadius: 10, border: '1px solid #e3e3e6', fontSize: 13, boxShadow: '0 8px 24px rgba(0,0,0,.08)' }} />
                     <Line type="linear" dataKey="base" name="Baseline" stroke="#8a8a8f" strokeWidth={2} strokeDasharray="5 4" dot={false} isAnimationActive={false} />
-                    <Line type="linear" dataKey="scenario" name="Scenario" stroke="#111111" strokeWidth={2.5} dot={false} activeDot={{ r: 4 }} isAnimationActive={false} />
+                    <Line type="linear" dataKey="scenario" name="Scenario" stroke="#2563eb" strokeWidth={2.5} dot={false} activeDot={{ r: 4 }} isAnimationActive={false} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
