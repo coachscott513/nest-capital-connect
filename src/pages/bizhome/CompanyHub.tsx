@@ -16,7 +16,8 @@ async function fetchRows(towns?: string[]): Promise<BizRecord[]> {
   const out: BizRecord[] = [];
   for (let from = 0; ; from += PAGE) {
     let q = supabase.from('businesses').select(HUB_SELECT).eq('is_active', true);
-    if (towns) q = q.in('town_slug', towns);
+    if (towns?.includes('unknown')) q = q.or('town_slug.in.(unknown,capital-district),town_slug.is.null');
+    else if (towns) q = q.in('town_slug', towns);
     const { data, error } = await q.order('slug').range(from, from + PAGE - 1);
     if (error) throw error;
     out.push(...((data ?? []) as unknown as BizRecord[]));

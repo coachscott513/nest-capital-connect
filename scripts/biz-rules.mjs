@@ -55,6 +55,7 @@ export const slugify = (s) =>
 // ── Hub grouping: verified municipality mapping by town slug (never postal-city text) ──
 export const HUB_GROUPS = {
   bethlehem: { name: "Bethlehem", towns: ["delmar", "bethlehem", "delmar-bethlehem", "slingerlands"] },
+  "location-pending": { name: "Municipality pending", towns: ["unknown", "capital-district"] },
 };
 const TOWN_TO_GROUP = Object.fromEntries(
   Object.entries(HUB_GROUPS).flatMap(([hub, g]) => g.towns.map((t) => [t, hub])),
@@ -63,7 +64,9 @@ const RESERVED_HUBS = new Set(["towns", "all", "unknown", "capital-district"]);
 
 export function hubSlugFor(b) {
   const town = clean(b.town_slug).toLowerCase();
-  if (!town || RESERVED_HUBS.has(town) || !/^[a-z0-9-]{2,80}$/.test(town)) return null;
+  // Missing municipality is explicitly labelled, never assigned to Bethlehem or a postal city.
+  if (!town || town === "unknown" || town === "capital-district") return "location-pending";
+  if (RESERVED_HUBS.has(town) || !/^[a-z0-9-]{2,80}$/.test(town)) return null;
   return TOWN_TO_GROUP[town] || town;
 }
 export const hubTownSlugs = (hub) => HUB_GROUPS[hub]?.towns || [hub];

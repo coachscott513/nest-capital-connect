@@ -65,7 +65,7 @@ describe('town hubs and nearby companies', () => {
   it('maps Bethlehem town slugs to one hub and never files an out-of-town record there', () => {
     expect(hubSlugFor(rows[6])).toBe('bethlehem');
     expect(hubSlugFor(rows[0])).toBe('schenectady');
-    expect(hubSlugFor(row({ town_slug: 'unknown' }))).toBeNull();
+    expect(hubSlugFor(row({ town_slug: 'unknown' }))).toBe('location-pending');
   });
   it('lists every visible profile once and only populated categories', () => {
     const hubs = buildHubs(rows);
