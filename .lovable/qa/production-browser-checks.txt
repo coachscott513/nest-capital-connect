@@ -1,0 +1,9 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+central-park-deli-and-grocery-gdfbqatw status 200 X-Robots None initial/loading/final title+description+canonical parity PASS
+nearby 6
+lighthouse-liquor-troy-518-235-4702 status 200 X-Robots None initial/loading/final title+description+canonical parity PASS
+nearby 6
+leckonby-s-plumbing-and-drain-cleaning-ygmr9tbq status 200 X-Robots None initial/loading/final title+description+canonical parity PASS
+nearby 3
+the-merriam-insurance-agency-sllz5w9e status 200 X-Robots None initial/loading/final title+description+canonical parity PASS
+nearby 3

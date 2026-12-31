@@ -1,0 +1,63 @@
+{
+  "businesses": 5045,
+  "hubsInSitemap": 259,
+  "sitemapUnique": 5519,
+  "sitemapTotal": 5519,
+  "unexpectedNoindex": [],
+  "conflictingCanonicals": [],
+  "missingMetadata": [],
+  "invalidBusinessEntities": [],
+  "duplicateHeads": [],
+  "validBusinessEntities": 5045,
+  "crawl": {
+    "hubPagesVisited": 316,
+    "reachableProfiles": 5043,
+    "expectedVisible": 5043,
+    "orphans": [],
+    "missingHubFiles": [],
+    "hiddenExceptions": [
+      "/biz/atm-stewart-s-shop-8smgqtue",
+      "/biz/ge-vernova-visitor-check-in-w53vswim"
+    ]
+  },
+  "examples": [
+    {
+      "slug": "central-park-deli-and-grocery-gdfbqatw",
+      "nearbyLinks": [
+        "/biz/central-park-middle-school-x_e9dlqg",
+        "/biz/centre-street-pub-2rnclmvq",
+        "/biz/chapli-and-platters-tizh31as",
+        "/biz/chez-nous-r-vkuyhg",
+        "/biz/chipotle-mexican-grill-iytn7liy",
+        "/biz/christine-caribbean-cuisine-catering-ll-q5tnwixg"
+      ]
+    },
+    {
+      "slug": "lighthouse-liquor-troy-518-235-4702",
+      "nearbyLinks": [
+        "/biz/manley-s-trading-post-troy-404-river-st-floor-2-troy-ny-12180",
+        "/biz/no-state-like-upstate-ny-retail-store-troy-ny-troy-518-687-1010",
+        "/biz/north-river-marketing-troy-518-243-8700",
+        "/biz/northway-wholesale-troy-518-495-6661",
+        "/biz/outspoken-media-troy-518-326-5500",
+        "/biz/provisions-community-food-storehouse-troy-518-272-4237"
+      ]
+    },
+    {
+      "slug": "leckonby-s-plumbing-and-drain-cleaning-ygmr9tbq",
+      "nearbyLinks": [
+        "/biz/mabee-farm-historic-site-wkzs3xr0",
+        "/biz/mariaville-construction-co-inc-t8e8aam4",
+        "/biz/mariaville-goat-farm-50erzyfw"
+      ]
+    },
+    {
+      "slug": "the-merriam-insurance-agency-sllz5w9e",
+      "nearbyLinks": [
+        "/biz/anatriello-agency-inc-w_j7powk",
+        "/biz/prime-haven-insurance-vssci2dk",
+        "/biz/stolz-agency-inc-uqroulrw"
+      ]
+    }
+  ]
+}

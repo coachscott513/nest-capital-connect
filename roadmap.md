@@ -4,8 +4,8 @@
 - [x] Region-wide paginated claim search; selected-record town; independent discovery/claim flags; two individually reviewed exclusions.
 - [x] Profile loading/error states, shared initial/final metadata, nearby links, populated static company hubs and split sitemap.
 - [x] Baseline fixture kept outside public assets, comparison script and tests.
-- [ ] Finish final production build, inspect its initial HTML/crawl set and compare final browser heads.
-- [ ] Finish QA report, operating/rollback notes and save final changes for separate publication.
+- [x] Final production build completed; initial HTML and settled heads match; all 5,043 visible eligible profiles reachable without JavaScript.
+- [x] QA report, URL/exception evidence and operating/rollback notes saved for separate publication.
 
 ## Retained pending individual identity/content review, not new exclusions
 - 41 active profiles outside the pre-existing static eligibility floor; four protected overrides remain included.
