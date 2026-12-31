@@ -192,7 +192,7 @@ const ActionChips = ({
     } catch {}
   };
   return (
-    <div className="mt-7 flex flex-wrap gap-2.5">
+    <div className="nb-scope mt-7 flex flex-wrap gap-2.5">
       {telHref && (
         <a href={telHref} className="nb-btn">
           <Phone className="w-4 h-4" /> Call Business

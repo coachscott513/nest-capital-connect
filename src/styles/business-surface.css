@@ -1,7 +1,8 @@
 /* Shared business card surface for the legacy-markup business destinations (/local cards, the business detail
    dialog and /biz profiles). Hook classes only: nothing here matches legacy colour utilities, so the public
-   palette's substring rules are not overridden globally. Values mirror the .bz-directory-* cards in biz.css. */
-.nb-card,.nb-panel,.nb-modal,.nb-profile{
+   palette's substring rules are not overridden globally. .nb-scope carries the tokens only (no background, layout
+   or font) for shared controls rendered outside a card, panel, dialog or profile wrapper. Values mirror the .bz-directory-* cards in biz.css. */
+.nb-card,.nb-panel,.nb-modal,.nb-profile,.nb-scope{
   --nb-font:"Geist Variable",Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --nb-paper:hsl(var(--card));--nb-ink:hsl(var(--foreground));--nb-soft:hsl(var(--muted-foreground));
   --nb-stone:hsl(var(--muted));--nb-canvas:hsl(var(--background));
@@ -10,7 +11,7 @@
   --nb-shadow-up:inset 0 1px 0 var(--nb-hi),0 4px 8px rgba(17,17,17,.05),0 22px 44px rgba(17,17,17,.11);
   --nb-ease:cubic-bezier(.22,.61,.36,1);--nb-focus:#0a66d8;
 }
-html.nest-public-palette:not(.nest-public-dark) :is(.nb-card,.nb-panel,.nb-modal,.nb-profile){
+html.nest-public-palette:not(.nest-public-dark) :is(.nb-card,.nb-panel,.nb-modal,.nb-profile,.nb-scope){
   --nb-paper:#ffffff;--nb-ink:#111111;--nb-soft:#6e6e73;--nb-stone:#f5f5f7;--nb-canvas:#f5f5f7;
   --nb-edge:rgba(17,17,17,.075);--nb-rule:rgba(17,17,17,.06);--nb-hi:#ffffff;
 }
@@ -81,7 +82,7 @@ a.nb-inset:hover{background:color-mix(in srgb,var(--nb-stone) 94%,var(--nb-ink))
 /* Business detail dialog */
 .nb-modal.nb-modal{border:1px solid var(--nb-edge);border-radius:28px;background:var(--nb-canvas);color:var(--nb-ink);
   font-family:var(--nb-font);letter-spacing:-.011em;box-shadow:0 2px 6px rgba(17,17,17,.08),0 40px 90px rgba(17,17,17,.28)}
-.nb-modal.nb-modal>button.absolute{display:grid;place-items:center;width:36px;height:36px;right:14px;top:14px;border-radius:999px;background:rgba(255,255,255,.92);color:#111;opacity:1;z-index:5;
+.nb-modal.nb-modal>button.absolute{display:grid;place-items:center;width:44px;height:44px;right:12px;top:12px;border-radius:999px;background:rgba(255,255,255,.92);color:#111;opacity:1;z-index:5;
   box-shadow:0 0 0 1px rgba(17,17,17,.08),0 2px 8px rgba(17,17,17,.14);transition:background-color .2s var(--nb-ease)}
 .nb-modal.nb-modal>button.absolute:hover{background:#fff}
 .nb-modal-head{background:var(--nb-paper);border-bottom:1px solid var(--nb-rule)}
