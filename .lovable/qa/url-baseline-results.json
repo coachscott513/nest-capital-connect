@@ -1,0 +1,212 @@
+{
+  "baseline": {
+    "urls": 5164,
+    "byGroup": {
+      "business": 5086,
+      "business_legacy": 1,
+      "town_guide": 53,
+      "other_protected": 24
+    },
+    "protected": 1217,
+    "byBuildStatus": {
+      "generated_standard": 5041,
+      "outside_static_build": 41,
+      "generated_override": 4,
+      "hold": 1,
+      "not_applicable": 77
+    }
+  },
+  "distinctAddressesCompared": 5179,
+  "sitemap": {
+    "files": {
+      "sitemap-pages.xml": 215,
+      "sitemap-businesses.xml": 5045,
+      "sitemap-companies.xml": 259
+    },
+    "total": 5519,
+    "unique": 5519,
+    "duplicates": 0
+  },
+  "baselineMissingFromSitemap": {
+    "count": 51,
+    "byGroup": {
+      "business": 41,
+      "business_legacy": 1,
+      "other_protected": 9
+    },
+    "byBuildStatus": {
+      "outside_static_build": 41,
+      "hold": 1,
+      "not_applicable": 9
+    },
+    "protectedMissing": [
+      "/biz/the-perfect-blend-cafe",
+      "/living-in/rotterdam",
+      "/local?biz=perfect-blend",
+      "/local?biz=us-mortgage",
+      "/local?category=Salon",
+      "/towns/albany",
+      "/towns/clifton-park",
+      "/towns/esperance",
+      "/towns/niskayuna",
+      "/dealdesk"
+    ],
+    "sample": [
+      "/biz/4-central-ave-q13z1das",
+      "/biz/bank-of-america-ng6cluhc",
+      "/biz/basic-creek-dam-nr95_99k",
+      "/biz/bath-fitters-dkmkvxja",
+      "/biz/boxwood-park-cdjw3ung",
+      "/biz/brandywine-branch-wcexkkpo",
+      "/biz/brazilian-jiu-jitsu-anry1spc",
+      "/biz/capital-restoration-services-p-fhb5n4",
+      "/biz/cell-phone-fix-er-tzmtfz-c",
+      "/biz/csx-car-shop-vdvdu1ws",
+      "/biz/delmar-bethlehem-8nes5o",
+      "/biz/dr-patricia-a-merritt-md-kljgiegc",
+      "/biz/duanesburg-central-school-district-ru_6zknm",
+      "/biz/eviction-squad-of-new-york-ji2b5wmw",
+      "/biz/eyes-to-sanitize-kwxtdtge",
+      "/biz/gateway-building-5xxc2ko0",
+      "/biz/general-electric-research-and-development-center-heliport-gfyztn5e",
+      "/biz/harborside-drive-retail-parking-w3sjnpk8",
+      "/biz/joralemon-park-disc-golf-course-npd93pco",
+      "/biz/kiwanis-park-rizq_abw",
+      "/biz/loading-dock-yfafx7si",
+      "/biz/n-delmar",
+      "/biz/nieuwleusen-o2lf-nv4",
+      "/biz/park-and-ride-mg3zqrgc",
+      "/biz/patriot-painting-and-specialty-services-tk1rin90",
+      "/biz/photographing-the-moments-yk9ll41o",
+      "/biz/planet-fittness-af_un7s8",
+      "/biz/portside-truck-repair-kbzxqzcc",
+      "/biz/princetown-xl97r5gk",
+      "/biz/rookies-jrhxncpw",
+      "/biz/royal-care-edwrqzro",
+      "/biz/schalmont-central-school-district-g-tlj3os",
+      "/biz/schenectady-belmont-pop-warner-sl4utwf8",
+      "/biz/sheffield-roofing-_1si27k8",
+      "/biz/stockade-xee4nrmy",
+      "/biz/westchester-woods-delmar",
+      "/biz/wrav-fm-ravena-go16ghnu",
+      "/biz/wrow-am-albany-sozfkw3o",
+      "/biz/wshz-fm-rotterdam-cuibltjs",
+      "/biz/wykv-fm-qmtj2vai",
+      "/biz/zumba-wwbnsndk",
+      "/biz/the-perfect-blend-cafe",
+      "/living-in/rotterdam",
+      "/local?biz=perfect-blend",
+      "/local?biz=us-mortgage",
+      "/local?category=Salon",
+      "/towns/albany",
+      "/towns/clifton-park",
+      "/towns/esperance",
+      "/towns/niskayuna",
+      "/dealdesk"
+    ]
+  },
+  "newSinceBaseline": {
+    "count": 406,
+    "biz": 0,
+    "hubs": 259
+  },
+  "previousSitemap": {
+    "urls": 5250,
+    "lostNow": [],
+    "addedNow": 269
+  },
+  "extraIndexedPaths": [
+    {
+      "path": "/living-in/albany/downtown-albany",
+      "inSitemap": false
+    },
+    {
+      "path": "/homes/search/albany",
+      "inSitemap": false
+    },
+    {
+      "path": "/businesses",
+      "inSitemap": false
+    },
+    {
+      "path": "/reviews",
+      "inSitemap": true
+    },
+    {
+      "path": "/towns/clifton-park-new",
+      "inSitemap": false
+    },
+    {
+      "path": "/listings/137a-elsmere-ave-delmar-ny",
+      "inSitemap": false
+    },
+    {
+      "path": "/investment-analyzer",
+      "inSitemap": false
+    },
+    {
+      "path": "/living-in/wilton",
+      "inSitemap": false
+    },
+    {
+      "path": "/investor/saratoga-multi-unit-market",
+      "inSitemap": true
+    },
+    {
+      "path": "/living-in/berne",
+      "inSitemap": false
+    },
+    {
+      "path": "/living-in/fort-plain",
+      "inSitemap": false
+    },
+    {
+      "path": "/markets/clifton-park-single-family-homes",
+      "inSitemap": false
+    },
+    {
+      "path": "/living-in/albany/warehouse-district",
+      "inSitemap": false
+    },
+    {
+      "path": "/cash-flow-report",
+      "inSitemap": true
+    },
+    {
+      "path": "/listings/22-lavery-drive-delmar",
+      "inSitemap": false
+    }
+  ],
+  "indexedOutsideStaticBuild": [
+    {
+      "path": "/biz/wrow-am-albany-sozfkw3o",
+      "inSitemap": false
+    },
+    {
+      "path": "/biz/csx-car-shop-vdvdu1ws",
+      "inSitemap": false
+    },
+    {
+      "path": "/biz/princetown-xl97r5gk",
+      "inSitemap": false
+    }
+  ],
+  "protectedExamples": [
+    {
+      "path": "/biz/central-park-deli-and-grocery-gdfbqatw",
+      "inSitemap": true
+    },
+    {
+      "path": "/biz/lighthouse-liquor-troy-518-235-4702",
+      "inSitemap": true
+    },
+    {
+      "path": "/biz/leckonby-s-plumbing-and-drain-cleaning-ygmr9tbq",
+      "inSitemap": true
+    },
+    {
+      "path": "/biz/the-merriam-insurance-agency-sllz5w9e",
+      "inSitemap": true
+    }
+  ]
+}

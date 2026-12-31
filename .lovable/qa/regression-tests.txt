@@ -1,0 +1,476 @@
+11:09:40 PM [vite] warning: `optimizeDeps.esbuildOptions` option was specified by "vite:react-swc" plugin. This option is deprecated, please use `optimizeDeps.rolldownOptions` instead.
+`esbuild` option is set to false, but `oxc` option was not set to false. `esbuild: false` does not have effect any more. If you want to disable the default transformation, which is now handled by Oxc, please set `oxc: false` instead.
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.7 [39m[90m/dev-server[39m
+
+ [32m✓[39m src/components/biz/EditionWaitlist.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[32m 155[2mms[22m[39m
+ [32m✓[39m src/components/biz/BizShell.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 197[2mms[22m[39m
+ [32m✓[39m src/components/feed/feedModel.test.ts [2m([22m[2m35 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+ [32m✓[39m src/lib/bizRules.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+Browserslist: browsers data (caniuse-lite) is 26 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[90mstderr[2m | src/components/PublicNavigation.test.tsx[2m > [22m[2mshared public navigation[2m > [22m[2mmarks the directory current only on /local, including filtered browsing
+[22m[39mWarning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at LinkWithRef (/persist/node_modules/react-router-dom/dist/umd/react-router-dom.development.js:810:9)
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at LinkWithRef (/persist/node_modules/react-router-dom/dist/umd/react-router-dom.development.js:810:9)
+    at nav
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at LinkWithRef (/persist/node_modules/react-router-dom/dist/umd/react-router-dom.development.js:810:9)
+    at nav
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at LinkWithRef (/persist/node_modules/react-router-dom/dist/umd/react-router-dom.development.js:810:9)
+    at nav
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at LinkWithRef (/persist/node_modules/react-router-dom/dist/umd/react-router-dom.development.js:810:9)
+    at nav
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at LinkWithRef (/persist/node_modules/react-router-dom/dist/umd/react-router-dom.development.js:810:9)
+    at nav
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at LinkWithRef (/persist/node_modules/react-router-dom/dist/umd/react-router-dom.development.js:810:9)
+    at nav
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at LinkWithRef (/persist/node_modules/react-router-dom/dist/umd/react-router-dom.development.js:810:9)
+    at nav
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at LinkWithRef (/persist/node_modules/react-router-dom/dist/umd/react-router-dom.development.js:810:9)
+    at div
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at Dialog (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at div
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at Dialog (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at div
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at Dialog (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at div
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at Presence (file:///persist/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at Provider (file:///persist/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at DialogPortal (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:84:11)
+    at Provider (file:///persist/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at Dialog (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at div
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at Presence (file:///persist/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at Provider (file:///persist/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at DialogPortal (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:84:11)
+    at Provider (file:///persist/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at Dialog (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at div
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at Presence (file:///persist/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at Provider (file:///persist/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at DialogPortal (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:84:11)
+    at Provider (file:///persist/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at Dialog (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at div
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at Presence (file:///persist/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at Provider (file:///persist/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at DialogPortal (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:84:11)
+    at Provider (file:///persist/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at Dialog (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at div
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at LinkWithRef (/persist/node_modules/react-router-dom/dist/umd/react-router-dom.development.js:810:9)
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at LinkWithRef (/persist/node_modules/react-router-dom/dist/umd/react-router-dom.development.js:810:9)
+    at nav
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at LinkWithRef (/persist/node_modules/react-router-dom/dist/umd/react-router-dom.development.js:810:9)
+    at nav
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at LinkWithRef (/persist/node_modules/react-router-dom/dist/umd/react-router-dom.development.js:810:9)
+    at nav
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at LinkWithRef (/persist/node_modules/react-router-dom/dist/umd/react-router-dom.development.js:810:9)
+    at nav
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at LinkWithRef (/persist/node_modules/react-router-dom/dist/umd/react-router-dom.development.js:810:9)
+    at nav
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at LinkWithRef (/persist/node_modules/react-router-dom/dist/umd/react-router-dom.development.js:810:9)
+    at nav
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at LinkWithRef (/persist/node_modules/react-router-dom/dist/umd/react-router-dom.development.js:810:9)
+    at nav
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at LinkWithRef (/persist/node_modules/react-router-dom/dist/umd/react-router-dom.development.js:810:9)
+    at div
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at Dialog (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at div
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at Dialog (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at div
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at Dialog (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at div
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at Presence (file:///persist/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at Provider (file:///persist/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at DialogPortal (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:84:11)
+    at Provider (file:///persist/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at Dialog (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at div
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at Presence (file:///persist/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at Provider (file:///persist/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at DialogPortal (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:84:11)
+    at Provider (file:///persist/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at Dialog (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at div
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at Presence (file:///persist/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at Provider (file:///persist/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at DialogPortal (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:84:11)
+    at Provider (file:///persist/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at Dialog (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at div
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at Presence (file:///persist/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at Provider (file:///persist/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at DialogPortal (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:84:11)
+    at Provider (file:///persist/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at Dialog (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at div
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+
+[90mstderr[2m | src/components/PublicNavigation.test.tsx[2m > [22m[2mshared public navigation[2m > [22m[2mretains the Homes current state on its child routes
+[22m[39mWarning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at LinkWithRef (/persist/node_modules/react-router-dom/dist/umd/react-router-dom.development.js:810:9)
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at LinkWithRef (/persist/node_modules/react-router-dom/dist/umd/react-router-dom.development.js:810:9)
+    at nav
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at LinkWithRef (/persist/node_modules/react-router-dom/dist/umd/react-router-dom.development.js:810:9)
+    at nav
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at LinkWithRef (/persist/node_modules/react-router-dom/dist/umd/react-router-dom.development.js:810:9)
+    at nav
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at LinkWithRef (/persist/node_modules/react-router-dom/dist/umd/react-router-dom.development.js:810:9)
+    at nav
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at LinkWithRef (/persist/node_modules/react-router-dom/dist/umd/react-router-dom.development.js:810:9)
+    at nav
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at LinkWithRef (/persist/node_modules/react-router-dom/dist/umd/react-router-dom.development.js:810:9)
+    at nav
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at LinkWithRef (/persist/node_modules/react-router-dom/dist/umd/react-router-dom.development.js:810:9)
+    at nav
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at LinkWithRef (/persist/node_modules/react-router-dom/dist/umd/react-router-dom.development.js:810:9)
+    at div
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at Dialog (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at div
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at Dialog (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at div
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at Dialog (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at div
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at Presence (file:///persist/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at Provider (file:///persist/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at DialogPortal (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:84:11)
+    at Provider (file:///persist/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at Dialog (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at div
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at Presence (file:///persist/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at Provider (file:///persist/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at DialogPortal (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:84:11)
+    at Provider (file:///persist/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at Dialog (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at div
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at Presence (file:///persist/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at Provider (file:///persist/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at DialogPortal (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:84:11)
+    at Provider (file:///persist/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at Dialog (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at div
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at Presence (file:///persist/node_modules/@radix-ui/react-presence/dist/index.mjs:19:11)
+    at Provider (file:///persist/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at DialogPortal (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:84:11)
+    at Provider (file:///persist/node_modules/@radix-ui/react-context/dist/index.mjs:27:15)
+    at Dialog (file:///persist/node_modules/@radix-ui/react-dialog/dist/index.mjs:25:5)
+    at div
+    at div
+    at header
+    at PublicNavigation (/dev-server/src/components/PublicNavigation.tsx:51:29)
+    at Router (/persist/node_modules/react-router/dist/umd/react-router.development.js:1174:17)
+    at MemoryRouter (/persist/node_modules/react-router/dist/umd/react-router.development.js:1069:7)
+
+ [32m✓[39m src/components/PublicNavigation.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m src/components/feed/categoryDirectory.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m src/components/feed/browseInventory.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m src/lib/ownerTools.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m src/lib/purchaseCalculator.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m src/components/feed/featuredPhotos.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m src/components/publicNavigationModel.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/lib/claimMatching.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m src/components/feed/rentalLinks.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m src/lib/categoryArt.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/lib/searchIntent.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/components/feed/browseState.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/components/feed/rentalDetails.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/components/feed/townNavigation.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/lib/desk.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/markets/config.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/lib/authReturnPath.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/lib/homeDirectorySearch.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/lib/geo.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m23 passed[39m[22m[90m (23)[39m
+[2m      Tests [22m [1m[32m189 passed[39m[22m[90m (189)[39m
+[2m   Start at [22m 23:09:40
+[2m   Duration [22m 7.89s[2m (transform 775ms, setup 1.20s, import 1.70s, tests 593ms, environment 8.87s)[22m
+

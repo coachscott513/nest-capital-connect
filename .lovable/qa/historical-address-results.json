@@ -1,0 +1,298 @@
+[
+  {
+    "requested": "/living-in/albany/downtown-albany",
+    "final": "/living-in/albany/downtown-albany",
+    "status": 200,
+    "title": "Downtown Albany Albany, NY | Capital District Nest",
+    "h1": [
+      "Explore Downtown Albany."
+    ],
+    "firstHeading": "Explore Downtown Albany.",
+    "canonical": [
+      "https://www.capitaldistrictnest.com/neighborhoods/downtown-albany"
+    ],
+    "robots": [
+      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    ]
+  },
+  {
+    "requested": "/homes/search/albany",
+    "final": "/homes/search/albany",
+    "status": 200,
+    "title": "Albany NY Homes for Sale & Smart Search | Capital District Nest",
+    "h1": [
+      "Search Albany NY homes for sale."
+    ],
+    "firstHeading": "Search Albany NY homes for sale.",
+    "canonical": [
+      "https://www.capitaldistrictnest.com/homes/search/albany"
+    ],
+    "robots": [
+      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    ]
+  },
+  {
+    "requested": "/businesses",
+    "final": "/businesses",
+    "status": 200,
+    "title": "Local Businesses | Capital District Nest",
+    "h1": [
+      "The businesses that make the Capital District worth living in."
+    ],
+    "firstHeading": "The businesses that make the Capital District worth living in.",
+    "canonical": [
+      "https://www.capitaldistrictnest.com/businesses"
+    ],
+    "robots": [
+      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    ]
+  },
+  {
+    "requested": "/reviews",
+    "final": "/reviews",
+    "status": 200,
+    "title": "Client Reviews | Capital District Nest Real Estate",
+    "h1": [
+      "Trusted by Capital District Investors & Homeowners"
+    ],
+    "firstHeading": "Trusted by Capital District Investors & Homeowners",
+    "canonical": [
+      "https://www.capitaldistrictnest.com/reviews"
+    ],
+    "robots": [
+      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    ]
+  },
+  {
+    "requested": "/towns/clifton-park-new",
+    "final": "/towns/clifton-park-new",
+    "status": 200,
+    "title": "Clifton Park New, NY Local Profile & Information | Capital District Nest",
+    "h1": [
+      "CLIFTON PARK NEW, NEW YORK"
+    ],
+    "firstHeading": "CLIFTON PARK NEW, NEW YORK",
+    "canonical": [
+      "https://www.capitaldistrictnest.com/towns/clifton-park-new"
+    ],
+    "robots": [
+      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    ]
+  },
+  {
+    "requested": "/listings/137a-elsmere-ave-delmar-ny",
+    "final": "/listings/137a-elsmere-ave-delmar-ny",
+    "status": 200,
+    "title": "137A Elsmere Ave | Bethlehem Central Schools | Delmar Homes for Sale",
+    "h1": [],
+    "firstHeading": "137A Elsmere Avenue, Delmar, NY 12054",
+    "canonical": [],
+    "robots": [
+      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    ]
+  },
+  {
+    "requested": "/investment-analyzer",
+    "final": "/investment-analyzer",
+    "status": 200,
+    "title": "Analyze a Property | Capital District Nest Homes",
+    "h1": [
+      "Analyze a Property"
+    ],
+    "firstHeading": "Analyze a Property",
+    "canonical": [
+      "https://www.capitaldistrictnest.com/investment-analyzer"
+    ],
+    "robots": [
+      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    ]
+  },
+  {
+    "requested": "/living-in/wilton",
+    "final": "/living-in/wilton",
+    "status": 200,
+    "title": "Living in Wilton, NY | Capital District Nest",
+    "h1": [
+      "Discover Wilton."
+    ],
+    "firstHeading": "Discover Wilton.",
+    "canonical": [
+      "https://www.capitaldistrictnest.com/living-in/wilton"
+    ],
+    "robots": [
+      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    ]
+  },
+  {
+    "requested": "/investor/saratoga-multi-unit-market",
+    "final": "/investor/saratoga-multi-unit-market",
+    "status": 200,
+    "title": "Saratoga County Multi-Unit Market Report (Cap Rates, ROI, Cash Flow)",
+    "h1": [
+      "Saratoga County Multi-Unit Market Report"
+    ],
+    "firstHeading": "Saratoga County Multi-Unit Market Report",
+    "canonical": [
+      "https://capitaldistrictnest.com/investor/saratoga-multi-unit-market"
+    ],
+    "robots": [
+      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    ]
+  },
+  {
+    "requested": "/living-in/berne",
+    "final": "/living-in/berne",
+    "status": 200,
+    "title": "Living in Berne, NY | Capital District Nest",
+    "h1": [
+      "Discover Berne."
+    ],
+    "firstHeading": "Discover Berne.",
+    "canonical": [
+      "https://www.capitaldistrictnest.com/living-in/berne"
+    ],
+    "robots": [
+      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    ]
+  },
+  {
+    "requested": "/living-in/fort-plain",
+    "final": "/living-in/fort-plain",
+    "status": 200,
+    "title": "Living in Fort Plain, NY | Capital District Nest",
+    "h1": [
+      "Discover Fort Plain."
+    ],
+    "firstHeading": "Discover Fort Plain.",
+    "canonical": [
+      "https://www.capitaldistrictnest.com/living-in/fort-plain"
+    ],
+    "robots": [
+      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    ]
+  },
+  {
+    "requested": "/markets/clifton-park-single-family-homes",
+    "final": "/markets/clifton-park-single-family-homes",
+    "status": 200,
+    "title": "Clifton Park NY Homes for Sale | Single-Family Market Guide | Capital District Nest",
+    "h1": [
+      "Clifton Park NY Homes for Sale"
+    ],
+    "firstHeading": "Clifton Park NY Homes for Sale",
+    "canonical": [
+      "https://capitaldistrictnest.com/markets/clifton-park-single-family-homes"
+    ],
+    "robots": [
+      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    ]
+  },
+  {
+    "requested": "/living-in/albany/warehouse-district",
+    "final": "/living-in/albany/warehouse-district",
+    "status": 200,
+    "title": "Warehouse District Albany, NY | Capital District Nest",
+    "h1": [
+      "Explore Warehouse District."
+    ],
+    "firstHeading": "Explore Warehouse District.",
+    "canonical": [
+      "https://www.capitaldistrictnest.com/neighborhoods/warehouse-district"
+    ],
+    "robots": [
+      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    ]
+  },
+  {
+    "requested": "/cash-flow-report",
+    "final": "/cash-flow-report",
+    "status": 200,
+    "title": "Albany Weekly Cash-Flow Report | Free Investor Hot Sheet",
+    "h1": [
+      "Albany Weekly Cash-Flow Report \u2014 Free Investor Hot Sheet"
+    ],
+    "firstHeading": "Albany Weekly Cash-Flow Report \u2014 Free Investor Hot Sheet",
+    "canonical": [
+      "https://capitaldistrictnest.com/cash-flow-report"
+    ],
+    "robots": [
+      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    ]
+  },
+  {
+    "requested": "/listings/22-lavery-drive-delmar",
+    "final": "/listings/22-lavery-drive-delmar",
+    "status": 200,
+    "title": "Capital District Nest",
+    "h1": [],
+    "firstHeading": "Capital District Nest",
+    "canonical": [],
+    "robots": [
+      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    ]
+  },
+  {
+    "requested": "/biz/wrow-am-albany-sozfkw3o",
+    "final": "/biz/wrow-am-albany-sozfkw3o",
+    "status": 200,
+    "title": "WROW-AM Albany \u2014 Glenmont, NY | Capital District Nest",
+    "h1": [
+      "WROW-AM Albany"
+    ],
+    "firstHeading": "WROW-AM Albany",
+    "canonical": [
+      "https://www.capitaldistrictnest.com/biz/wrow-am-albany-sozfkw3o"
+    ],
+    "robots": [
+      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    ]
+  },
+  {
+    "requested": "/biz/csx-car-shop-vdvdu1ws",
+    "final": "/biz/csx-car-shop-vdvdu1ws",
+    "status": 200,
+    "title": "CSX Car Shop \u2014 Selkirk, NY | Capital District Nest",
+    "h1": [
+      "CSX Car Shop"
+    ],
+    "firstHeading": "CSX Car Shop",
+    "canonical": [
+      "https://www.capitaldistrictnest.com/biz/csx-car-shop-vdvdu1ws"
+    ],
+    "robots": [
+      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    ]
+  },
+  {
+    "requested": "/biz/princetown-xl97r5gk",
+    "final": "/biz/princetown-xl97r5gk",
+    "status": 200,
+    "title": "Princetown \u2014 Princetown, NY | Capital District Nest",
+    "h1": [
+      "Princetown"
+    ],
+    "firstHeading": "Princetown",
+    "canonical": [
+      "https://www.capitaldistrictnest.com/biz/princetown-xl97r5gk"
+    ],
+    "robots": [
+      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    ]
+  },
+  {
+    "requested": "/biz/the-perfect-blend-cafe",
+    "final": "/biz/the-perfect-blend-cafe",
+    "status": 200,
+    "title": "Perfect Blend Cafe & Bakery \u2014 376 Delaware Ave, Delmar, Ne | Capital District Nest",
+    "h1": [
+      "Perfect Blend Cafe & Bakery"
+    ],
+    "firstHeading": "Perfect Blend Cafe & Bakery",
+    "canonical": [
+      "https://www.capitaldistrictnest.com/biz/perfect-blend-cafe-bakery-delmar"
+    ],
+    "robots": [
+      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    ]
+  }
+]
