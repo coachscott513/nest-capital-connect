@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, MapPin, Search } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
 import BizShell, { AdvisoryCta } from '@/components/biz/BizShell';
@@ -43,6 +43,11 @@ export default function BusinessHome() {
   };
   const [first, ...rest] = market.brand.headline.split(' ');
 
+  // Preserve old homepage deep links without putting real-estate sections on the business home.
+  const legacySections: Record<string,string> = { towns:'/home-search#towns', analyze:'/home-search#analyze', multifamily:'/home-search#multifamily', selling:'/home-search#selling', contact:'/home-search#contact', 'weekly-feed':'/weekly', search:'/homes/search', 'investment-properties':'/investment-properties', 'rehab-properties':'/rehab-properties', financing:'/financing', owners:'/home-search#selling', 'due-diligence':'/home-search#analyze', neighborhoods:'/home-search#towns', 'albany-rentals':'/rentals', 'troy-rentals':'/rentals', 'schenectady-rentals':'/rentals', 'saratoga-rentals':'/rentals', 'first-time-buyers':'/first-time-buyers', about:'/about-editorial' };
+  const legacy = legacySections[hash.slice(1)];
+  if (legacy) return <Navigate to={legacy} replace />;
+
   return (
     <BizShell market={market}>
       <SEOHead
@@ -60,12 +65,12 @@ export default function BusinessHome() {
       <section className="bz-hero" aria-labelledby="bz-hero-h">
         <div className="bz-hero-media">
           <img src={heroLarge.url} srcSet={`${heroSmall.url} 1100w, ${heroLarge.url} 1920w`} sizes="100vw" width={1920} height={1080}
-            alt="A shop owner in a dark apron stands in the doorway of her brick storefront on a tree-lined street" fetchPriority="high" decoding="async" />
+            alt="A shop owner in a dark apron stands in the doorway of her brick storefront on a tree-lined street" {...{ fetchpriority: 'high' }} decoding="async" />
         </div>
         <div className="bz-hero-in">
           <div className="bz-hero-copy">
             <p className="bz-pin"><MapPin aria-hidden /> {market.brand.pin}</p>
-            <h1 id="bz-hero-h">{first}<br />{rest.join(' ')}</h1>
+            <h1 id="bz-hero-h">{first}<br /><span>{rest.join(' ')}</span></h1>
             <p className="bz-hero-lede">{market.brand.lede}</p>
             <form className="bz-search" role="search" onSubmit={submit} aria-label={`Search ${market.name} companies, services and stories`}>
               <Search aria-hidden />

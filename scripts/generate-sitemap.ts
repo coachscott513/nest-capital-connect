@@ -27,6 +27,7 @@ type Entry = { path: string; changefreq?: string; priority?: string; lastmod?: s
 // ── Curated static + content hub routes ─────────────────────────────
 const STATIC: Entry[] = [
   { path: "/", changefreq: "daily", priority: "1.0" },
+  ...["/companies", "/owner-tools", "/founder-stories", "/radar", "/advisory-desk", "/home-search"].map(path => ({path, changefreq:"weekly", priority:"0.8"})),
   { path: "/local", changefreq: "daily", priority: "0.95" },
   { path: "/weekly", changefreq: "daily", priority: "0.95" },
   { path: "/homes", changefreq: "daily", priority: "0.9" },

@@ -5804,11 +5804,14 @@ export type Database = {
       }
       ask_nest_next_business_day: { Args: { _from?: string }; Returns: string }
       claim_first_admin: { Args: Record<PropertyKey, never>; Returns: string }
+      claim_normalize_address: { Args: { _value: string }; Returns: string }
+      claim_normalize_name: { Args: { _value: string }; Returns: string }
       desk_access_level: { Args: Record<PropertyKey, never>; Returns: string }
       desk_has_new_inquiry: {
         Args: Record<PropertyKey, never>
         Returns: boolean
       }
+      desk_is_available: { Args: Record<PropertyKey, never>; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -5821,7 +5824,31 @@ export type Database = {
         Args: { _max: number; _min: number; _t: string }
         Returns: boolean
       }
+      nearby_radar_items: {
+        Args: { _lat: number; _lng: number; _region: string }
+        Returns: {
+          address: string
+          distance: number
+          id: string
+          item_type: string
+          latitude: number
+          longitude: number
+          source_date: string
+          source_name: string
+          source_url: string
+          summary: string
+          title: string
+        }[]
+      }
+      private_desk_submit: {
+        Args: { _dry_run?: boolean; _payload: Json }
+        Returns: Json
+      }
       purge_ask_nest_pii: { Args: { retention_days?: number }; Returns: number }
+      submit_business_claim: {
+        Args: { _dry_run?: boolean; _payload: Json }
+        Returns: Json
+      }
       submit_desk_inquiry: {
         Args: { _dry_run?: boolean; _payload: Json }
         Returns: Json

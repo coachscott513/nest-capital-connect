@@ -48,9 +48,10 @@
 .bz-hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,6,6,.94) 0%,rgba(6,6,6,.86) 30%,rgba(6,6,6,.5) 50%,rgba(6,6,6,.06) 68%,rgba(6,6,6,0) 100%)}
 .bz-hero-in{min-height:clamp(540px,41vw,680px);display:flex;flex-direction:column;justify-content:center;padding:56px clamp(20px,5vw,72px);max-width:1680px;margin-inline:auto}
 .bz-hero-copy{max-width:720px}
+.bz-hero h1 span{white-space:nowrap}
 .bz-pin{display:flex;align-items:center;gap:12px;font-size:clamp(14px,1.4vw,19px);font-weight:700;letter-spacing:.24em;text-transform:uppercase}
 .bz-pin svg{font-size:1.25em}
-.bz-hero h1{margin-top:22px;font-size:clamp(46px,7vw,104px);line-height:.96;letter-spacing:-.04em;font-weight:700;text-wrap:balance}
+.bz-hero h1{margin-top:22px;font-size:clamp(46px,6.1vw,92px);line-height:.96;letter-spacing:-.04em;font-weight:700;text-wrap:balance}
 .bz-hero-lede{margin-top:24px;font-size:clamp(19px,2.3vw,33px);line-height:1.18;letter-spacing:-.015em;max-width:21em}
 .bz-search{margin-top:30px;display:flex;align-items:center;gap:6px;height:66px;max-width:650px;background:#fff;border-radius:999px;padding:0 8px 0 24px;color:var(--bz-ink)}
 .bz-search>svg{font-size:26px;color:#3a3a3c}
@@ -190,6 +191,9 @@ html .bz .bz-check input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-
   .bz-hero-media img{object-position:72% 22%}
   .bz-hero-media::after{background:linear-gradient(180deg,rgba(11,11,11,0) 45%,#0b0b0b 100%)}
   .bz-hero-in{min-height:0;padding:6px 20px 36px}
+  .bz-hero h1 span{white-space:normal}
+  .bz-hamlets{font-size:15px;gap:0 14px}
+  .bz-hamlets li+li::before{display:none}
   .bz-search{height:58px;padding-left:18px}
   .bz-search button{width:44px;height:44px}
   .bz .bz-graph{width:56%;right:2%;bottom:6%;opacity:.5}

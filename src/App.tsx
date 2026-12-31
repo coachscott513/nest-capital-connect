@@ -17,6 +17,15 @@ import GARouteTracker from "@/components/GARouteTracker";
 import { DelmarConfirmationProvider } from "@/contexts/DelmarConfirmationContext";
 import Index from "./pages/Index";
 import Home from "./pages/Home";
+import BusinessHome from "./pages/bizhome/BusinessHome";
+import Companies from "./pages/bizhome/Companies";
+import FreeClaim from "./pages/bizhome/FreeClaim";
+import OwnerTools from "./pages/bizhome/OwnerTools";
+import FounderStories, { FounderStory } from "./pages/bizhome/FounderStories";
+import ShareFounderStory from "./pages/bizhome/ShareFounderStory";
+import Radar from "./pages/bizhome/Radar";
+import PrivateDesk from "./pages/bizhome/PrivateDesk";
+import AdminBusinessPilot from "./pages/bizhome/AdminBusinessPilot";
 import Auth from "./pages/Auth";
 import AdminMediaStories from "./pages/AdminMediaStories";
 import AdminDashboard from "./pages/admin/AdminDashboard";
@@ -394,7 +403,7 @@ const NotFoundOrLegacyTown = () => {
 // the existing single route-aware contact system and its analytics contracts.
 const RouteContactTools = () => {
   const { pathname } = useLocation();
-  if (pathname === "/") return null;
+  if (/^\/(?:companies|owner-tools|founder-stories|radar|advisory-desk|claim-business|get-listed|local)(?:\/|$)/.test(pathname) || pathname === "/") return null;
   return <><MobileCtaBar /><PropertyToolsDock /><FloatingLiveAgent /></>;
 };
 
@@ -422,7 +431,16 @@ const App = () => {
               <PrerenderReadySignal />
             <RouteFade>
             <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<BusinessHome />} />
+          <Route path="/home-search" element={<Home />} />
+          <Route path="/companies" element={<Companies />} />
+          <Route path="/owner-tools" element={<OwnerTools />} />
+          <Route path="/founder-stories" element={<FounderStories />} />
+          <Route path="/founder-stories/share" element={<ShareFounderStory />} />
+          <Route path="/founder-stories/:slug" element={<FounderStory />} />
+          <Route path="/radar" element={<Radar />} />
+          <Route path="/advisory-desk" element={<PrivateDesk />} />
+          <Route path="/admin/business-pilot" element={<AdminBusinessPilot />} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/go/:slug" element={<GoRedirect />} />
           <Route path="/admin/outreach" element={<AdminOutreach />} />
@@ -687,8 +705,8 @@ const App = () => {
           {/* Local Business Solutions — pricing & upgrade */}
           <Route path="/pricing" element={<Pricing />} />
           {/* Concierge inquiry form for Featured / Spotlight upgrades (pilot mode) */}
-          <Route path="/claim-business" element={<ClaimBusiness />} />
-          <Route path="/get-listed" element={<ClaimBusiness />} />
+          <Route path="/claim-business" element={<FreeClaim />} />
+          <Route path="/get-listed" element={<FreeClaim />} />
           <Route path="/business" element={<BusinessLanding />} />
           <Route path="/for-businesses" element={<ForBusinesses />} />
           <Route path="/for-businesses/apply" element={<ForBusinessesApply />} />

@@ -1,7 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { useSearchParams } from "react-router-dom";
-import CleanHeader from "@/components/CleanHeader";
-import Footer from "@/components/Footer";
+import BizShell from "@/components/biz/BizShell";
 import BusinessDirectory from "@/components/local/BusinessDirectory";
 import LocalHero from "@/components/local/LocalHero";
 
@@ -24,7 +23,7 @@ const LocalPage = () => {
     "Search local businesses, services, restaurants, professionals, contractors, and community resources across the Capital District.";
 
   return (
-    <div className="min-h-screen bg-[#0B0F19] text-white">
+    <BizShell>
       <Helmet>
         <title>{title}</title>
         <meta name="description" content={description} />
@@ -39,13 +38,11 @@ const LocalPage = () => {
         <meta name="twitter:description" content={description} />
       </Helmet>
 
-      <CleanHeader />
       <LocalHero />
       <div id="directory">
         <BusinessDirectory />
       </div>
-      <Footer />
-    </div>
+    </BizShell>
   );
 };
 

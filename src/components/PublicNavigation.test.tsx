@@ -6,13 +6,13 @@ import PublicNavigation, { PUBLIC_NAV_LINKS } from './PublicNavigation';
 describe('shared public navigation', () => {
   it('places the directory immediately after Towns without changing other destinations', () => {
     expect(PUBLIC_NAV_LINKS).toEqual([
-      { label: 'Towns', to: '/#towns' },
+      { label: 'Towns', to: '/home-search#towns' },
       { label: 'Local Businesses', to: '/local' },
-      { label: 'Analyze', to: '/#analyze' },
-      { label: 'Multi-Family', to: '/#multifamily' },
+      { label: 'Analyze', to: '/home-search#analyze' },
+      { label: 'Multi-Family', to: '/home-search#multifamily' },
       { label: 'Homes', to: '/homes' },
-      { label: 'Selling', to: '/#selling' },
-      { label: 'Contact', to: '/#contact' },
+      { label: 'Selling', to: '/home-search#selling' },
+      { label: 'Contact', to: '/home-search#contact' },
     ]);
   });
 

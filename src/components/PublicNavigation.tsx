@@ -9,15 +9,15 @@ interface NavigationProps { settings?: ReactNode; towns?: unknown; townsLoading?
 
 /** Homepage sections are addressed as /#id so every link works from any public page. */
 export const PUBLIC_NAV_LINKS = [
-  { label: 'Towns', to: '/#towns' },
+  { label: 'Towns', to: '/home-search#towns' },
   { label: 'Local Businesses', to: '/local' },
-  { label: 'Analyze', to: '/#analyze' },
-  { label: 'Multi-Family', to: '/#multifamily' },
+  { label: 'Analyze', to: '/home-search#analyze' },
+  { label: 'Multi-Family', to: '/home-search#multifamily' },
   { label: 'Homes', to: '/homes' },
-  { label: 'Selling', to: '/#selling' },
-  { label: 'Contact', to: '/#contact' },
+  { label: 'Selling', to: '/home-search#selling' },
+  { label: 'Contact', to: '/home-search#contact' },
 ] as const;
-export const PUBLIC_NAV_CTA = { label: 'Get Started', to: '/#analyze' } as const;
+export const PUBLIC_NAV_CTA = { label: 'Get Started', to: '/home-search#analyze' } as const;
 
 export default function PublicNavigation({ settings }: NavigationProps) {
   const { pathname, hash } = useLocation();

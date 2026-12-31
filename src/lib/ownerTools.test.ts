@@ -18,8 +18,8 @@ describe('daily break-even', () => {
     const margin = dailyBreakEven({ extraMonthlyCost: 900, openDaysPerMonth: 25, contributionPerOrder: 0 });
     expect(days.ok).toBe(false);
     expect(margin.ok).toBe(false);
-    if (!days.ok) expect(days.errors.openDaysPerMonth).toBeTruthy();
-    if (!margin.ok) expect(margin.errors.contributionPerOrder).toBeTruthy();
+    if (days.ok === false) expect(days.errors.openDaysPerMonth).toBeTruthy();
+    if (margin.ok === false) expect(margin.errors.contributionPerOrder).toBeTruthy();
   });
 });
 

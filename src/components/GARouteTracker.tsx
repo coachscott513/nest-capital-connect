@@ -19,7 +19,10 @@ export const GARouteTracker = () => {
   const location = useLocation();
 
   useEffect(() => {
-    // Fire page_view on every route change
+    // Do not emit automatic analytics for private workflows or financial tools.
+    // Their inputs stay in page memory unless the visitor explicitly saves them.
+    if (/^\/(?:advisory-desk|owner-tools|founder-stories\/share|claim-business|get-listed|admin\/business-pilot)(?:\/|$)/.test(location.pathname)) return;
+    // Fire page_view on ordinary browse routes
     if (typeof window !== 'undefined' && window.gtag) {
       window.gtag('event', 'page_view', {
         page_path: location.pathname + location.search,

@@ -22,6 +22,27 @@
       "when": 1798731260059,
       "tag": "0002_business_first_markets_claims_tools_desk",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798735419270,
+      "tag": "0003_pilot_intake_safety_and_claim_validation",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798735882694,
+      "tag": "0004_pilot_verified_publications_and_nearby_radar",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798736052538,
+      "tag": "0005_private_pilot_revoke_default_public_grants",
+      "breakpoints": true
     }
   ]
 }

@@ -86,7 +86,7 @@ export default function Home() {
         title="Capital District Real Estate — Analyzed Honestly | Capital District Nest"
         description="Single-family homes, 2–4 unit cash-flow properties, and rural land across Albany, Saratoga, Schenectady, Rensselaer, and Schoharie counties. Run the numbers before you buy."
         keywords="Capital District real estate, Albany NY homes, Saratoga Springs homes, multifamily Albany NY, rural land Schoharie County, mortgage and tax calculator New York"
-        canonical="https://www.capitaldistrictnest.com/"
+        canonical="https://www.capitaldistrictnest.com/home-search"
         structuredData={STRUCTURED_DATA}
       />
       <a className="hp-skip" href="#main">Skip to content</a>
@@ -99,7 +99,7 @@ export default function Home() {
             <h1>Capital District Real Estate — Analyzed Honestly.</h1>
             <p className="hp-lede">Single-family homes, 2–4 unit cash-flow properties, and rural land across Albany, Saratoga, Schenectady, Rensselaer, and Schoharie counties.</p>
             <div className="hp-actions">
-              <Link className="hp-btn hp-btn-solid" to="/#analyze">Analyze Your Purchase</Link>
+              <Link className="hp-btn hp-btn-solid" to="/home-search#analyze">Analyze Your Purchase</Link>
               <Link className="hp-btn hp-btn-line" to={HOME_CONFIG.MLS_SEARCH_PATH}>Search Live MLS Homes</Link>
             </div>
             <p className="hp-hero-contact">
