@@ -6,7 +6,7 @@ export type ContactChannel = 'email' | 'text' | 'call';
 export const DESK_TOPICS: { kind: Exclude<DeskKind, 'real_estate'>; label: string; hint: string }[] = [
   { kind: 'media', label: 'Media', hint: 'Coverage, a founder story or a correction, in confidence.' },
   { kind: 'technology', label: 'Technology', hint: 'Websites, systems and how your profile is presented.' },
-  { kind: 'tools', label: 'Owner tools', hint: 'Questions about the calculators or a tool you need.' },
+  { kind: 'tools', label: 'Planning tools', hint: 'Questions about the planning tools or a tool you need.' },
 ];
 
 /** The only approved premises routes. Nothing else may be offered. */

@@ -17,3 +17,7 @@
 
 ## Verification limitation
 - Full isolated production build completed with exit 0 (including prerender and postbuild). Its temporary output was removed when the sandbox refreshed, so the final built-HTML inspection could not run. Browser checks exercised the running preview, not production.
+
+## Business-site refinement (Dec 31)
+- [x] Grouped full-width menu, Nearby Property Updates, Business Planning workspace
+- [x] Align business-site look and feel with Coach One Media (Geist, light display type, 64px bar, centered menu sheet, photo-led cards) using Nest's palette

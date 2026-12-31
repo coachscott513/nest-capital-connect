@@ -41,7 +41,7 @@ export default function Companies() {
       <SEOHead title={`${market.name} Companies — Local Business Directory | ${market.brand.siteName}`}
         description={`Search companies and services in ${market.submarkets.map(s => s.name).join(', ')}. Free profiles for every ${market.name}, ${market.state} business.`}
         canonical="https://www.capitaldistrictnest.com/companies" />
-      <PageIntro eyebrow={`${market.name}, ${market.state}`} title="Companies" lede={`Every record comes from the live directory for the Town of ${market.name}. Profiles are free to claim.`}>
+      <PageIntro eyebrow={`${market.name}, ${market.state}`} title="Companies" lede={`Businesses in the Town of ${market.name}. Profiles are free to claim.`}>
         <form className="bz-searchbar" role="search" onSubmit={submit}>
           <label className="bz-sr" htmlFor="bz-co-q">Search companies and services</label>
           <input id="bz-co-q" className="bz-input" type="search" value={draft} onChange={e => setDraft(e.target.value)} placeholder={market.brand.searchPlaceholder} maxLength={80} autoComplete="off" />

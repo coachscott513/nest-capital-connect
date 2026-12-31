@@ -13,8 +13,8 @@ export default function FounderStories() {
     <section className="bz-section" style={{ paddingTop: 12 }}><div className="bz-wrap">
       {isLoading && <p className="bz-status" role="status">Loading stories…</p>}
       {isError && <p className="bz-error" role="alert">Stories could not be loaded. Please try again later.</p>}
-      {data && data.length > 0 && <ul className="bz-insights">{data.map(s => <li className="bz-insight" key={s.id}><p className="bz-meta">{s.business_name}</p><h2 style={{ fontSize: 30 }}><Link to={`/founder-stories/${s.slug}`}>{s.headline}</Link></h2>{s.dek && <p>{s.dek}</p>}<Link className="bz-text-link" to={`/founder-stories/${s.slug}`}>Read the story</Link></li>)}</ul>}
-      {data && data.length === 0 && <div className="bz-empty"><h3>The first founder stories are still to come.</h3><p>No approved feature is published yet. We'd rather wait for a real story than fill this space with an invented one.</p><Link className="bz-pill" to="/founder-stories/share">Tell your founder story</Link></div>}
+      {data && data.length > 0 && <ul className="bz-insights">{data.map(s => <li className="bz-insight" key={s.id}><p className="bz-meta">{s.business_name}</p><h2 style={{ fontSize: 24 }}><Link to={`/founder-stories/${s.slug}`}>{s.headline}</Link></h2>{s.dek && <p>{s.dek}</p>}<Link className="bz-text-link" to={`/founder-stories/${s.slug}`}>Read the story</Link></li>)}</ul>}
+      {data && data.length === 0 && <div className="bz-empty"><h3>The first founder stories are still to come.</h3><p>Stories appear here once an owner and an editor have both approved them. Yours could be the first.</p><Link className="bz-pill" to="/founder-stories/share">Tell your founder story</Link></div>}
       {data && data.length > 0 && <Link className="bz-pill" style={{ marginTop: 32 }} to="/founder-stories/share">Tell your founder story</Link>}
     </div></section><AdvisoryCta />
   </BizShell>;

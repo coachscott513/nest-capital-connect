@@ -65,8 +65,8 @@ const BETHLEHEM: MarketConfig = {
     searchPlaceholder: 'Search companies, services and stories',
   },
   seo: {
-    title: 'Bethlehem Means Business — Local Companies, Owner Tools & Founder Stories | Capital District Nest',
-    description: 'Find Delmar, Elsmere, Glenmont, Slingerlands and Selkirk companies, claim your free business profile, and use owner tools built for the Town of Bethlehem, New York.',
+    title: 'Bethlehem Means Business — Local Companies, Business Planning & Founder Stories | Capital District Nest',
+    description: 'Find Delmar, Elsmere, Glenmont, Slingerlands and Selkirk companies, claim your free business profile, and plan with cash-runway and cost tools for the Town of Bethlehem, New York.',
   },
   features: { ownerTools: true, founderStories: true, radar: true, radarDelivery: false, advisoryDesk: true },
   footerLinks: [

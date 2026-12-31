@@ -87,12 +87,18 @@ export default function BusinessHome() {
 
       <div className="bz-features">
         <section className="bz-card bz-card-growth" aria-labelledby="bz-growth-h">
-          <p className="bz-eyebrow">Local Growth &amp; Intelligence</p>
-          <h2 id="bz-growth-h">Room to grow.</h2>
-          <p className="bz-card-text">Business tools, benchmarks &amp; expansion insights.</p>
-          <Link to="/owner-tools" className="bz-pill">Explore owner tools <ArrowRight aria-hidden /></Link>
-          <svg className="bz-graph" viewBox="0 0 280 150" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-            <path d="M4 146 44 114 58 120 108 82 132 96 176 50 208 68 272 6" /><path d="M250 4h22v22" />
+          <p className="bz-eyebrow">Planning</p>
+          <h2 id="bz-growth-h">Business Planning</h2>
+          <p className="bz-card-text">See how a change affects cash, costs and the sales you need.</p>
+          <Link to="/owner-tools" className="bz-card-go">Open planning tools <ArrowRight aria-hidden /></Link>
+          {/* Conceptual diagram only: two paths from one starting point. No axis values, no data. */}
+          <svg className="bz-graph" viewBox="0 0 300 190" fill="none" aria-hidden="true" focusable="false">
+            <g stroke="#d5d9e1" strokeWidth="1"><path d="M28 30h260M28 70h260M28 110h260" /></g>
+            <path d="M28 150h260" stroke="#9aa1ae" strokeWidth="1" />
+            <path d="M28 96 288 52" stroke="#7b8494" strokeWidth="2" strokeDasharray="5 5" strokeLinecap="round" />
+            <path d="M28 96 288 128" stroke="#1d4fd7" strokeWidth="2.5" strokeLinecap="round" />
+            <circle cx="28" cy="96" r="4.5" fill="#111214" /><circle cx="288" cy="52" r="3.5" fill="#7b8494" /><circle cx="288" cy="128" r="4" fill="#1d4fd7" />
+            <g fontSize="12" fontFamily="inherit" fill="#646870"><text x="282" y="42" textAnchor="end">Baseline</text><text x="282" y="146" textAnchor="end" fill="#173fae">Scenario</text><text x="28" y="172">Today</text><text x="288" y="172" textAnchor="end">Later</text></g>
           </svg>
         </section>
 
@@ -118,7 +124,7 @@ export default function BusinessHome() {
           <div className="bz-section-head">
             <div>
               <h2 id="bz-companies-h">Companies in {market.name}</h2>
-              <p className="bz-section-note">A few records from the live directory, rotated daily in alphabetical order. No company pays to appear here.</p>
+              <p className="bz-section-note">A changing selection from the directory. No company pays to appear here.</p>
             </div>
             <Link to="/companies" className="bz-text-link">Browse all companies <ArrowRight aria-hidden /></Link>
           </div>
@@ -134,10 +140,10 @@ export default function BusinessHome() {
         <div className="bz-wrap">
           <div className="bz-section-head">
             <div>
-              <h2 id="bz-insights-h">Insights</h2>
-              <p className="bz-section-note">Dated items from approved sources, each linked to the original. Nothing here is written or estimated by us.</p>
+              <h2 id="bz-insights-h">Local insights</h2>
+              <p className="bz-section-note">Dated local items, each linked to its original source.</p>
             </div>
-            {market.features.radar && <Link to="/radar" className="bz-text-link">3-Mile Storefront &amp; Building Radar <ArrowRight aria-hidden /></Link>}
+            {market.features.radar && <Link to="/radar" className="bz-text-link">Nearby Property Updates <ArrowRight aria-hidden /></Link>}
           </div>
           {insights.isLoading && <p className="bz-status" role="status">Loading insights…</p>}
           {insights.data && insights.data.length > 0 && (
@@ -155,7 +161,7 @@ export default function BusinessHome() {
             </ul>
           )}
           {(insights.isError || (insights.data && insights.data.length === 0)) && (
-            <div className="bz-empty" style={{ background: '#fff' }}><h3>No approved local items right now.</h3><p className="bz-status">Insights appear here only when an approved source publishes something dated and local.</p></div>
+            <div className="bz-empty" style={{ background: '#fff' }}><h3>No local insights right now.</h3><p className="bz-status">New items appear here when a local source publishes something dated.</p></div>
           )}
         </div>
       </section>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cashFlowScenario, dailyBreakEven } from './ownerTools';
+import { cashFlowScenario, cashFormFromSaved, cashSeries, costFormFromSaved, costImpact, dailyBreakEven, describeCashRunway, niceTicks, planningView, revenueSensitivity, shortfallLabel, toCashInput, CASH_EXAMPLE } from './ownerTools';
 
 describe('daily break-even', () => {
   it('needs 6 extra orders a day for $900 over 25 days at $6 per order', () => {
@@ -37,5 +37,97 @@ describe('cash-flow scenario', () => {
   });
   it('rejects an invalid horizon', () => {
     expect(cashFlowScenario({ startingCash: 0, monthlyRevenue: 0, monthlyCosts: 0, revenueChangePct: 0, addedMonthlyCost: 0, months: 0 }).ok).toBe(false);
+  });
+});
+
+const base = { startingCash: 10000, monthlyRevenue: 20000, monthlyCosts: 19000, revenueChangePct: 0, addedMonthlyCost: 0, months: 6 };
+
+describe('cash runway', () => {
+  it('takes a one-time cost from scenario cash once, at month 0', () => {
+    const r = cashFlowScenario({ ...base, oneTimeInvestment: 4000 });
+    expect(r).toMatchObject({ ok: true, scenarioStart: 6000, baseEnd: 16000, scenarioEnd: 12000, difference: -4000, scenarioNet: 1000 });
+    expect(cashSeries({ ...base, oneTimeInvestment: 4000 })[0]).toEqual({ month: 0, base: 10000, scenario: 6000 });
+  });
+  it('gives the same result for an older saved record with no one-time cost', () => {
+    const saved = { startingCash: 10000, monthlyRevenue: 20000, monthlyCosts: 19000, revenueChangePct: -20, addedMonthlyCost: 0, months: 6 };
+    const form = cashFormFromSaved(saved);
+    expect(form.oneTimeInvestment).toBe('0');
+    expect(cashFlowScenario(toCashInput(form))).toMatchObject({ ok: true, scenarioShortMonth: 4, scenarioEnd: -8000 });
+    expect(costFormFromSaved({ extraMonthlyCost: 900, openDaysPerMonth: 25, contributionPerOrder: 6 })).toEqual({ extraMonthlyCost: '900', openDaysPerMonth: '25', contributionPerOrder: '6' });
+  });
+  it('reports a shortfall at month 0 when starting cash is negative', () => {
+    const r = cashFlowScenario({ ...base, startingCash: -500 });
+    expect(r).toMatchObject({ ok: true, baseShortMonth: 0, scenarioShortMonth: 0 });
+    expect(shortfallLabel(0)).toBe('Short at the start (month 0)');
+  });
+  it('reports no shortfall when net cash flow is zero or cash lasts to the horizon', () => {
+    const flat = cashFlowScenario({ ...base, monthlyCosts: 20000 });
+    expect(flat).toMatchObject({ ok: true, baseNet: 0, scenarioShortMonth: null, scenarioEnd: 10000 });
+    // 10,000 falling 2,000 a month is exactly 0 at month 5: not below zero until month 6.
+    expect(cashFlowScenario({ ...base, monthlyCosts: 22000, months: 5 })).toMatchObject({ scenarioShortMonth: null, scenarioEnd: 0 });
+    expect(cashFlowScenario({ ...base, monthlyCosts: 22000, months: 6 })).toMatchObject({ scenarioShortMonth: 6 });
+    expect(shortfallLabel(null)).toBe('No shortfall within the modeled period');
+  });
+  it('rejects blank, non-finite and out-of-range inputs', () => {
+    const blank = cashFlowScenario(toCashInput({ ...CASH_EXAMPLE, monthlyRevenue: '', months: '2.5' }));
+    expect(blank.ok).toBe(false);
+    if (blank.ok === false) { expect(blank.errors.monthlyRevenue).toBeTruthy(); expect(blank.errors.months).toBeTruthy(); }
+    expect(cashFlowScenario({ ...base, revenueChangePct: -101 }).ok).toBe(false);
+    expect(cashFlowScenario({ ...base, revenueChangePct: Infinity }).ok).toBe(false);
+    expect(cashFlowScenario({ ...base, oneTimeInvestment: -1 }).ok).toBe(false);
+    expect(cashSeries({ ...base, months: 0 })).toEqual([]);
+    expect(describeCashRunway({ ...base, months: 0 })).toBe('');
+  });
+  it('compares downside, entered and upside revenue scenarios and clamps at -100%', () => {
+    const s = revenueSensitivity({ ...base, revenueChangePct: -15 }, 10);
+    expect(s.map(c => c.revenueChangePct)).toEqual([-25, -15, -5]);
+    expect(s.map(c => c.net)).toEqual([-4000, -2000, 0]);
+    expect(s.map(c => c.shortMonth)).toEqual([3, 6, null]);
+    expect(revenueSensitivity({ ...base, revenueChangePct: -95 }, 10)[0].revenueChangePct).toBe(-100);
+    expect(revenueSensitivity(base, NaN)).toEqual([]);
+  });
+  it('describes the calculated change in plain words', () => {
+    expect(describeCashRunway({ ...base, revenueChangePct: -20 })).toBe('With these changes, the scenario ends $24,000 below the baseline after 6 months. Cash first falls below zero in month 4. The baseline does not run short.');
+    expect(describeCashRunway(base)).toContain('ends at the same cash as the baseline');
+  });
+});
+
+describe('cost impact', () => {
+  it('shows monthly and per-day orders together for 900 / 25 / 6', () => {
+    const r = costImpact({ extraMonthlyCost: 900, openDaysPerMonth: 25, contributionPerOrder: 6 });
+    expect(r).toMatchObject({ ok: true, ordersPerMonth: 150, ordersPerDay: 6, costPerOpenDay: 36 });
+    if (r.ok) expect(r.sensitivity).toEqual([
+      { contributionPerOrder: 4.5, ordersPerMonth: 200, ordersPerDay: 8 },
+      { contributionPerOrder: 6, ordersPerMonth: 150, ordersPerDay: 6 },
+      { contributionPerOrder: 7.5, ordersPerMonth: 120, ordersPerDay: 5 },
+    ]);
+  });
+  it('rejects zero contribution, zero days and fractional days without dividing by zero', () => {
+    expect(costImpact({ extraMonthlyCost: 900, openDaysPerMonth: 25, contributionPerOrder: 0 }).ok).toBe(false);
+    expect(costImpact({ extraMonthlyCost: 900, openDaysPerMonth: 0, contributionPerOrder: 6 }).ok).toBe(false);
+    const frac = costImpact({ extraMonthlyCost: 900, openDaysPerMonth: 22.5, contributionPerOrder: 6 });
+    expect(frac.ok).toBe(false);
+    if (frac.ok === false) expect(frac.errors.openDaysPerMonth).toBe('Enter a whole number of open days.');
+    expect(costImpact({ extraMonthlyCost: NaN, openDaysPerMonth: 25, contributionPerOrder: 6 }).ok).toBe(false);
+  });
+  it('needs no extra orders when the added cost is zero', () => {
+    expect(costImpact({ extraMonthlyCost: 0, openDaysPerMonth: 25, contributionPerOrder: 6 })).toMatchObject({ ordersPerMonth: 0, ordersPerDay: 0 });
+  });
+});
+
+describe('planning view from the URL', () => {
+  it('defaults to cash runway and selects cost impact only when asked', () => {
+    expect(planningView(null)).toBe('cash-runway');
+    expect(planningView('anything')).toBe('cash-runway');
+    expect(planningView('cost-impact')).toBe('cost-impact');
+  });
+});
+
+describe('chart axis ticks', () => {
+  it('uses round steps that include zero and cover the data', () => {
+    expect(niceTicks([10000, 22000, -14000])).toEqual([-20000, -10000, 0, 10000, 20000, 30000]);
+    expect(niceTicks([10000, 16000])).toEqual([0, 5000, 10000, 15000, 20000]);
+    expect(niceTicks([0, 0])).toEqual([0, 1]);
+    expect(niceTicks([NaN, 500])).toEqual([0, 100, 200, 300, 400, 500]);
   });
 });

@@ -81,11 +81,11 @@ export default function FreeClaim() {
   return (
     <BizShell market={market}>
       <SEOHead title={`Find your ${market.name} business — Claim a Free Profile | ${market.brand.siteName}`} description="Find your business by name or street, request access, or add a new business free. All requests are reviewed for authority; ownership is never granted automatically." canonical="https://www.capitaldistrictnest.com/claim-business" />
-      <PageIntro eyebrow="Free business profiles" title={`Find your ${market.name} business`} lede="Claim the right location, request access to a managed record, or add a missing business. No payment, no automatic ownership and no real estate inquiry." />
+      <PageIntro eyebrow="Free business profiles" title={`Find your ${market.name} business`} lede="Claim the right location, request access to a managed record, or add a missing business. Profiles are free. We confirm your connection to the business before any access changes." />
       <section className="bz-section" style={{ paddingTop: 12 }}><div className="bz-wrap">
         {done ? (
           <div className="bz-panel" style={{ maxWidth: 680 }} role="status">
-            <h2>Your request is saved for review.</h2><p style={{ marginTop: 14 }}>Nothing has been published or claimed automatically. No email has been sent. An authorized reviewer will check your authority before any profile access changes.</p>
+            <h2>Your request is saved for review.</h2><p style={{ marginTop: 14 }}>A reviewer will confirm your connection to the business before any profile access changes. Nothing has been published or changed yet, and no email has been sent.</p>
             <Link to="/companies" className="bz-pill" style={{ marginTop: 24 }}>Back to companies</Link>
           </div>
         ) : <>

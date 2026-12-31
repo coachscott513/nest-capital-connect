@@ -14,6 +14,7 @@
     "postbuild": "node scripts/prerender-biz.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^6.0.2",
     "@hookform/resolvers": "^3.9.0",
     "@mendable/firecrawl-js": "^4.4.1",
     "@radix-ui/react-accordion": "^1.2.0",
@@ -85,6 +86,8 @@
     "@prerenderer/renderer-puppeteer": "^1.2.4",
     "@prerenderer/rollup-plugin": "^0.3.12",
     "@tailwindcss/typography": "^0.5.15",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "^22.5.5",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
@@ -96,6 +99,7 @@
     "eslint-plugin-react-hooks": "^5.1.0-rc.0",
     "eslint-plugin-react-refresh": "^0.4.9",
     "globals": "^15.9.0",
+    "jsdom": "^31.3.0",
     "lovable-tagger": "^1.1.7",
     "postcss": "^8.4.47",
     "postgres": "^4.1.1",
