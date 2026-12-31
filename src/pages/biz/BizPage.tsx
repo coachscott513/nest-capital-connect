@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { HUB_SELECT, MIN_CATEGORY_HUB, PROTECTED_OVERRIDES, bizHead, bizStreet, categorySlug, hubSlugFor, hubTownSlugs, isHubListable, isSuppressed, nearbyHubLinks, pickNearby, type BizRecord } from "@/lib/bizRules";
+import { HUB_SELECT, MIN_CATEGORY_HUB, NEARBY_MIN, NEARBY_TOWN_WINDOW, PROTECTED_OVERRIDES, bizHead, bizStreet, categorySlug, hubSlugFor, hubTownSlugs, isHubListable, isSuppressed, nearbyHubLinks, pickNearby, type BizRecord } from "@/lib/bizRules";
 import { dropStaticHead, staticSnapshotFor } from "@/lib/staticSnapshot";
 import { categoryArtFor } from '@/lib/categoryArt';
 import { useParams, Link } from "react-router-dom";
@@ -273,11 +273,12 @@ const DigitalChannels = ({ biz }: { biz: Business }) => {
         </div>
       ) : (
         <div className="nb-panel p-5 text-sm text-white/65 font-light leading-relaxed">
-          Social links pending.{" "}
+          Social links pending.
+          {isClaimable(biz) && <>{" "}
           <Link to={`/claim-business?slug=${biz.slug}`} className="text-white font-semibold hover:opacity-70 underline underline-offset-4">
-            Claim this profile
+            {claimLabel(biz)}
           </Link>{" "}
-          to add active channels.
+          to add active channels.</>}
         </div>
       )}
     </article>
@@ -349,7 +350,21 @@ const NearbyCompanies = ({ biz }: { biz: Business }) => {
     },
   });
   const group = (data ?? []).filter(r => isHubListable(r, PROTECTED_OVERRIDES) && categorySlug(r) === categorySlug(rec));
-  const nearby = data ? pickNearby(rec, data, undefined, PROTECTED_OVERRIDES) : [];
+  const sameCategory = data ? pickNearby(rec, data, undefined, PROTECTED_OVERRIDES) : [];
+  // Too few in the category: the next companies in the same town, in directory order, wrapping round.
+  const town = useQuery({
+    queryKey: ["biz-nearby-town", hub, biz.slug],
+    enabled: !!hub && !!data && sameCategory.length < NEARBY_MIN,
+    staleTime: 1000 * 60 * 30,
+    queryFn: async () => {
+      const q = () => supabase.from("businesses").select(HUB_SELECT).eq("is_active", true).in("town_slug", hubTownSlugs(hub!)).order("slug").limit(NEARBY_TOWN_WINDOW);
+      const [after, first] = await Promise.all([q().gt("slug", biz.slug), q().lt("slug", biz.slug)]);
+      if (after.error) throw after.error;
+      if (first.error) throw first.error;
+      return [...(after.data ?? []), ...(first.data ?? [])] as unknown as BizRecord[];
+    },
+  });
+  const nearby = data ? pickNearby(rec, data, undefined, PROTECTED_OVERRIDES, town.data ?? []) : [];
   const links = nearbyHubLinks(rec, group.length >= MIN_CATEGORY_HUB);
   return (
     <section className="nb-profile nb-nearby px-6 md:px-10 py-12" aria-labelledby="nb-nearby-h">

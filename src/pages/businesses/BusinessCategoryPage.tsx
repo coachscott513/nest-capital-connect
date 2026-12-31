@@ -366,7 +366,7 @@ const BusinessCategoryPage = () => {
               to="/claim-business"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/20 hover:border-white/40 bg-white/[0.04] hover:bg-white/[0.08] text-sm font-semibold transition"
             >
-              <CheckCircle className="w-4 h-4" /> Claim Your Business
+              <CheckCircle className="w-4 h-4" /> Claim your free profile
             </Link>
             <Link
               to="/business-spotlight-intake"

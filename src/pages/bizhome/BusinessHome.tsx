@@ -6,7 +6,10 @@ import BizShell, { AdvisoryCta } from '@/components/biz/BizShell';
 import CompanyList, { ART_NOTE } from '@/components/biz/CompanyList';
 import CategoryGallery from '@/components/biz/CategoryGallery';
 import { resolveMarket } from '@/markets/config';
-import { useDailyCompanies, useFounderStories, useMarketInsights } from '@/markets/useMarketData';
+import { useDailyCompanies, useEditions, useFounderStories, useMarketInsights } from '@/markets/useMarketData';
+import EditionWaitlistDialog, { EditionWaitlistForm } from '@/components/biz/EditionWaitlist';
+import skyline from '@/assets/home/albany-skyline-1200.webp.asset.json';
+import skylineSmall from '@/assets/home/albany-skyline-640.webp.asset.json';
 import heroLarge from '@/assets/biz/owner-natural-1260.webp.asset.json';
 import heroSmall from '@/assets/biz/owner-natural-760.webp.asset.json';
 import bakery from '@/assets/biz/bakery-worktable-1200.webp.asset.json';
@@ -23,6 +26,10 @@ export default function BusinessHome() {
   const stories = useFounderStories(market, '', 1);
   const insights = useMarketInsights(market);
   const feature = stories.data?.[0];
+  const { editions, upcoming, collecting } = useEditions(market);
+  const [wait, setWait] = useState<{ open: boolean; city: string; opener: HTMLElement | null }>({ open: false, city: '', opener: null });
+  const openWait = (city: string) => (e: { currentTarget: HTMLElement; preventDefault: () => void }) => { e.preventDefault(); setWait({ open: true, city, opener: e.currentTarget }); };
+  const others = editions.filter(e => e.slug !== market.marketId);
 
   useEffect(() => {
     if (!hash) return;
@@ -65,27 +72,61 @@ export default function BusinessHome() {
       <div className="bz-stages">
         <section className="bz-stage" aria-labelledby="bz-hero-h">
           <div className="bz-stage-copy">
-            <p className="bz-stage-eyebrow">{market.brand.pin}</p>
+            <p className="bz-stage-eyebrow bz-caps">{market.brand.eyebrow}</p>
             <h1 id="bz-hero-h">{market.brand.headline}</h1>
             <p className="bz-stage-sub">{market.brand.lede}</p>
             <div className="bz-stage-actions">
-              <Link to="/#companies" className="bz-pill">Explore companies</Link>
-              <Link to="/claim-business" className="bz-pill bz-pill-line">Claim your profile</Link>
+              <Link to="/companies" className="bz-pill">Explore {market.name}</Link>
+              <Link to="/claim-business" className="bz-link">Claim your free profile</Link>
             </div>
           </div>
-          <div className="bz-stage-media bz-stage-owner">
+          <div className="bz-stage-media bz-stage-owner bz-gray">
             <img src={heroLarge.url} srcSet={`${heroSmall.url} 760w, ${heroLarge.url} 1260w`} sizes="(min-width: 735px) 870px, 100vw" width={1260} height={840}
-              alt="A shop owner in a dark apron stands in the doorway of her brick storefront on a tree-lined street" {...{ fetchpriority: 'high' }} decoding="async" />
+              alt="A shop doorway on a brick storefront along a tree-lined street. Illustrative photograph." {...{ fetchpriority: 'high' }} decoding="async" />
           </div>
         </section>
 
-        <section className="bz-follow" aria-label={`Search ${market.name}`}>
-          <form className="bz-search" role="search" onSubmit={submit} aria-label={`Search ${market.name} companies, services and stories`}>
-            <Search aria-hidden />
-            <label className="bz-sr" htmlFor="bz-home-q">{market.brand.searchPlaceholder}</label>
-            <input id="bz-home-q" type="search" name="q" value={query} onChange={e => setQuery(e.target.value)} placeholder={market.brand.searchPlaceholder} maxLength={80} autoComplete="off" enterKeyHint="search" />
-            <button type="submit" aria-label="Search"><ArrowRight aria-hidden /></button>
-          </form>
+        <section className="bz-stage bz-stage-black bz-on-dark bz-stage-editions" aria-labelledby="bz-editions-h">
+          <div className="bz-stage-copy">
+            <p className="bz-stage-eyebrow bz-caps">Next editorial editions</p>
+            <h2 id="bz-editions-h">City spotlights are coming.</h2>
+            <ul className="bz-edition-names" aria-label="Upcoming and open city editions">
+              {others.map(e => (
+                <li key={e.slug}>
+                  {e.status === 'upcoming' && collecting
+                    ? <a href="#waitlist" onClick={openWait(e.slug)} aria-label={`${e.name}: get a launch alert`}>{e.name}</a>
+                    : <Link to={e.path}>{e.status === 'live' ? `Explore ${e.name}` : e.name}</Link>}
+                </li>
+              ))}
+            </ul>
+            <p className="bz-stage-sub">Free profiles are available across the Capital Region today.</p>
+            <div className="bz-stage-actions">
+              {upcoming.length > 0 && collecting && <a href="#waitlist" className="bz-pill" onClick={openWait('')}>Join the waitlist</a>}
+              <Link to="/claim-business" className="bz-link">Claim your free profile</Link>
+            </div>
+          </div>
+          <div className="bz-stage-media bz-stage-skyline bz-gray">
+            <img src={skyline.url} srcSet={`${skylineSmall.url} 640w, ${skyline.url} 1200w`} sizes="100vw" width={1200} height={675} alt="" loading="lazy" decoding="async" />
+            <p className="bz-stage-credit">Albany skyline: UpstateNYer (Matt H. Wade), <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, shown in grayscale</p>
+          </div>
+        </section>
+
+        <section className="bz-follow" aria-label="Search and explore by area">
+          <div className="bz-follow-row">
+            <form className="bz-search" role="search" onSubmit={submit} aria-label={`Search ${market.name} companies, services and stories`}>
+              <Search aria-hidden />
+              <label className="bz-sr" htmlFor="bz-home-q">{market.brand.searchPlaceholder}</label>
+              <input id="bz-home-q" type="search" name="q" value={query} onChange={e => setQuery(e.target.value)} placeholder={market.brand.searchPlaceholder} maxLength={80} autoComplete="off" enterKeyHint="search" />
+              <button type="submit" aria-label="Search"><ArrowRight aria-hidden /></button>
+            </form>
+            <nav className="bz-areas" aria-labelledby="bz-areas-h">
+              <h2 id="bz-areas-h">Explore by area</h2>
+              <ul>
+                {editions.map(e => <li key={e.slug}><Link to={e.path}>{e.name}</Link></li>)}
+                <li><Link to="/local">All Capital District</Link></li>
+              </ul>
+            </nav>
+          </div>
           <ul className="bz-hamlets" aria-label={`${market.name} hamlets`}>
             {market.submarkets.map(s => <li key={s.slug}><Link to={`/companies?area=${s.slug}`}>{s.name}</Link></li>)}
           </ul>
@@ -100,7 +141,7 @@ export default function BusinessHome() {
                 <p className="bz-stage-sub">{feature.dek || feature.business_name}</p>
                 <div className="bz-stage-actions">
                   <Link to={`/founder-stories/${feature.slug}`} className="bz-pill">Meet the owners</Link>
-                  <Link to="/founder-stories/share" className="bz-pill bz-pill-line">Tell your founder story</Link>
+                  <Link to="/founder-stories/share" className="bz-link">Tell your founder story</Link>
                 </div>
               </>
             ) : (
@@ -109,7 +150,7 @@ export default function BusinessHome() {
                 <p className="bz-stage-sub">How it began, what changed and what comes next.</p>
                 <div className="bz-stage-actions">
                   <Link to="/founder-stories/share" className="bz-pill">Tell your founder story</Link>
-                  <Link to="/founder-stories" className="bz-pill bz-pill-line">Read founder stories</Link>
+                  <Link to="/founder-stories" className="bz-link">Read founder stories</Link>
                 </div>
               </>
             )}
@@ -122,12 +163,12 @@ export default function BusinessHome() {
 
         <section className="bz-stage bz-stage-pale" aria-labelledby="bz-growth-h">
           <div className="bz-stage-copy">
-            <p className="bz-stage-eyebrow">Planning</p>
+            <p className="bz-stage-eyebrow">Owner Tools</p>
             <h2 id="bz-growth-h">Business Planning</h2>
             <p className="bz-stage-sub">See how a change affects cash, costs and the sales you need.</p>
             <div className="bz-stage-actions">
               <Link to="/owner-tools" className="bz-pill">Open planning tools</Link>
-              <Link to="/owner-tools?view=cost-impact" className="bz-pill bz-pill-line">Cost impact</Link>
+              <Link to="/owner-tools?view=cost-impact" className="bz-link">Cost impact</Link>
             </div>
           </div>
           {/* A drawing of the planning tool, not data: two paths from one starting point, no values. */}
@@ -138,14 +179,14 @@ export default function BusinessHome() {
                 <span className="bz-sheet-tag">Example scenario</span>
               </div>
               <svg viewBox="0 0 840 300" fill="none" focusable="false">
-                <defs><linearGradient id="bz-plan-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2563eb" stopOpacity=".16" /><stop offset="1" stopColor="#2563eb" stopOpacity="0" /></linearGradient></defs>
+                <defs><linearGradient id="bz-plan-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#111111" stopOpacity=".16" /><stop offset="1" stopColor="#111111" stopOpacity="0" /></linearGradient></defs>
                 <g stroke="#e8e8ed" strokeWidth="1"><path d="M40 40h780M40 100h780M40 160h780M40 220h780" /></g>
                 <path d="M40 250h780" stroke="#c7c7cc" strokeWidth="1" />
                 <path d="M40 170 C 200 150, 360 128, 520 104 S 760 66, 820 58 L820 250 L40 250Z" fill="url(#bz-plan-fill)" />
                 <path d="M40 170 C 220 164, 420 150, 820 132" stroke="#86868b" strokeWidth="2.5" strokeDasharray="6 7" strokeLinecap="round" />
-                <path d="M40 170 C 200 150, 360 128, 520 104 S 760 66, 820 58" stroke="#2563eb" strokeWidth="3.5" strokeLinecap="round" />
-                <circle cx="40" cy="170" r="6" fill="#1d1d1f" /><circle cx="820" cy="132" r="5" fill="#86868b" /><circle cx="820" cy="58" r="6.5" fill="#2563eb" />
-                <g fontFamily="inherit" fill="#6e6e73"><text x="806" y="156" textAnchor="end">Baseline</text><text x="806" y="42" textAnchor="end" fill="#2563eb" fontWeight="600">Scenario</text><text x="40" y="278">Today</text><text x="820" y="278" textAnchor="end">Month 12</text></g>
+                <path d="M40 170 C 200 150, 360 128, 520 104 S 760 66, 820 58" stroke="#111111" strokeWidth="3.5" strokeLinecap="round" />
+                <circle cx="40" cy="170" r="6" fill="#1d1d1f" /><circle cx="820" cy="132" r="5" fill="#86868b" /><circle cx="820" cy="58" r="6.5" fill="#111111" />
+                <g fontFamily="inherit" fill="#6e6e73"><text x="806" y="156" textAnchor="end">Baseline</text><text x="806" y="42" textAnchor="end" fill="#111111" fontWeight="600">Scenario</text><text x="40" y="278">Today</text><text x="820" y="278" textAnchor="end">Month 12</text></g>
               </svg>
             </div>
           </div>
@@ -195,7 +236,18 @@ export default function BusinessHome() {
         </div>
       </section>
 
+      {upcoming.length > 0 && (
+        <section id="waitlist" className="bz-wait-inline" tabIndex={-1} aria-labelledby="bz-wait-inline-h">
+          <div className="bz-wait-inline-in">
+            <h2 id="bz-wait-inline-h">Get a launch alert.</h2>
+            <p>One email when your city’s editorial edition opens. Browsing and claiming a free profile never need a signup.</p>
+            <EditionWaitlistForm regionSlug={market.regionSlug} editions={upcoming} collecting={collecting} />
+          </div>
+        </section>
+      )}
+
       {market.features.advisoryDesk && <AdvisoryCta />}
+      <EditionWaitlistDialog open={wait.open} onOpenChange={open => setWait(w => ({ ...w, open }))} returnFocus={wait.opener} regionSlug={market.regionSlug} editions={upcoming} city={wait.city} collecting={collecting} />
     </BizShell>
   );
 }

@@ -106,7 +106,7 @@ const LocalHero = () => {
               onClick={() => track("local_hero_cta_click", { cta: "claim_business" })}
               className="bz-pill bz-pill-line"
             >
-              <Building2 aria-hidden /> Claim Your Business
+              <Building2 aria-hidden /> Claim your free profile
             </Link>
           </div>
           <div className="bz-chips">
@@ -150,14 +150,10 @@ const LocalHero = () => {
               onClick={() => track("local_hero_cta_click", { cta: "claim_business_strip" })}
               className="bz-go"
             >
-              Claim Profile
+              Claim your free profile
             </Link>
-            <Link
-              to="/pricing"
-              onClick={() => track("local_hero_cta_click", { cta: "featured_placement" })}
-              className="bz-go"
-            >
-              Request Featured Placement
+            <Link to="/companies/towns" className="bz-go">
+              Companies by town
             </Link>
           </div>
         </div>

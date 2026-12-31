@@ -1027,8 +1027,8 @@ const TownPageTemplate = ({ town, beforeFooter, afterHero }: Props) => {
               Own a business in {name}?
             </h2>
             <p className="mt-6 text-base md:text-lg text-white/70 font-light leading-relaxed">
-              Your business may already be listed on Capital District Nest. Claim your profile,
-              update your information, add photos, submit events, or request featured placement.
+              Your business may already be listed on Capital District Nest. Claim your free profile
+              to update your information.
             </p>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
               <Link
@@ -1056,7 +1056,7 @@ const TownPageTemplate = ({ town, beforeFooter, afterHero }: Props) => {
                 className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition"
                 style={{ backgroundColor: TEAL }}
               >
-                Claim or Add Business <ArrowRight className="w-4 h-4" />
+                Claim your free profile <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to={premierHref}

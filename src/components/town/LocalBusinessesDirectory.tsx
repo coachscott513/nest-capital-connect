@@ -300,13 +300,13 @@ const LocalBusinessesDirectory = ({
             Own a business in the Capital District?
           </h3>
           <p className="text-foreground/60 mb-6 max-w-lg mx-auto">
-            Join {businesses.length}+ local businesses already listed. Start FREE, upgrade anytime.
+            Join {businesses.length}+ local businesses already listed. Profiles are free.
           </p>
           <a
-            href="/pricing"
+            href="/claim-business"
             className="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors shadow-[0_8px_24px_rgba(13,110,102,0.3)]"
           >
-            Local Business Solutions — FREE
+            Claim your free profile
           </a>
         </div>
       </div>
@@ -376,8 +376,8 @@ const LocalBusinessesDirectory = ({
               </p>
               <p className="text-xs text-foreground/50 text-center pt-2">
                 Want your business here?{" "}
-                <a href="/pricing" className="text-primary underline font-medium">
-                  Get listed FREE
+                <a href="/claim-business" className="text-primary underline font-medium">
+                  Claim your free profile
                 </a>
               </p>
             </div>

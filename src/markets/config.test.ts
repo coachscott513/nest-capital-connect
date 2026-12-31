@@ -17,3 +17,12 @@ describe('Bethlehem market geography', () => {
   expect(DEFAULT_MARKET.features.radarDelivery).toBe(false);
  });
 });
+
+describe('editorial editions', () => {
+ it('keeps Bethlehem live and the four cities upcoming, each opening live directory results',()=>{
+  expect(DEFAULT_MARKET.editions.map(e=>[e.slug,e.status,e.path])).toEqual([
+   ['bethlehem','live','/companies'],['albany','upcoming','/companies/albany'],['schenectady','upcoming','/companies/schenectady'],
+   ['troy','upcoming','/companies/troy'],['saratoga-springs','upcoming','/companies/saratoga-springs'],
+  ]);
+ });
+});

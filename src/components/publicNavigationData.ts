@@ -133,7 +133,7 @@ export const SECTION_DEFS: MegaSection[] = [
       {
         title: "Owners",
         links: [
-          { label: "Claim Your Business", href: "/claim-business" },
+          { label: "Claim your free profile", href: "/claim-business" },
           { label: "Request a Spotlight", href: "/for-businesses/apply" },
           { label: "Editorial Standards", href: "/editorial-policy" },
         ],
@@ -236,14 +236,14 @@ export const SECTION_DEFS: MegaSection[] = [
         title: "Grow with Nest",
         links: [
           { label: "Grow Your Business", href: "/for-businesses" },
-          { label: "Pricing", href: "/pricing" },
+          { label: "Claim your free profile", href: "/claim-business" },
           { label: "Request a Spotlight", href: "/for-businesses/apply" },
         ],
       },
       {
         title: "Manage",
         links: [
-          { label: "Claim Your Business", href: "/claim-business" },
+          { label: "Claim your free profile", href: "/claim-business" },
           { label: "Partner Sign-In", href: "/partner-auth" },
           { label: "Editorial Standards", href: "/editorial-policy" },
         ],

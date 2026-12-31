@@ -35,7 +35,6 @@ export function EditionWaitlistForm({ regionSlug, editions, city: preset = '', c
   useEffect(() => { setCity(preset); }, [preset]);
   useEffect(() => { if (autoFocus) first.current?.focus(); }, [autoFocus]);
   const chosen = editions.find(e => e.slug === city);
-  const place = chosen?.name || 'your city';
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -97,7 +96,7 @@ export function EditionWaitlistForm({ regionSlug, editions, city: preset = '', c
         <label className="bz-check">
           <input id={`${id}-consent`} type="checkbox" checked={consent} onChange={e => { setConsent(e.target.checked); setErrors(p => ({ ...p, consent: undefined })); }}
             aria-invalid={!!errors.consent} aria-describedby={errors.consent ? `${id}-consent-err` : undefined} />
-          <span>Email me once when the {place} editorial edition launches.</span>
+          <span>{chosen ? `Email me once when the ${chosen.name} editorial edition launches.` : 'Email me once when my city’s editorial edition launches.'}</span>
         </label>
         {errors.consent && <p id={`${id}-consent-err`} className="bz-error" role="alert">{errors.consent}</p>}
       </div>

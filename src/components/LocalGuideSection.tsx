@@ -344,9 +344,9 @@ const LocalGuideSection = ({ townName, townSlug, categories }: LocalGuideSection
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Button variant="outline" asChild>
-              <Link to={`/pricing`}>
+              <Link to={`/claim-business`}>
                 <CheckCircle className="w-4 h-4 mr-2" />
-                Join Our Community
+                Claim your free profile
               </Link>
             </Button>
           </div>

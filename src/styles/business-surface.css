@@ -1,6 +1,6 @@
 /* Shared business surface for the legacy-markup business destinations (/local listings, the business detail
-   dialog and /biz profiles), in the That's Big Time look: square pale picture tiles, no borders or shadows, blue pill
-   and plain blue link actions, system type. Hook classes only: nothing here matches legacy colour utilities, so the
+   dialog and /biz profiles), in the That's Big Time look: square pale picture tiles, no borders or shadows, ink pill
+   and underlined ink link actions (monochrome), system type. Hook classes only: nothing here matches legacy colour utilities, so the
    public palette's substring rules are not overridden globally. .nb-scope carries the tokens only (no background,
    layout or font) for shared controls rendered outside a card, panel, dialog or profile wrapper. */
 .nb-card,.nb-panel,.nb-modal,.nb-profile,.nb-scope,.nb-grid,.nb-art-note{
@@ -12,7 +12,7 @@
 }
 html.nest-public-palette:not(.nest-public-dark) :is(.nb-card,.nb-panel,.nb-modal,.nb-profile,.nb-scope,.nb-grid,.nb-art-note){
   --nb-paper:#ffffff;--nb-ink:#1d1d1f;--nb-soft:#6e6e73;--nb-stone:#f5f5f7;--nb-canvas:#ffffff;
-  --nb-accent:#2563eb;--nb-accent-hover:#1d4fd8;--nb-on-accent:#ffffff;--nb-edge:rgba(0,0,0,.1);--nb-rule:rgba(0,0,0,.08);--nb-focus:#2563eb;
+  --nb-accent:#111111;--nb-accent-hover:#333333;--nb-on-accent:#ffffff;--nb-edge:rgba(0,0,0,.1);--nb-rule:rgba(0,0,0,.08);--nb-focus:#111111;
 }
 
 /* Listing tile */
@@ -102,3 +102,23 @@ a.nb-inset:hover{color:var(--nb-accent)}
 /* Regional directory headings and labels inside the business shell. */
 #directory :is(h1,h2,h3):is([class*="font-extralight"],[class*="font-light"]){font-weight:600 !important;letter-spacing:-.02em !important}
 #directory :is(p,span)[class*="tracking-[0."]{letter-spacing:.04em !important}
+
+/* Monochrome: text actions are ink, so they carry an underline instead of colour. */
+.nb-card-go,.nb-card .directory-profile-cta,.nb-card .directory-claim-cta,.nb-btn-quiet{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.nb-btn-quiet{border-color:transparent;padding-inline:6px}
+/* Nearby companies on a profile: ordinary links, no cards. */
+.nb-nearby{background:var(--nb-stone);color:var(--nb-ink);font-family:var(--nb-font)}
+.nb-nearby-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:0 32px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.nb-nearby-list li{padding:10px 0;border-bottom:1px solid var(--nb-rule);font-size:16px;line-height:1.35}
+.nb-nearby-list a{color:var(--nb-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.nb-nearby-note{display:block;font-size:14px;color:var(--nb-soft)}
+.nb-nearby-hubs{margin-top:18px;display:flex;flex-wrap:wrap;gap:4px 24px;font-size:16px}
+.nb-nearby-hubs a{display:inline-flex;align-items:center;min-height:44px;color:var(--nb-ink);text-decoration:underline;text-underline-offset:4px}
+/* Server-written profile facts, shown while the live profile loads or after a transient failure. */
+.nb-static-facts,.bz-hub-static{max-width:760px;margin:0 auto;padding:56px 22px;background:#fff;color:#1d1d1f;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif}
+:is(.nb-static-facts,.bz-hub-static) :is(h1,h2){font-weight:600;letter-spacing:-.02em;margin:18px 0 8px;color:#1d1d1f}
+:is(.nb-static-facts,.bz-hub-static) h1{font-size:clamp(30px,6vw,44px);line-height:1.08}
+:is(.nb-static-facts,.bz-hub-static) h2{font-size:22px}
+:is(.nb-static-facts,.bz-hub-static) :is(p,ul){margin:10px 0;color:#1d1d1f}
+:is(.nb-static-facts,.bz-hub-static) ul{padding-left:20px;list-style:disc}
+:is(.nb-static-facts,.bz-hub-static) a{color:#111 !important;text-decoration:underline}

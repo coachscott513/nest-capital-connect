@@ -270,7 +270,7 @@ const BusinessLanding = () => {
             We're a local startup building better local search for the Capital District — helping residents discover businesses, services, events, homes, and community resources by town.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <PrimaryBtn to="/claim-business">Claim Your Business</PrimaryBtn>
+            <PrimaryBtn to="/claim-business">Claim your free profile</PrimaryBtn>
             <SecondaryBtn href="#business-help">Get Business Help</SecondaryBtn>
           </div>
         </div>

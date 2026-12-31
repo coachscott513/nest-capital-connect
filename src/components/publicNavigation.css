@@ -1,10 +1,10 @@
-/* Shared public navigation in the That's Big Time look: a 48px translucent bar, 15px/600 wordmark, 12px links and one small blue pill. */
+/* Shared public navigation in the That's Big Time look: a 48px translucent bar, 15px/600 wordmark, 12px links and one small ink pill (monochrome). */
 :is(.nest-public-nav, .nest-nav-mobile-panel) {
   --nav-bg: 240 17% 98%;
   --nav-ink: 240 3% 12%;
   --nav-muted: 240 3% 12% / .8;
   --nav-line: 0 0% 0% / .06;
-  --nav-blue: 221 83% 53%;
+  --nav-blue: 0 0% 7%; --nav-on-blue: 0 0% 100%;
   font-family: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
   color: hsl(var(--nav-ink));
 }
@@ -13,7 +13,7 @@ html.nest-public-dark :is(.nest-public-nav, .nest-nav-mobile-panel) {
   --nav-ink: 0 0% 96%;
   --nav-muted: 240 4% 78%;
   --nav-line: 240 4% 24%;
-  --nav-blue: 217 100% 68%;
+  --nav-blue: 0 0% 100%; --nav-on-blue: 0 0% 7%;
 }
 .nest-public-nav { position: sticky; top: 0; z-index: 80; background: hsl(var(--nav-bg) / 0.85); border-bottom: 1px solid hsl(var(--nav-line)); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
 .nest-nav-bar { display: flex; align-items: center; gap: 14px; max-width: 1068px; min-height: 48px; margin: 0 auto; padding: 0 22px; }

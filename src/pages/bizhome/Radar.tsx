@@ -17,11 +17,11 @@ const day = (iso: string) => { const d = new Date(`${iso}T12:00:00`); return Num
 const Coverage = ({ label }: { label: string }) => (
   <figure className="bz-coverage">
     <svg viewBox="0 0 220 220" role="img" aria-label={`Diagram: a circle with a three-mile radius around ${label}`}>
-      <circle cx="110" cy="110" r="96" fill="#f5f5f7" stroke="#2563eb" strokeWidth="1.5" />
+      <circle cx="110" cy="110" r="96" fill="#f5f5f7" stroke="#111111" strokeWidth="1.5" />
       <circle cx="110" cy="110" r="64" fill="none" stroke="#c7c7cc" strokeDasharray="2 5" />
       <circle cx="110" cy="110" r="32" fill="none" stroke="#c7c7cc" strokeDasharray="2 5" />
-      <line x1="110" y1="110" x2="206" y2="110" stroke="#2563eb" strokeWidth="1.5" />
-      <circle cx="110" cy="110" r="5" fill="#2563eb" />
+      <line x1="110" y1="110" x2="206" y2="110" stroke="#111111" strokeWidth="1.5" />
+      <circle cx="110" cy="110" r="5" fill="#111111" />
       <text x="110" y="98" textAnchor="middle" fontSize="13" fontWeight="600" fill="#1d1d1f">{label.length > 22 ? `${label.slice(0, 21)}…` : label}</text>
       <text x="158" y="126" textAnchor="middle" fontSize="12" fill="#1d1d1f">3 miles</text>
     </svg>

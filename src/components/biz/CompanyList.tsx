@@ -37,9 +37,9 @@ export default function CompanyList({ rows, variant = 'rows' }: { rows: CompanyR
                 {place && <p className="bz-tile-sub">{place}</p>}
                 <div className="bz-tile-actions">
                   <Link className="bz-pill" to={`/biz/${b.slug}`} tabIndex={-1} aria-hidden="true">View profile</Link>
-                  {site && <a className="bz-pill bz-pill-line" href={site} target="_blank" rel="noopener noreferrer" aria-label={`${b.name} website (opens in a new tab)`}>Website <ArrowUpRight aria-hidden /></a>}
+                  {site && <a className="bz-link" href={site} target="_blank" rel="noopener noreferrer" aria-label={`${b.name} website (opens in a new tab)`}>Website <ArrowUpRight aria-hidden /></a>}
                 </div>
-                <Link className="bz-tile-claim" to={`/claim-business?slug=${encodeURIComponent(b.slug)}`} aria-label={`${b.is_claimed ? 'Request access to' : 'Claim'} the ${b.name} profile`}>{b.is_claimed ? 'Request access' : 'Claim free'}</Link>
+                {b.is_claimable !== false && <Link className="bz-tile-claim" to={`/claim-business?slug=${encodeURIComponent(b.slug)}`} aria-label={`${b.is_claimed ? 'Request access to' : 'Claim your free profile for'} ${b.name}`}>{b.is_claimed ? 'Request access' : 'Claim your free profile'}</Link>}
               </div>
               <div className="bz-tile-media"><img src={a.src} alt="" width={1200} height={675} loading="lazy" decoding="async" style={{ objectPosition: a.focus }} onError={onArtError} /></div>
             </li>
@@ -63,7 +63,7 @@ export default function CompanyList({ rows, variant = 'rows' }: { rows: CompanyR
               {place && <p className="bz-row-sub">{place}</p>}
               <div className="bz-row-actions">
                 {site && <a href={site} target="_blank" rel="noopener noreferrer" aria-label={`${b.name} website (opens in a new tab)`}>Website <ArrowUpRight aria-hidden /></a>}
-                <Link to={`/claim-business?slug=${encodeURIComponent(b.slug)}`} aria-label={`${b.is_claimed ? 'Request access to' : 'Claim'} the ${b.name} profile`}>{b.is_claimed ? 'Request access' : 'Claim free'}</Link>
+                {b.is_claimable !== false && <Link to={`/claim-business?slug=${encodeURIComponent(b.slug)}`} aria-label={`${b.is_claimed ? 'Request access to' : 'Claim your free profile for'} ${b.name}`}>{b.is_claimed ? 'Request access' : 'Claim your free profile'}</Link>}
               </div>
             </div>
           </li>

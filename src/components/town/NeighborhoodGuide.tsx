@@ -82,8 +82,8 @@ const NeighborhoodGuide = ({ townSlug, townName }: Props) => {
                 Own a business in one of these neighborhoods?
               </h3>
               <p className="mt-3 text-white/65 font-light">
-                Claim your profile, add photos, submit events, and request featured placement
-                inside your local neighborhood guide.
+                Profiles are free across the Capital Region. Claim your free profile to keep your
+                details correct.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -99,7 +99,7 @@ const NeighborhoodGuide = ({ townSlug, townName }: Props) => {
                 }
                 className="inline-flex items-center gap-2 rounded-full bg-white text-[#0B0F19] px-6 py-3 text-sm font-semibold hover:bg-[#5eead4] transition"
               >
-                <Plus className="w-4 h-4" /> Claim Your Business
+                <Plus className="w-4 h-4" /> Claim your free profile
               </Link>
               <Link
                 to={`/claim-business?town=${townSlug}&tier=featured`}

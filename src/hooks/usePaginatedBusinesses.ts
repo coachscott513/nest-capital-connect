@@ -14,7 +14,7 @@ import { equivalentFeedTowns } from '@/components/feed/feedModel';
    ───────────────────────────────────────────────────────────── */
 
 const CARD_COLUMNS =
-  "id,name,slug,town_slug,town_name,city,county,category,subcategory,tagline,phone,website,email,address,rating,review_count,hero_image_url,latitude,longitude,is_featured,is_claimed,is_verified,contact_status,tags";
+  "id,name,slug,town_slug,town_name,city,county,category,subcategory,tagline,phone,website,email,address,rating,review_count,hero_image_url,latitude,longitude,is_featured,is_claimed,is_verified,is_claimable,contact_status,tags";
 
 const mapCategory = (
   raw: string | null,
@@ -129,6 +129,7 @@ const mapRow = (r: any): Business => {
     featured: Boolean(r.is_featured),
     tags: tagsArr,
     image: r.hero_image_url ?? undefined,
+    claimable: r.is_claimable !== false,
   } as Business;
 };
 

@@ -739,7 +739,7 @@ const BusinessesHub = () => {
               to="/claim-business"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#0d6e66] hover:bg-[#0d6e66]/90 text-white text-sm font-semibold transition"
             >
-              Claim Your Business <ArrowRight className="w-4 h-4" />
+              Claim your free profile <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               to="/business-spotlight-intake"

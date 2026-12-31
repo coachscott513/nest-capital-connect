@@ -296,7 +296,7 @@ const NeighborhoodsHub = () => {
                   to="/claim-business"
                   className="inline-flex items-center gap-2 rounded-full bg-white text-[#0B0F19] px-6 py-3 text-sm font-semibold hover:bg-[#5eead4] transition"
                 >
-                  <Plus className="w-4 h-4" /> Claim Your Business
+                  <Plus className="w-4 h-4" /> Claim your free profile
                 </Link>
                 <Link
                   to="/claim-business?tier=featured"

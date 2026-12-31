@@ -476,15 +476,11 @@ const BusinessDirectory = ({ townSlug, title, embedded }: Props) => {
               Own a Capital District business?
             </h2>
             <p className="mt-5 text-lg font-light text-white/65">
-              Claim your free profile, then unlock events, specials, and premium placement
-              across the digital front door of the region.
+              Profiles are free across the Capital Region. Find your business and confirm your details.
             </p>
             <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <a href="/pricing" onClick={() => trackGAEvent.pricingClick({ source_location: "directory_claim_strip" })} className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-black font-semibold hover:bg-white/90 transition">
-                Local Business Solutions
-              </a>
-              <a href="/pricing" onClick={() => trackGAEvent.pricingClick({ source_location: "directory_claim_strip_featured" })} className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold border border-white/20 bg-white/5 text-white hover:bg-white/10 hover:border-[#5eead4]/40 transition">
-                Become a Featured Partner
+              <a href="/claim-business" className="nb-scope nb-btn">
+                Claim your free profile
               </a>
             </div>
           </div>
@@ -877,14 +873,14 @@ const BusinessCard = ({ b, onOpen, art }: { b: Business; onOpen: () => void; art
             <span className="directory-profile-cta">
               View Profile <ArrowUpRight className="w-3.5 h-3.5" />
             </span>
-            <a
+            {(b as { claimable?: boolean }).claimable !== false && <a
               href={`/claim-business?slug=${b.slug}${b.town ? `&town=${b.town}` : ""}`}
               onClick={(e) => { e.stopPropagation(); fireBizAction("claim", b, "directory_card"); }}
               className="directory-claim-cta"
-              aria-label="Claim this profile"
+              aria-label={`Claim your free profile for ${b.name}`}
             >
-              Claim
-            </a>
+              Claim your free profile
+            </a>}
           </div></div>
         )}
       </div>
@@ -894,8 +890,7 @@ const BusinessCard = ({ b, onOpen, art }: { b: Business; onOpen: () => void; art
 
 const ClaimCtaCard = () => (
   <a
-    href="/pricing"
-    onClick={() => trackGAEvent.pricingClick({ source_location: "directory_inline_claim_card" })}
+    href="/claim-business"
     className="nb-card nb-card-link group overflow-hidden p-6 flex flex-col justify-between min-h-[280px]"
   >
     <div className="relative">
@@ -904,46 +899,41 @@ const ClaimCtaCard = () => (
       </div>
       <p className="nb-eyebrow mt-5">Business Owners</p>
       <h3 className="nb-card-title nb-card-title-lg mt-2">
-        Own this business?
+        Own a business here?
       </h3>
       <p className="nb-card-text mt-3">
-        Claim your free profile, then add events, specials, and social links — and unlock
-        premium placement across town pages.
+        Profiles are free across the Capital Region. Find your business and confirm your details.
       </p>
     </div>
     <div className="relative mt-6 flex flex-wrap gap-2">
       <span className="nb-btn">
-        For Businesses <ArrowUpRight className="w-3.5 h-3.5" />
-      </span>
-      <span className="nb-btn-quiet">
-        Learn more
+        Claim your free profile <ArrowUpRight className="w-3.5 h-3.5" />
       </span>
     </div>
   </a>
 );
 
+/** Kept as a second free-claim entry so the grid rhythm is unchanged; paid promotion offers were withdrawn. */
 const PromoteCtaCard = () => (
   <a
-    href="/pricing"
-    onClick={() => trackGAEvent.pricingClick({ source_location: "directory_inline_promote_card" })}
+    href="/claim-business"
     className="nb-card nb-card-link group overflow-hidden p-6 flex flex-col justify-between min-h-[280px]"
   >
     <div className="relative">
       <div className="nb-tile" aria-hidden="true">
         <Megaphone />
       </div>
-      <p className="nb-eyebrow mt-5">Promote</p>
+      <p className="nb-eyebrow mt-5">Missing from the list?</p>
       <h3 className="nb-card-title nb-card-title-lg mt-2">
-        Promote a special or event
+        Add a new business free
       </h3>
       <p className="nb-card-text mt-3">
-        Happy hours, grand openings, networking events, live music, seasonal promotions —
-        surfaced across the weekly feed.
+        Search first, then add the business if it is not listed. Every request is reviewed.
       </p>
     </div>
     <div className="relative mt-6">
       <span className="nb-btn-quiet">
-        Add Promotion <ArrowUpRight className="w-3.5 h-3.5" />
+        Add a business <ArrowUpRight className="w-3.5 h-3.5" />
       </span>
     </div>
   </a>

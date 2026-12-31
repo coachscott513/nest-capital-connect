@@ -79,7 +79,7 @@ const showcase = [
     title: "You approve every word. Every photo. Every time.",
     body: "No anonymous reviews. No surprise edits. Your voice, verified — and yours to change when the business does.",
     href: APPLY_URL,
-    cta: "Claim Your Profile",
+    cta: "Claim your free profile",
     image: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2400&q=85",
     tone: "dark" as const,
   },

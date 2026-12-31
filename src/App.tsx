@@ -19,6 +19,7 @@ import Index from "./pages/Index";
 import Home from "./pages/Home";
 import BusinessHome from "./pages/bizhome/BusinessHome";
 import Companies from "./pages/bizhome/Companies";
+import CompanyHub from "./pages/bizhome/CompanyHub";
 import FreeClaim from "./pages/bizhome/FreeClaim";
 import OwnerTools from "./pages/bizhome/OwnerTools";
 import FounderStories, { FounderStory } from "./pages/bizhome/FounderStories";

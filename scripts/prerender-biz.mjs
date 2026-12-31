@@ -25,7 +25,7 @@ import { createClient } from "@supabase/supabase-js";
 import { fetchEligibleBusinesses, loadProtectedOverrides } from "./biz-eligibility.mjs";
 import {
   ORIGIN, SITE, bizHead, bizKind, bizLocality, bizPhone, bizStreet, buildHubs, categorySlug, clean, hubPath,
-  hubSlugFor, hubNameFor, isDirectoryVisible, nearbyHubLinks, pageCount, pageSlice, pickNearby,
+  hubSlugFor, hubNameFor, isDirectoryVisible, nearbyHubLinks, pageCount, pageSlice, pickNearby, townWindow,
 } from "./biz-rules.mjs";
 
 const DIST = path.resolve("dist");
@@ -88,7 +88,7 @@ function bizDoc(b, ctx, tags) {
   const head = bizHead(b);
   const hub = hubSlugFor(b);
   const key = hub ? `${hub}|${categorySlug(b)}` : "";
-  const nearby = hub ? pickNearby(b, ctx.byHubCat.get(key) || [], undefined, ctx.overrides) : [];
+  const nearby = hub ? pickNearby(b, ctx.byHubCat.get(key) || [], undefined, ctx.overrides, townWindow(b, ctx.byHubSlug.get(hub) || [])) : [];
   const links = nearbyHubLinks(b, ctx.categoryHubs.has(key));
   const kind = bizKind(b), phone = bizPhone(b), street = bizStreet(b);
   const facts = [
@@ -195,7 +195,8 @@ for (const h of hubs) {
   }
   for (const c of h.categories) categoryHubs.add(`${h.slug}|${c.slug}`);
 }
-const ctx = { byHubCat, categoryHubs, overrides };
+const byHubSlug = new Map(hubs.map((h) => [h.slug, [...h.rows].sort((x, y) => x.slug.localeCompare(y.slug))]));
+const ctx = { byHubCat, byHubSlug, categoryHubs, overrides };
 for (const b of rows) write(`/biz/${b.slug}`, bizDoc(b, ctx, tags));
 const hubPages = hubDocs(hubs, tags);
 

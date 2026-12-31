@@ -244,7 +244,7 @@ const HubRoom = (p: HubRoomProps) => {
                   }
                   className="btn-dark-cta cta-arrow"
                 >
-                  Claim Your Business <ArrowRight className="w-4 h-4" />
+                  Claim your free profile <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   to={`/claim-business?tier=premier&category=${p.claimCategory}`}

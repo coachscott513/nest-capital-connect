@@ -31,5 +31,7 @@ export function bizImage(b: BizRecord): string;
 export function bizSchema(b: BizRecord): Record<string, unknown>;
 export function bizBreadcrumb(b: BizRecord): Record<string, unknown>;
 export function bizHead(b: BizRecord): { title: string; description: string; canonical: string; robots: string; image: string; schema: Record<string, unknown>; breadcrumb: Record<string, unknown> };
-export function pickNearby<T extends BizRecord>(b: BizRecord, rows: T[], limit?: number, overrides?: Set<string>): T[];
+export function pickNearby<T extends BizRecord>(b: BizRecord, rows: T[], limit?: number, overrides?: Set<string>, townRows?: T[]): T[];
+export const NEARBY_MIN: number; export const NEARBY_TOWN_WINDOW: number;
+export function townWindow<T extends BizRecord>(b: BizRecord, sortedHubRows: T[]): T[];
 export function nearbyHubLinks(b: BizRecord, categoryHubExists: boolean): { href: string; label: string }[];

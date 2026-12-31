@@ -247,27 +247,42 @@ const normName = (n) => clean(n).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(
  * same hub + category (any order). Verification is never implied: callers label only
  * `is_verified === true` rows as verified.
  */
-export function pickNearby(b, rows, limit = NEARBY_LIMIT, overrides) {
+export function pickNearby(b, rows, limit = NEARBY_LIMIT, overrides, townRows = []) {
   const hub = hubSlugFor(b);
   const cat = categorySlug(b);
   if (!hub) return [];
   const self = clean(b.slug).toLowerCase();
   const seen = new Set([normName(b.name)]);
-  const pool = rows
-    .filter((r) => clean(r.slug).toLowerCase() !== self && isHubListable(r, overrides) && hubSlugFor(r) === hub && categorySlug(r) === cat)
-    .sort((x, y) => clean(x.slug).localeCompare(clean(y.slug)));
+  const usable = (r) => clean(r.slug).toLowerCase() !== self && isHubListable(r, overrides) && hubSlugFor(r) === hub;
+  const pool = rows.filter((r) => usable(r) && categorySlug(r) === cat).sort((x, y) => clean(x.slug).localeCompare(clean(y.slug)));
   const start = pool.findIndex((r) => clean(r.slug).toLowerCase() > self);
   const rotated = start <= 0 ? pool : [...pool.slice(start), ...pool.slice(0, start)];
   const ordered = [...rotated.filter((r) => r.is_verified === true), ...rotated.filter((r) => r.is_verified !== true)];
   const out = [];
-  for (const r of ordered) {
-    const k = normName(r.name);
-    if (seen.has(k)) continue;
-    seen.add(k);
-    out.push(r);
-    if (out.length >= limit) break;
-  }
+  const take = (list, cap) => {
+    for (const r of list) {
+      if (out.length >= cap) break;
+      const k = normName(r.name);
+      if (seen.has(k)) continue;
+      seen.add(k);
+      out.push(r);
+    }
+  };
+  take(ordered, limit);
+  // Too few in the same category: fill from the same town, in the order given by townWindow().
+  if (out.length < NEARBY_MIN) take(townRows.filter(usable), NEARBY_MIN);
   return out;
+}
+
+/** Below this many same-category neighbours, other companies from the same town fill the list. */
+export const NEARBY_MIN = 3;
+export const NEARBY_TOWN_WINDOW = 30;
+/** The same-town fallback window: the next slugs after the current one, wrapping to the start of the town. */
+export function townWindow(b, sortedHubRows) {
+  const self = clean(b.slug).toLowerCase();
+  let i = sortedHubRows.findIndex((r) => clean(r.slug).toLowerCase() > self);
+  if (i < 0) i = sortedHubRows.length;
+  return [...sortedHubRows.slice(i, i + NEARBY_TOWN_WINDOW), ...sortedHubRows.slice(0, Math.min(i, NEARBY_TOWN_WINDOW))];
 }
 
 /** Town and category links shown with (or instead of) nearby companies. */

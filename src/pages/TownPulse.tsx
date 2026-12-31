@@ -578,21 +578,21 @@ const TownPulse = () => {
           ) : featuredPartners.length === 0 ? (
             <div className="rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-10 md:p-14 text-center">
               <p className="text-[10px] font-semibold tracking-[0.24em] uppercase mb-3" style={{ color: TEAL_LIGHT }}>
-                Available Spotlight Placements
+                Free company profiles
               </p>
               <p className="text-2xl md:text-3xl font-semibold tracking-[-0.015em] text-white mb-3">
-                Featured partner placements are opening in {townName}.
+                Own a business in {townName}?
               </p>
               <p className="text-sm md:text-base text-white/60 mb-7 max-w-lg mx-auto font-light leading-relaxed">
-                Claim your profile and request one of the first local spotlight positions
-                during our pilot.
+                Profiles are free across the Capital Region. Find your business and
+                confirm your details.
               </p>
               <Link
                 to="/claim-business"
                 className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-white text-sm font-semibold transition hover:opacity-90"
                 style={{ backgroundColor: TEAL }}
               >
-                Request a Featured Placement <ArrowRight className="w-4 h-4" />
+                Claim your free profile <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           ) : (
