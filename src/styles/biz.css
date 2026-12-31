@@ -98,7 +98,7 @@
 .bz-stage-media{position:relative;width:100%;flex:1;display:flex;justify-content:center;align-items:flex-end;margin-top:-8px}
 .bz-stage-media img{display:block;width:100%;height:100%;object-fit:cover}
 .bz-stage-owner{height:clamp(380px,104vw,470px)}
-.bz-stage-owner img{object-position:50% 0;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22%);mask-image:linear-gradient(to bottom,transparent 0,#000 22%)}
+.bz-stage-owner img{object-position:50% 0;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 4%);mask-image:linear-gradient(to bottom,transparent 0,#000 4%)}
 .bz-stage-bakery{height:clamp(300px,82vw,400px);margin-top:4px}
 .bz-stage-bakery img{object-position:78% 60%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 26%);mask-image:linear-gradient(to bottom,transparent 0,#000 26%)}
 .bz-stage-credit{position:absolute;right:12px;bottom:8px;z-index:1;font-size:11px;color:rgba(255,255,255,.72)}
@@ -369,9 +369,9 @@ html .bz .bz-assume .bz-input{min-height:44px;padding:8px 12px;font-variant-nume
   .bz-stage-sub{font-size:clamp(22px,2vw,28px);line-height:1.2;max-width:24em}
   .bz-stage-actions{margin-top:22px}
   .bz-stage-owner{height:clamp(440px,38vw,580px)}
-  .bz-stage-owner img{width:auto;aspect-ratio:1.5;max-width:100%;object-position:50% 14%;
-    -webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.22) 13%,#000 29%),linear-gradient(to right,transparent 0,#000 13%,#000 87%,transparent 100%);-webkit-mask-composite:source-in;
-    mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.22) 13%,#000 29%),linear-gradient(to right,transparent 0,#000 13%,#000 87%,transparent 100%);mask-composite:intersect}
+  .bz-stage-owner img{width:auto;aspect-ratio:1.5;max-width:100%;object-position:50% 0;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 4%),linear-gradient(to right,transparent 0,#000 13%,#000 87%,transparent 100%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to bottom,transparent 0,#000 4%),linear-gradient(to right,transparent 0,#000 13%,#000 87%,transparent 100%);mask-composite:intersect}
   .bz-stage-bakery{height:clamp(380px,36vw,520px)}
   .bz-stage-bakery img{width:min(100%,1180px);object-position:60% 55%;
     -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 26%),linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;

@@ -5,9 +5,22 @@ const keys = (c?: string | null, s?: string | null) => categoryArtOptions(c, s).
 
 describe('category art mapping', () => {
   it('uses the subcategory before the broad category', () => {
-    expect(keys('Home Service', 'Farm')[0]).toBe('tree-lined-street');
-    expect(keys('Coffee shop', 'Coffee roastery')[0]).toBe('cafe-counter');
+    expect(keys('Home Service', 'Farm')[0]).toBe('rural-greenery');
+    expect(keys('Coffee shop', 'Coffee roastery')[0]).toBe('coffee-beans-cup');
     expect(keys('Real estate agent', null)[0]).toBe('street-dusk');
+  });
+  it('keeps coffee and roastery imagery separate from smoothies and juice', () => {
+    for (const subcategory of ['Coffee roastery', 'Coffee shop', 'Espresso bar']) {
+      expect(keys('Food', subcategory)).toEqual(['coffee-beans-cup']);
+    }
+    for (const subcategory of ['Smoothie shop', 'Juice bar']) {
+      expect(keys('Food', subcategory)).toEqual(['cafe-counter']);
+    }
+  });
+  it('uses only rural greenery for farms, never housing or city views', () => {
+    for (const subcategory of ['Farm', 'Orchard', 'Greenhouse']) {
+      expect(keys('Home Service', subcategory)).toEqual(['rural-greenery']);
+    }
   });
   it('never maps trades, law or auto to food imagery', () => {
     for (const [c, s] of [['Attorney', 'Law firm'], ['Auto', 'Auto repair shop'], ['Electrician', 'Electrician'], ['Dental', 'Dentist']]) {

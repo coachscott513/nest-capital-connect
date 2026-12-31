@@ -3,6 +3,8 @@
  * never as a photo of the listed business itself: render them with empty alt text and a nearby
  * "Images illustrate business categories." note, and never copy them into profile metadata or galleries.
  */
+import coffeeBeansCup from '@/assets/category-art/coffee-beans-cup.webp.asset.json';
+import ruralGreenery from '@/assets/category-art/rural-greenery.webp.asset.json';
 import barGlassware from '@/assets/category-art/bar-glassware.webp.asset.json';
 import patioTable from '@/assets/category-art/patio-table.webp.asset.json';
 import cafeCounter from '@/assets/category-art/cafe-counter.webp.asset.json';
@@ -42,6 +44,8 @@ export interface CategoryArt {
 const art = (key: string, src: string, tone: 'dark' | 'light', stage: string, focus = '50% 60%'): CategoryArt => ({ key, src, tone, stage, focus });
 
 export const CATEGORY_ART = {
+  coffeeBeansCup: art('coffee-beans-cup', coffeeBeansCup.url, 'dark', '#211c16', '50% 55%'),
+  ruralGreenery: art('rural-greenery', ruralGreenery.url, 'light', '#f5f5f7', '50% 50%'),
   barGlassware: art('bar-glassware', barGlassware.url, 'dark', '#0b0907', '62% 70%'),
   patioTable: art('patio-table', patioTable.url, 'dark', '#15100c', '50% 100%'),
   cafeCounter: art('cafe-counter', cafeCounter.url, 'light', '#f5f5f7', '50% 80%'),
@@ -74,10 +78,13 @@ const NEUTRAL: CategoryArt[] = [A.rooftopsAerial, A.autumnStreet, A.treeLinedStr
 
 /** First match wins, so specific trades sit above broad words such as "service" or "shop". */
 const RULES: [RegExp, CategoryArt[]][] = [
-  [/coffee|caf[eé]|roaster|tea |juice|smoothie|bakery|ice cream|dessert|donut|bagel|deli|grocery|produce|food manufacturer|nutrition/, [A.cafeCounter, A.patioTable]],
+  [/coffee|caf[eé]|roaster|espresso/, [A.coffeeBeansCup]],
+  [/juice|smoothie/, [A.cafeCounter]],
+  [/tea |bakery|ice cream|dessert|donut|bagel|deli|grocery|produce|food manufacturer|nutrition/, [A.cafeCounter, A.patioTable]],
   [/\bbar\b|\bpub\b|brewery|winery|wine|liquor|beer|beverage|cocktail|distill|tavern/, [A.barGlassware, A.patioTable]],
   [/restaurant|pizza|diner|grill|cater|food|dining|kitchen|sushi|taco|bbq|steak/, [A.patioTable, A.barGlassware, A.cafeCounter]],
-  [/farm|garden|landscap|lawn|\btree|nursery|florist|orchard|greenhouse|excavat|well drilling/, [A.treeLinedStreet, A.parkSunset]],
+  [/farm|orchard|greenhouse/, [A.ruralGreenery]],
+  [/garden|landscap|lawn|\btree|nursery|florist|excavat|well drilling/, [A.treeLinedStreet, A.parkSunset]],
   [/\bpet|veterinar|kennel|groom|dog|animal/, [A.parkSunset, A.treeLinedStreet]],
   [/real estate|realt|property management|apartment|housing|home inspector|mortgage|land surveyor|title /, [A.streetDusk, A.autumnStreet, A.rooftopsAerial, A.treeLinedStreet]],
   [/dent|orthodont|medical|health|clinic|doctor|physician|chiropract|therapy|therapist|pharmacy|optomet|hospital|home health|counsel/, [A.brightLobby, A.treatmentRoom]],

@@ -10,7 +10,7 @@ interface AnalyzePropertyHeroProps {
 
 /**
  * AnalyzePropertyHero — neutral, platform-level investor tool card.
- * Dark premium surface, teal accent. No agent branding.
+ * Scoped pale public surface with a contrast-safe dark mode. No agent branding.
  */
 const AnalyzePropertyHero = ({
   townName,
@@ -32,37 +32,21 @@ const AnalyzePropertyHero = ({
   ];
 
   return (
-    <section className="px-[5%] py-14 bg-background border-t border-white/10">
+    <section className="analyze-property px-[5%] py-14">
       <div className="max-w-6xl mx-auto">
         <div
-          className="relative overflow-hidden rounded-3xl border border-white/10 p-8 md:p-12"
-          style={{
-            background:
-              "linear-gradient(135deg, #0B0F19 0%, #11192B 55%, #0e0f12 100%)",
-          }}
+          className="analyze-property-panel relative overflow-hidden p-8 md:p-12"
         >
-          {/* Ambient accent */}
-          <div
-            aria-hidden
-            className="absolute -top-24 -right-24 w-80 h-80 rounded-full blur-3xl"
-            style={{ background: "radial-gradient(closest-side, rgba(94,234,212,0.18), transparent 70%)" }}
-          />
-          <div
-            aria-hidden
-            className="absolute -bottom-32 -left-20 w-96 h-96 rounded-full blur-3xl"
-            style={{ background: "radial-gradient(closest-side, rgba(13,110,102,0.20), transparent 70%)" }}
-          />
-
           <div className="relative grid md:grid-cols-[1.4fr_1fr] gap-8 items-center">
             <div>
-              <div className="eyebrow-apple text-[#5eead4] mb-3">
+              <div className="analyze-property-accent eyebrow-apple mb-3">
                 INVESTMENT TOOL
               </div>
-              <h2 className="text-3xl md:text-4xl font-semibold text-white tracking-tight mb-3">
+              <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-3">
                 {headline}
               </h2>
-              <p className="body-apple-dark mb-3 max-w-xl">{subheadline}</p>
-              <p className="text-sm text-white/55 mb-6 max-w-xl">
+              <p className="analyze-property-muted mb-3 max-w-xl">{subheadline}</p>
+              <p className="analyze-property-muted text-sm mb-6 max-w-xl">
                 Estimate cash flow, rent, expenses, financing, and potential
                 returns before you move forward.
               </p>
@@ -76,13 +60,13 @@ const AnalyzePropertyHero = ({
                 </Link>
                 <Link
                   to={browseHref}
-                  className="btn-secondary-apple-dark inline-flex items-center gap-2"
+                  className="btn-secondary-apple inline-flex items-center gap-2"
                 >
                   Browse Investment Listings
                 </Link>
               </div>
 
-              <div className="text-xs text-white/45 mt-4">
+              <div className="analyze-property-muted text-xs mt-4">
                 Built for local buyers, investors, landlords, and real estate
                 professionals.
               </div>
@@ -93,11 +77,11 @@ const AnalyzePropertyHero = ({
               {chips.map(({ icon: Icon, label }) => (
                 <div
                   key={label}
-                  className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm"
+                  className="analyze-property-chip p-4"
                 >
-                  <Icon className="w-5 h-5 text-[#5eead4] mb-2" />
-                  <div className="text-sm font-semibold text-white">{label}</div>
-                  <div className="text-[11px] text-white/55 mt-0.5">
+                  <Icon className="analyze-property-accent w-5 h-5 mb-2" />
+                  <div className="text-sm font-semibold">{label}</div>
+                  <div className="analyze-property-muted text-xs mt-0.5">
                     Instant estimate
                   </div>
                 </div>

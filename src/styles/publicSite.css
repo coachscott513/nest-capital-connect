@@ -90,3 +90,11 @@ html.nest-public-palette section:has(h1) :is(form,table,ul,ol,dl,article,[role="
 /* Thin display weights from the earlier look become the reference's regular text and semibold titles. */
 html.nest-public-palette :is(h1,h2,h3):is([class*="font-extralight"],[class*="font-light"],[class*="font-thin"]):not(.bz *):not(.nest-feed *):not([class*="font-serif"]){font-weight:600 !important;letter-spacing:-.02em !important}
 html.nest-public-palette :is(p,span,li,a,div):is([class*="font-extralight"],[class*="font-light"],[class*="font-thin"]):not(.bz *):not(.nest-feed *){font-weight:400 !important}
+
+/* AnalyzePropertyHero owns its colours; legacy on-dark utilities must not leak into its pale panel. */
+.analyze-property{--analyze-ink:#1d1d1f;--analyze-muted:#626268;--analyze-surface:#f5f5f7;--analyze-chip:#fff;--analyze-blue:#2563eb;background:var(--analyze-chip);color:var(--analyze-ink)}
+.analyze-property-panel{background:var(--analyze-surface)}
+.analyze-property-muted{color:var(--analyze-muted)}
+.analyze-property-accent{color:var(--analyze-blue)}
+.analyze-property-chip{background:var(--analyze-chip)}
+html.nest-public-dark .analyze-property{--analyze-ink:#f5f5f7;--analyze-muted:#b9bbc4;--analyze-surface:#171c28;--analyze-chip:#0b0f19;--analyze-blue:#83b1ff}

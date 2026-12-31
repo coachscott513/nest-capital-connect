@@ -7,8 +7,8 @@ import CompanyList, { ART_NOTE } from '@/components/biz/CompanyList';
 import CategoryGallery from '@/components/biz/CategoryGallery';
 import { resolveMarket } from '@/markets/config';
 import { useDailyCompanies, useFounderStories, useMarketInsights } from '@/markets/useMarketData';
-import heroLarge from '@/assets/biz/owner-doorway-stage-1260.webp.asset.json';
-import heroSmall from '@/assets/biz/owner-doorway-stage-760.webp.asset.json';
+import heroLarge from '@/assets/biz/owner-natural-1260.webp.asset.json';
+import heroSmall from '@/assets/biz/owner-natural-760.webp.asset.json';
 import bakery from '@/assets/biz/bakery-worktable-1200.webp.asset.json';
 
 const BASE = 'https://www.capitaldistrictnest.com';
@@ -74,7 +74,7 @@ export default function BusinessHome() {
             </div>
           </div>
           <div className="bz-stage-media bz-stage-owner">
-            <img src={heroLarge.url} srcSet={`${heroSmall.url} 760w, ${heroLarge.url} 1260w`} sizes="(min-width: 735px) 870px, 100vw" width={1260} height={1330}
+            <img src={heroLarge.url} srcSet={`${heroSmall.url} 760w, ${heroLarge.url} 1260w`} sizes="(min-width: 735px) 870px, 100vw" width={1260} height={840}
               alt="A shop owner in a dark apron stands in the doorway of her brick storefront on a tree-lined street" {...{ fetchpriority: 'high' }} decoding="async" />
           </div>
         </section>
