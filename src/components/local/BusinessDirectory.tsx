@@ -1,5 +1,4 @@
 import React, { useMemo, useState, useEffect, useRef } from "react";
-import "@fontsource-variable/geist";
 import "./BusinessDirectory.css";
 import { Link, useSearchParams } from "react-router-dom";
 import { feedTownHref } from '@/components/feed/feedModel';

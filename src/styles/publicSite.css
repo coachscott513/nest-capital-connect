@@ -1,0 +1,92 @@
+/* That's Big Time public layer (Dec 31, 2026). Shared type, colour, control and section rules for every public
+   template that is not inside the .bz business shell. Mounted only by PublicPalette, so admin, sign-in, dashboards,
+   private reports and intel routes never receive it. Media, maps and embeds are not touched. */
+html.nest-public-palette{
+  --public-font:"SF Pro Text","SF Pro Display",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+html.nest-public-palette:not(.nest-public-dark){
+  --foreground:240 3% 12%; --card-foreground:240 3% 12%; --popover-foreground:240 3% 12%;
+  --primary:221 83% 53%; --ring:221 83% 53%; --accent-foreground:224 76% 48%;
+  --secondary:240 11% 96%; --secondary-foreground:240 3% 12%; --muted:240 11% 96%; --muted-foreground:240 2% 44%;
+  --accent:209 63% 92%; --border:240 6% 90%; --input:240 5% 80%;
+  --surface:240 11% 96%; --text-muted:240 2% 44%; --surface-raised:209 63% 92%; --surface-deep:240 11% 96%; --surface-card-2:240 11% 96%;
+  --text-soft:240 2% 44%; --text-quiet:240 2% 44%; --text-bright:240 3% 12%;
+  --teal-glow:221 83% 53%; --teal-glow-muted:209 63% 92%;
+  --nest-neutral:240 11% 96%; --nest-ink:240 3% 12%; --nest-slate:240 2% 44%; --nest-teal:221 83% 53%;
+  --nest-teal-tint:209 63% 92%; --nest-graphite:209 63% 92%; --nest-border:240 6% 90%;
+  --public-blue:221 83% 53%; --public-ice:209 63% 92%; --public-ink:240 3% 12%; --public-shadow:240 3% 12%;
+}
+html.nest-public-palette.nest-public-dark{ --primary:217 100% 68%; --ring:217 100% 68%; --nest-teal:217 100% 68%; --accent-foreground:217 100% 78%; }
+
+/* Type: one system stack everywhere except deliberate serif or mono marks. */
+html.nest-public-palette body :where(h1,h2,h3,h4,h5,h6,p,a,button,input,select,textarea,label,li,span,div,td,th,dt,dd,blockquote,figcaption,summary,small,strong,em):not([class*="font-serif"]):not([class*="font-mono"]):not([class*="font-playfair"]):not([class*="font-lora"]):not([style*="serif"]):not(.leaflet-container *):not(.bz *){
+  font-family:var(--public-font) !important;
+}
+html.nest-public-palette body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+html.nest-public-palette :where(main,section,header,article) :where(h1,h2):not(.bz *):not(.nest-feed *):not([class*="font-serif"]){letter-spacing:-.02em;font-weight:600;text-wrap:balance}
+html.nest-public-palette :where(main,section,header,article) :where(h1):not(.bz *):not(.nest-feed *){line-height:1.07}
+html.nest-public-palette :where(h3):not(.bz *):not(.nest-feed *){letter-spacing:-.015em}
+html.nest-public-palette :is(.h-hero){font-weight:600;font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.06;letter-spacing:-.02em}
+html.nest-public-palette :is(.h-section){font-weight:600;font-size:clamp(2rem,4vw,3rem);line-height:1.08;letter-spacing:-.02em}
+html.nest-public-palette :is(.body-apple,.body-apple-dark){font-weight:400;line-height:1.42;letter-spacing:-.016em}
+/* Quiet labels instead of wide-tracked capitals. */
+html.nest-public-palette :is([class*="tracking-[0.2"],[class*="tracking-[0.3"],[class*="tracking-[0.4"],[class*="tracking-widest"],.eyebrow-apple):not(.bz *):not(.nest-feed *){letter-spacing:.04em !important}
+
+/* Controls: blue 44px pills with blue-outline companions; no glow. */
+html.nest-public-palette :is(.btn-primary-apple,.btn-dark-cta){
+  background:hsl(var(--public-blue)) !important;color:#fff !important;border:1px solid hsl(var(--public-blue)) !important;box-shadow:none !important;
+  min-height:44px;padding:0 22px;font-size:17px;font-weight:400;letter-spacing:-.022em;filter:none;transform:none !important;transition:background-color .15s ease;
+}
+html.nest-public-palette:not(.nest-public-dark) :is(.btn-primary-apple,.btn-dark-cta):hover{background:#1d4fd8 !important;border-color:#1d4fd8 !important}
+html.nest-public-palette :is(.btn-secondary-apple,.btn-secondary-apple-dark,.btn-dark-teal-outline){
+  background:transparent !important;color:hsl(var(--primary)) !important;border:1px solid hsl(var(--primary)) !important;box-shadow:none !important;
+  min-height:44px;padding:0 22px;font-size:17px;font-weight:400;letter-spacing:-.022em;transform:none !important;
+}
+html.nest-public-palette :is(.btn-secondary-apple,.btn-secondary-apple-dark,.btn-dark-teal-outline):hover{background:hsl(var(--primary)) !important;color:hsl(var(--primary-foreground)) !important}
+/* A white pill that carries white text (legacy dark-hero buttons) becomes a readable blue pill. */
+html.nest-public-palette :is(a,button)[class*="bg-white"][class*="rounded-full"]:not([class*="bg-white/"]):not(.nest-feed *):not(.bz *):not([class*="absolute"]){
+  background:hsl(var(--public-blue)) !important;color:#fff !important;border-color:hsl(var(--public-blue)) !important;
+}
+html.nest-public-palette :is(a,button)[class*="bg-white"][class*="rounded-full"]:not([class*="bg-white/"]):not(.nest-feed *):not(.bz *):not([class*="absolute"]) :is(span,svg){color:#fff !important}
+
+/* Surfaces: flat, squared-off, hairline or none. Dialogs and popovers keep their own depth. */
+html.nest-public-palette :is(main,section,article) :is([class*="shadow-2xl"],[class*="shadow-xl"],[class*="shadow-lg"],[class*="shadow-[0"]):not([role="dialog"]):not([role="dialog"] *):not([class*="fixed"]):not(.bz *):not(.nest-feed *):not(.leaflet-container *){box-shadow:none !important}
+html.nest-public-palette :is(main,section,article) :is([class*="rounded-3xl"],[class*="rounded-[2rem]"],[class*="rounded-[28px]"],[class*="rounded-[32px]"]):not([role="dialog"]):not(.bz *):not(.nest-feed *){border-radius:18px !important}
+html.nest-public-palette :is(.surface-elevated,.surface-elevated-hover,.lift-hover){box-shadow:none !important}
+html.nest-public-palette .lift-hover:hover{transform:none}
+html.nest-public-palette .search-module{background:hsl(var(--muted));border-color:transparent;box-shadow:none}
+html.nest-public-palette .search-module :is(button[type="submit"],a[class*="rounded"]){border-radius:999px}
+@media (prefers-reduced-motion:reduce){html.nest-public-palette *{scroll-behavior:auto !important}}
+
+/* Outline pills on photo heroes stay outline pills (their hover utility must not read as a white fill). */
+html.nest-public-palette :is(a,button)[class*="rounded-full"][class*="border-white/"]:not([class^="bg-"]):not([class*=" bg-"]):not(.bz *):not(.nest-feed *){background:transparent !important;border-color:currentColor !important}
+html.nest-public-palette nav[aria-label="Property tools"] [aria-current="page"],html.nest-public-palette nav[aria-label="Property tools"] [aria-current="page"] *{color:hsl(var(--primary)) !important}
+html.nest-public-palette input[class*="flex-1"]{min-width:0}
+
+/* /home-search: centered opening over a shallow photo band, blue pills. */
+.cdn-home .hp-hero{padding:clamp(44px,6vw,64px) 0 0;text-align:center}
+.cdn-home .hp-hero h1{margin-inline:auto;font-weight:600;letter-spacing:-.02em;line-height:1.06;text-wrap:balance}
+.cdn-home .hp-hero .hp-lede{margin-inline:auto}
+.cdn-home .hp-hero :is(.hp-actions,.hp-hero-contact){justify-content:center}
+.cdn-home .hp-hero-media{height:clamp(150px,24vw,320px);margin-top:18px}
+.cdn-home .hp-hero-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 40%);mask-image:linear-gradient(to bottom,transparent 0,#000 40%)}
+html:not(.nest-public-dark) .cdn-home{--hp-ink:240 3% 12%;--hp-muted:240 2% 44%;--hp-tint:240 11% 96%;--hp-line:240 6% 90%;font-family:var(--public-font)}
+.cdn-home .hp-btn{min-height:44px;padding:0 22px;font-size:17px;font-weight:400;letter-spacing:-.022em;border-color:hsl(var(--primary))}
+.cdn-home .hp-btn-solid{background:hsl(var(--primary));color:hsl(var(--primary-foreground)) !important}
+.cdn-home .hp-btn-line{color:hsl(var(--primary))}
+.cdn-home .hp-btn-line:hover{background:hsl(var(--primary));color:hsl(var(--primary-foreground))}
+.cdn-home .hp-calc-tabs button[aria-selected='true']{background:hsl(var(--primary));color:hsl(var(--primary-foreground))}
+.cdn-home :is(.hp-section>.hp-wrap>h2,.hp-section>.hp-wrap>.hp-section-lede){text-align:center;margin-inline:auto}
+.cdn-home :is(a,button,input,select):focus-visible{outline-color:hsl(var(--ring))}
+html.nest-public-palette section:has(img,[style*="background-image"]) :is(a,button)[class*="rounded-full"][class*="border-white/"][class*="text-white"]:not(.bz *):not(.nest-feed *){color:#fff !important}
+
+/* Page openings: the bar is sticky, not fixed, so legacy clearance padding is trimmed, and the title block is centered.
+   Openings laid out as a grid or with a sidebar (listings, profiles, tools) keep their own alignment. */
+html.nest-public-palette :is(section,section>div,header>div):is([class*="pt-28"],[class*="pt-32"],[class*="pt-36"],[class*="pt-40"]):not(.bz *):not(.nest-feed *):not([role="dialog"] *){padding-top:clamp(48px,7vw,84px) !important}
+html.nest-public-palette section:has(h1):not(:has(.grid h1)):not(:has(aside)):not(.bz *):not(.nest-feed *):not(.cdn-home *):not(.nb-profile *){text-align:center}
+html.nest-public-palette section:has(h1):not(:has(.grid h1)):not(:has(aside)):not(.bz *):not(.nest-feed *):not(.cdn-home *):not(.nb-profile *) :is(h1,h1~p,p:has(~h1),form,[class*="max-w-"]:not([class*="mx-auto"])){margin-inline:auto}
+html.nest-public-palette section:has(h1):not(:has(.grid h1)):not(:has(aside)):not(.bz *):not(.nest-feed *):not(.cdn-home *):not(.nb-profile *) :is([class*="flex-wrap"],.flex:has(>a[class*="rounded-full"]),.flex:has(>button[class*="rounded-full"])){justify-content:center}
+html.nest-public-palette section:has(h1) :is(form,table,ul,ol,dl,article,[role="tabpanel"],.text-left){text-align:left}
+/* Thin display weights from the earlier look become the reference's regular text and semibold titles. */
+html.nest-public-palette :is(h1,h2,h3):is([class*="font-extralight"],[class*="font-light"],[class*="font-thin"]):not(.bz *):not(.nest-feed *):not([class*="font-serif"]){font-weight:600 !important;letter-spacing:-.02em !important}
+html.nest-public-palette :is(p,span,li,a,div):is([class*="font-extralight"],[class*="font-light"],[class*="font-thin"]):not(.bz *):not(.nest-feed *){font-weight:400 !important}

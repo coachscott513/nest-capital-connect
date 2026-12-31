@@ -4,7 +4,6 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 
 vi.mock('@/markets/useMarketData', () => ({ useFooterDisclosure: () => ({ data: null }) }));
 vi.mock('@/pages/Home', () => ({ HOME_CONFIG: { FAIR_HOUSING_URL: 'https://example.test/fh', SOP_URL: 'https://example.test/sop', SOP_IS_INDEX: false, BROKERAGE_URL: 'https://example.test/b', BROKERAGE_NAME: 'Test Brokerage' } }));
-vi.mock('@fontsource-variable/geist', () => ({}));
 vi.mock('@/styles/biz.css', () => ({}));
 
 import BizShell from './BizShell';

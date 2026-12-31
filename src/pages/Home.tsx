@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+import heroSkyline from '@/assets/home/albany-skyline-1200.webp.asset.json';
+import heroSkylineSmall from '@/assets/home/albany-skyline-640.webp.asset.json';
 import { Link, useLocation } from 'react-router-dom';
 import SEOHead from '@/components/SEOHead';
 import PublicNavigation from '@/components/PublicNavigation';
@@ -105,6 +107,10 @@ export default function Home() {
             <p className="hp-hero-contact">
               <a href={PHONE_HREF}>{PHONE_DISPLAY}</a><span aria-hidden> · </span><a href={EMAIL_HREF}>{HOME_CONFIG.EMAIL}</a>
             </p>
+          </div>
+          {/* The same licensed Albany skyline credited under "Photo credits" in the areas section below. */}
+          <div className="hp-hero-media" aria-hidden="true">
+            <img src={heroSkyline.url} srcSet={`${heroSkylineSmall.url} 640w, ${heroSkyline.url} 1200w`} sizes="100vw" alt="" width={1200} height={675} decoding="async" />
           </div>
         </section>
 

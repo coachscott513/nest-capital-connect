@@ -99,3 +99,6 @@ a.nb-inset:hover{color:var(--nb-accent)}
   .nb-art img,.nb-btn,.nb-btn-quiet,.nb-inset{transition:none}
   .nb-card-link:hover .nb-art img{transform:none}
 }
+/* Regional directory headings and labels inside the business shell. */
+#directory :is(h1,h2,h3):is([class*="font-extralight"],[class*="font-light"]){font-weight:600 !important;letter-spacing:-.02em !important}
+#directory :is(p,span)[class*="tracking-[0."]{letter-spacing:.04em !important}

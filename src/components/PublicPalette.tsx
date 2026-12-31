@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import '@/styles/publicPalette.css';
+import '@/styles/publicSite.css';
 
 export function isPublicPaletteRoute(pathname: string): boolean {
   return !/^\/(?:admin|auth|login|reset-password|dashboard|partner-dashboard|partner-auth|partner-login|vendor|reports|intel)(?:\/|$)/.test(pathname);

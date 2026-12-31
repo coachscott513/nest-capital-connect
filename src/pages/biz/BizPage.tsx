@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { categoryArtFor } from '@/lib/categoryArt';
 import { useParams, Link } from "react-router-dom";
-import "@fontsource-variable/geist";
 import "@/styles/business-surface.css";
 import { Helmet } from "react-helmet-async";
 import {
