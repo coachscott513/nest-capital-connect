@@ -1,13 +1,13 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { businessDirectoryQuery } from '@/hooks/usePaginatedBusinesses';
-import { marketDirectoryFilter, type MarketConfig } from './config';
+import { marketDirectoryFilter, type Edition, type MarketConfig } from './config';
 
 export interface CompanyRow {
   id: string; name: string; slug: string; city: string | null; town_name: string | null; category: string | null;
-  subcategory: string | null; address: string | null; phone: string | null; website: string | null; is_claimed: boolean; is_verified: boolean;
+  subcategory: string | null; address: string | null; phone: string | null; website: string | null; is_claimed: boolean; is_verified: boolean; is_claimable?: boolean;
 }
-export const COMPANY_COLUMNS = 'id,name,slug,city,town_name,category,subcategory,address,phone,website,is_claimed,is_verified';
+export const COMPANY_COLUMNS = 'id,name,slug,city,town_name,category,subcategory,address,phone,website,is_claimed,is_verified,is_claimable';
 export const COMPANY_PAGE_SIZE = 12;
 
 /** Market-scoped directory page: the shared query builder with the market's own town and hamlet scope. */
@@ -101,4 +101,31 @@ export function useFooterDisclosure(regionSlug: string) {
     },
     staleTime: 1000 * 60 * 30,
   });
+}
+
+/**
+ * Editorial editions for the region. The list and order come from the market configuration; each status comes from
+ * `market_submarkets.edition_status`, so one data change turns an upcoming city into "Explore [city]".
+ * `collecting` mirrors the region's waitlist switch; the server re-checks both on every signup.
+ */
+export function useEditions(market: MarketConfig) {
+  const query = useQuery({
+    queryKey: ['editions', market.regionSlug],
+    staleTime: 1000 * 60 * 10,
+    queryFn: async () => {
+      const [rows, region] = await Promise.all([
+        supabase.from('market_submarkets').select('slug,edition_status').eq('region_slug', market.regionSlug).eq('kind', 'municipality').eq('is_active', true),
+        supabase.from('regions').select('feature_flags').eq('slug', market.regionSlug).maybeSingle(),
+      ]);
+      if (rows.error) throw rows.error;
+      const flags = (region.data?.feature_flags ?? {}) as Record<string, unknown>;
+      return { status: new Map((rows.data ?? []).map(r => [r.slug, r.edition_status])), collecting: region.error ? true : flags.edition_waitlist === true };
+    },
+  });
+  const editions: Edition[] = market.editions.flatMap(e => {
+    const s = query.data?.status.get(e.slug);
+    if (s === 'none') return [];
+    return [{ ...e, status: s === 'live' || s === 'upcoming' ? s : e.status }];
+  });
+  return { editions, upcoming: editions.filter(e => e.status === 'upcoming'), collecting: query.data?.collecting ?? true };
 }

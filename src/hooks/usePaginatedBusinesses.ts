@@ -242,7 +242,9 @@ export function businessDirectoryQuery(opts: PaginatedBusinessOptions, columns =
     let q = supabase
       .from("businesses")
       .select(columns, countMode ? { count: "exact" } : undefined)
-      .eq("is_active", true);
+      .eq("is_active", true)
+      // Reviewed discovery flag: hidden records never appear in search, typeahead or rotation.
+      .eq("is_directory_visible", true);
 
     if (region) q=q.eq("region",region);
     if (townSlug && townSlug !== "capital-district") q = q.in("town_slug", equivalentFeedTowns(townSlug));

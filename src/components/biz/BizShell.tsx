@@ -98,7 +98,7 @@ export default function BizShell({ children, market = DEFAULT_MARKET }: Props) {
                   ))}
                   {market.features.advisoryDesk && <section aria-labelledby="bz-m-desk"><h2 id="bz-m-desk">Contact</h2><ul><li><Link to="/advisory-desk" onClick={() => setMobileOpen(false)}>Private Advisory Desk</Link></li></ul></section>}
                 </nav>
-                <div className="bz-menu-foot"><Link to={BIZ_CTA.to} className="bz-pill" onClick={() => setMobileOpen(false)}>{BIZ_CTA.label} — free</Link></div>
+                <div className="bz-menu-foot"><Link to={BIZ_CTA.to} className="bz-pill" onClick={() => setMobileOpen(false)}>{BIZ_CTA.label}</Link></div>
               </Dialog.Content>
             </Dialog.Portal>
           </Dialog.Root>
@@ -141,8 +141,8 @@ export default function BizShell({ children, market = DEFAULT_MARKET }: Props) {
         <nav className="bz-footer-legal" aria-label="Site and legal links">
           <Link to="/privacy">Privacy</Link>
           <Link to="/local">Capital District directory</Link>
-          <Link to="/home-search">Home search</Link>
-          <Link to="/homes">Homes &amp; listings</Link>
+          <Link to="/companies/towns">Companies by town</Link>
+          <Link to="/claim-business">Claim your free profile</Link>
           <a href={HOME_CONFIG.FAIR_HOUSING_URL} target="_blank" rel="noopener noreferrer">New York State Fair Housing Notice</a>
           <a href={HOME_CONFIG.SOP_URL} target="_blank" rel="noopener noreferrer">{HOME_CONFIG.SOP_IS_INDEX ? 'NY Standard Operating Procedures index' : 'NY Standard Operating Procedures'}</a>
           <a href={HOME_CONFIG.BROKERAGE_URL} target="_blank" rel="noopener noreferrer">Real estate brokerage: {HOME_CONFIG.BROKERAGE_NAME}</a>
@@ -165,7 +165,8 @@ export const AdvisoryCta = ({ line = 'Media, technology and planning-tool questi
 );
 
 /** Contextual photograph for each business page's masthead; all are illustrative local images. */
-const MASTHEAD: [RegExp, { src: string; focus: string }][] = [
+const MASTHEAD: [RegExp, { src: string; focus: string } | null][] = [
+  [/^\/companies\/./, null],
   [/^\/companies/, CATEGORY_ART.mainStreetEvening],
   [/^\/owner-tools/, CATEGORY_ART.meetingRoom],
   [/^\/radar/, CATEGORY_ART.rooftopsAerial],
@@ -177,7 +178,8 @@ const MASTHEAD: [RegExp, { src: string; focus: string }][] = [
 /** Centered page title, then a shallow photo band so the task below stays close to the top. */
 export const PageIntro = ({ eyebrow, title, lede, children, art }: { eyebrow: string; title: string; lede?: string; children?: ReactNode; art?: Pick<CategoryArt, 'src' | 'focus'> | null }) => {
   const { pathname } = useLocation();
-  const photo = art === null ? null : art ?? MASTHEAD.find(([re]) => re.test(pathname))?.[1] ?? CATEGORY_ART.autumnStreet;
+  const match = MASTHEAD.find(([re]) => re.test(pathname));
+  const photo = art === null ? null : art ?? (match ? match[1] : CATEGORY_ART.autumnStreet);
   return (
     <section className="bz-intro">
       <div className="bz-wrap">

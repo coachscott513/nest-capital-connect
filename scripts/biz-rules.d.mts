@@ -1,0 +1,35 @@
+export interface BizRecord { [key: string]: any; slug: string; name: string }
+export interface Hub { slug: string; name: string; rows: BizRecord[]; categories: { slug: string; name: string; rows: BizRecord[] }[] }
+export const ORIGIN: string; export const SITE: string; export const HUB_PAGE_SIZE: number; export const MIN_CATEGORY_HUB: number; export const NEARBY_LIMIT: number;
+export const BIZ_SELECT: string; export const HUB_SELECT: string;
+export const HUB_GROUPS: Record<string, { name: string; towns: string[] }>;
+export function clean(v: unknown): string;
+export function isSuppressed(b: BizRecord): boolean;
+export function hasCanonicalSlug(b: BizRecord): boolean;
+export function isEligible(b: BizRecord): boolean;
+export function isDirectoryVisible(b: BizRecord): boolean;
+export function hasPublicPage(b: BizRecord, overrides?: Set<string>): boolean;
+export function isHubListable(b: BizRecord, overrides?: Set<string>): boolean;
+export function slugify(s: unknown): string;
+export function hubSlugFor(b: BizRecord): string | null;
+export function hubTownSlugs(hub: string): string[];
+export function hubNameFor(hub: string, sample?: BizRecord): string;
+export function categorySlug(b: BizRecord): string;
+export function hubPath(hub: string, category?: string | null, page?: number): string;
+export function buildHubs(rows: BizRecord[], overrides?: Set<string>): Hub[];
+export function pageCount(n: number): number;
+export function pageSlice<T>(rows: T[], page: number): T[];
+export function bizKind(b: BizRecord): string;
+export function bizStreet(b: BizRecord): string;
+export function bizTown(b: BizRecord): string;
+export function bizLocality(b: BizRecord): string;
+export function bizCanonical(b: BizRecord): string;
+export function bizTitle(b: BizRecord): string;
+export function bizPhone(b: BizRecord): string;
+export function bizDescription(b: BizRecord): string;
+export function bizImage(b: BizRecord): string;
+export function bizSchema(b: BizRecord): Record<string, unknown>;
+export function bizBreadcrumb(b: BizRecord): Record<string, unknown>;
+export function bizHead(b: BizRecord): { title: string; description: string; canonical: string; robots: string; image: string; schema: Record<string, unknown>; breadcrumb: Record<string, unknown> };
+export function pickNearby<T extends BizRecord>(b: BizRecord, rows: T[], limit?: number, overrides?: Set<string>): T[];
+export function nearbyHubLinks(b: BizRecord, categoryHubExists: boolean): { href: string; label: string }[];

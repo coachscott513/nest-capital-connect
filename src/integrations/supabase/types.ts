@@ -1687,7 +1687,9 @@ export type Database = {
           import_batch_id: string | null
           instagram: string | null
           is_active: boolean | null
+          is_claimable: boolean
           is_claimed: boolean | null
+          is_directory_visible: boolean
           is_editor_pick: boolean | null
           is_featured: boolean | null
           is_hidden_gem: boolean | null
@@ -1769,7 +1771,9 @@ export type Database = {
           import_batch_id?: string | null
           instagram?: string | null
           is_active?: boolean | null
+          is_claimable?: boolean
           is_claimed?: boolean | null
+          is_directory_visible?: boolean
           is_editor_pick?: boolean | null
           is_featured?: boolean | null
           is_hidden_gem?: boolean | null
@@ -1850,7 +1854,9 @@ export type Database = {
           import_batch_id?: string | null
           instagram?: string | null
           is_active?: boolean | null
+          is_claimable?: boolean
           is_claimed?: boolean | null
+          is_directory_visible?: boolean
           is_editor_pick?: boolean | null
           is_featured?: boolean | null
           is_hidden_gem?: boolean | null
@@ -2280,6 +2286,48 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      edition_waitlist: {
+        Row: {
+          consent_version: string
+          consented_at: string
+          created_at: string
+          email_normalized: string
+          id: string
+          municipality_id: string
+          status: string
+          withdrawn_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          consent_version: string
+          consented_at?: string
+          created_at?: string
+          email_normalized: string
+          id?: string
+          municipality_id: string
+          status?: string
+          withdrawn_at?: string | null
+        }
+        Update: {
+          consent_version?: string
+          consented_at?: string
+          created_at?: string
+          email_normalized?: string
+          id?: string
+          municipality_id?: string
+          status?: string
+          withdrawn_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "edition_waitlist_municipality_id_fkey"
+            columns: ["municipality_id"]
+            isOneToOne: false
+            referencedRelation: "market_submarkets"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       engagement_event_types: {
         Row: {
@@ -3406,6 +3454,7 @@ export type Database = {
           center_lng: number | null
           coverage_note: string | null
           created_at: string
+          edition_status: string
           feature_flags: NonNullable<Json>
           id: string
           is_active: boolean
@@ -3430,6 +3479,7 @@ export type Database = {
           center_lng?: number | null
           coverage_note?: string | null
           created_at?: string
+          edition_status?: string
           feature_flags?: NonNullable<Json>
           id?: string
           is_active?: boolean
@@ -3453,6 +3503,7 @@ export type Database = {
           center_lng?: number | null
           coverage_note?: string | null
           created_at?: string
+          edition_status?: string
           feature_flags?: NonNullable<Json>
           id?: string
           is_active?: boolean
@@ -5812,6 +5863,20 @@ export type Database = {
         Returns: boolean
       }
       desk_is_available: { Args: Record<PropertyKey, never>; Returns: boolean }
+      edition_waitlist_counts: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          active_signups: number
+          edition_status: string
+          municipality_name: string
+          municipality_slug: string
+          withdrawn_signups: number
+        }[]
+      }
+      edition_waitlist_withdraw: {
+        Args: { _email: string; _municipality_slug: string }
+        Returns: number
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -5823,6 +5888,10 @@ export type Database = {
       is_valid_public_text: {
         Args: { _max: number; _min: number; _t: string }
         Returns: boolean
+      }
+      join_edition_waitlist: {
+        Args: { _dry_run?: boolean; _payload: Json }
+        Returns: Json
       }
       nearby_radar_items: {
         Args: { _lat: number; _lng: number; _region: string }

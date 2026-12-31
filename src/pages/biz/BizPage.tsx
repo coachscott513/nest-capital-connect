@@ -1,4 +1,7 @@
 import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { HUB_SELECT, MIN_CATEGORY_HUB, PROTECTED_OVERRIDES, bizHead, bizStreet, categorySlug, hubSlugFor, hubTownSlugs, isHubListable, isSuppressed, nearbyHubLinks, pickNearby, type BizRecord } from "@/lib/bizRules";
+import { dropStaticHead, staticSnapshotFor } from "@/lib/staticSnapshot";
 import { categoryArtFor } from '@/lib/categoryArt';
 import { useParams, Link } from "react-router-dom";
 import "@/styles/business-surface.css";
@@ -298,7 +301,10 @@ const HoursBlock = ({ hours }: { hours: Record<string, string> }) => (
   </div>
 );
 
-const ClaimCard = ({ biz }: { biz: Business }) => (
+const claimLabel = (biz: Business) => (biz.is_claimed ? "Request access" : "Claim your free profile");
+const isClaimable = (biz: Business) => (biz as { is_claimable?: boolean }).is_claimable !== false;
+
+const ClaimCard = ({ biz }: { biz: Business }) => isClaimable(biz) ? (
   <div
     className="nb-panel p-6"
   >
@@ -306,16 +312,16 @@ const ClaimCard = ({ biz }: { biz: Business }) => (
       Own or manage this business?
     </p>
     <h3 className="nb-card-title">
-      Claim this profile
+      {claimLabel(biz)}
     </h3>
     <p className="mt-2 text-sm text-white/65 font-light leading-relaxed">
-      Claim this profile to update your phone number, website, hours, photos, social links, and contact details.
+      Profiles are free. Update your phone number, website, hours, photos, social links and contact details once your connection to the business is confirmed.
     </p>
     <Link
       to={`/claim-business?slug=${biz.slug}&tier=featured`}
       className="nb-btn nb-btn-block mt-5"
     >
-      Claim Business <ArrowRight className="w-4 h-4" />
+      {claimLabel(biz)} <ArrowRight className="w-4 h-4" />
     </Link>
     <Link
       to={`/partner-auth?slug=${biz.slug}`}
@@ -323,14 +329,50 @@ const ClaimCard = ({ biz }: { biz: Business }) => (
     >
       <LogIn className="w-4 h-4" /> Owner Login
     </Link>
-    <Link
-      to="/pricing"
-      className="mt-2.5 inline-flex items-center justify-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55 hover:text-white transition w-full"
-    >
-      See plans →
-    </Link>
   </div>
-);
+) : null;
+
+/** Ordinary links to other public profiles in the same town and category, plus the town and category hubs. */
+const NearbyCompanies = ({ biz }: { biz: Business }) => {
+  const rec = biz as unknown as BizRecord;
+  const hub = hubSlugFor(rec);
+  const category = (biz.category || "").trim();
+  const { data } = useQuery({
+    queryKey: ["biz-nearby", hub, category.toLowerCase()],
+    enabled: !!hub && !!category,
+    staleTime: 1000 * 60 * 30,
+    queryFn: async () => {
+      const { data, error } = await supabase.from("businesses").select(HUB_SELECT).eq("is_active", true)
+        .in("town_slug", hubTownSlugs(hub!)).ilike("category", category.replace(/[%_\\]/g, m => `\\${m}`)).order("slug").limit(1000);
+      if (error) throw error;
+      return (data ?? []) as unknown as BizRecord[];
+    },
+  });
+  const group = (data ?? []).filter(r => isHubListable(r, PROTECTED_OVERRIDES) && categorySlug(r) === categorySlug(rec));
+  const nearby = data ? pickNearby(rec, data, undefined, PROTECTED_OVERRIDES) : [];
+  const links = nearbyHubLinks(rec, group.length >= MIN_CATEGORY_HUB);
+  return (
+    <section className="nb-profile nb-nearby px-6 md:px-10 py-12" aria-labelledby="nb-nearby-h">
+      <div className="max-w-4xl mx-auto">
+        <h2 id="nb-nearby-h" className="nb-card-title">Nearby companies</h2>
+        {nearby.length > 0 && (
+          <ul className="nb-nearby-list">
+            {nearby.map(n => (
+              <li key={n.slug}>
+                <Link to={`/biz/${n.slug}`}>{n.name}</Link>
+                {n.is_verified === true && <span className="nb-nearby-note"> Verified</span>}
+                {bizStreet(n) && <span className="nb-nearby-note"> {bizStreet(n)}</span>}
+              </li>
+            ))}
+          </ul>
+        )}
+        <p className="nb-nearby-hubs">
+          {links.map(l => <Link key={l.href} to={l.href}>{l.label}</Link>)}
+        </p>
+      </div>
+    </section>
+  );
+};
 
 // ──────────────────────────────────────────────────────────────
 //  FREE / UNCLAIMED PROFILE
@@ -557,16 +599,6 @@ const FeaturedProfile = ({ biz }: { biz: Business }) => {
               {!biz.is_claimed && <p className="text-xs text-white/45 leading-relaxed">This profile is part of the Capital District Nest local directory and may be incomplete or pending verification. Capital District Nest is not the listed business.</p>}
             </div>
             {biz.hours && Object.keys(biz.hours).length > 0 && <HoursBlock hours={biz.hours} />}
-            <div className="nb-panel p-6">
-              <p className="nb-eyebrow mb-3">Want more?</p>
-              <p className="text-sm text-white/65 font-light leading-relaxed">
-                Upgrade to <span className="text-white font-semibold">Spotlight</span> to unlock a cinematic microsite, video showcase, unlimited gallery, and embedded lead form.
-              </p>
-              <Link to="/pricing"
-                className="nb-btn nb-btn-block mt-5">
-                Explore Spotlight <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
           </aside>
         </div>
       </section>
@@ -869,46 +901,115 @@ const ProfileNotFound = () => {
 };
 
 
+type LoadStatus = "loading" | "resolved" | "missing" | "suppressed" | "error";
+const LOOKUP_TIMEOUT_MS = 12000;
+
+/** Server-written facts for this exact URL (direct requests only), shown while loading or after a transient failure. */
+const StaticFacts = ({ html }: { html: string }) => (
+  <div data-biz-static-view className="nb-static-facts" dangerouslySetInnerHTML={{ __html: html }} />
+);
+
+// Loading: never a robots directive, never a "not found" title. A direct request keeps the server's own head and
+// facts; a client navigation gets a neutral title so the previous profile's title cannot linger.
+const ProfileLoading = ({ snapshot }: { snapshot: string | null }) => (
+  <div className="min-h-screen bg-background text-foreground">
+    {!snapshot && <Helmet><title>Loading business profile | Capital District Nest</title></Helmet>}
+    <CleanHeader />
+    {snapshot ? <StaticFacts html={snapshot} /> : (
+      <section className="px-6 md:px-10 pt-28 md:pt-32 pb-20 max-w-3xl mx-auto animate-pulse" aria-hidden="true">
+        <div className="h-4 w-28 rounded-full bg-white/10" />
+        <div className="mt-6 h-10 w-2/3 rounded-lg bg-white/10" />
+        <div className="mt-4 h-4 w-1/3 rounded bg-white/10" />
+        <div className="mt-10 space-y-3">
+          <div className="h-3 w-full rounded bg-white/[0.07]" />
+          <div className="h-3 w-11/12 rounded bg-white/[0.07]" />
+          <div className="h-3 w-9/12 rounded bg-white/[0.07]" />
+        </div>
+      </section>
+    )}
+    <p className="sr-only" role="status">Loading business profile…</p>
+  </div>
+);
+
+// Transient failure (timeout, network, permission): retryable, never "not found", never noindex.
+const ProfileUnavailable = ({ snapshot, onRetry }: { snapshot: string | null; onRetry: () => void }) => (
+  <div className="min-h-screen bg-background text-foreground">
+    {!snapshot && <Helmet><title>Business profile temporarily unavailable | Capital District Nest</title></Helmet>}
+    <CleanHeader />
+    <section className="nb-profile px-6 md:px-10 pt-28 md:pt-32 pb-6 max-w-3xl mx-auto" role="alert">
+      <h1 className="nb-card-title">This profile could not be loaded right now.</h1>
+      <p className="mt-3 text-sm text-white/70">The connection was interrupted. The profile has not been removed.</p>
+      <div className="mt-5 flex flex-wrap gap-3">
+        <button type="button" className="nb-btn" onClick={onRetry}>Try again</button>
+        <Link to="/local" className="nb-btn-quiet">Search companies</Link>
+      </div>
+    </section>
+    {snapshot && <StaticFacts html={snapshot} />}
+    <Footer />
+  </div>
+);
+
 const BizPage = () => {
   const { slug } = useParams<{ slug: string }>();
   const requestedSlug = (slug || slugFromBizPath()).toLowerCase();
-  const [biz, setBiz] = useState<Business | null>(null);
+  const [result, setResult] = useState<{ slug: string; status: LoadStatus; biz: Business | null }>({ slug: requestedSlug, status: "loading", biz: null });
   const [specials, setSpecials] = useState<Special[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [notFound, setNotFound] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (!requestedSlug) return;
     let cancelled = false;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), LOOKUP_TIMEOUT_MS);
+    const settle = (status: LoadStatus, biz: Business | null = null) => { if (!cancelled) setResult({ slug: requestedSlug, status, biz }); };
+    setResult({ slug: requestedSlug, status: "loading", biz: null });
+    setSpecials([]);
     (async () => {
-      setLoading(true);
-      setNotFound(false);
-      setBiz(null);
-      setSpecials([]);
-      const canonicalSlug = canonicalizeRequestedSlug(requestedSlug);
-      const requestedSlugs = Array.from(new Set([requestedSlug, canonicalSlug].filter(Boolean)));
-      const { data, error } = await supabase
-        .from("businesses").select("*").in("slug", requestedSlugs).eq("is_active", true).limit(2);
-      if (cancelled) return;
-      const row = (data || []).find((item: any) => item.slug === canonicalSlug) || data?.[0];
-      if (error) { setNotFound(false); setLoading(false); return; }
-      if (!row) { setNotFound(true); setLoading(false); return; }
-      const raw = row as unknown as Business;
-      const b: Business = { ...raw, plan_tier: normalizeTier(raw.plan_tier) };
-      setBiz(b);
-      if (PREMIUM_TIERS.has(b.plan_tier)) {
-        const { data: sp } = await supabase
-          .from("business_specials")
-          .select("id, headline, description, image_url, cta_url, cta_label, start_date, end_date")
-          .eq("business_id", b.id).eq("is_active", true)
-          .order("display_order", { ascending: true });
+      try {
+        const canonicalSlug = canonicalizeRequestedSlug(requestedSlug);
+        const requestedSlugs = Array.from(new Set([requestedSlug, canonicalSlug].filter(Boolean)));
+        const { data, error } = await supabase
+          .from("businesses").select("*").in("slug", requestedSlugs).eq("is_active", true).limit(2).abortSignal(controller.signal);
+        // A late answer for a slug the visitor already left is ignored.
         if (cancelled) return;
-        setSpecials((sp as Special[]) ?? []);
+        // Timeout, network or permission failure: retryable, never "not found".
+        if (error || !Array.isArray(data)) { settle("error"); return; }
+        const row = data.find((item: any) => item.slug === canonicalSlug) || data[0];
+        // Only an authoritative, successful lookup with no row after alias resolution is "missing".
+        if (!row) { settle("missing"); return; }
+        if (isSuppressed(row as unknown as BizRecord)) { settle("suppressed"); return; }
+        const raw = row as unknown as Business;
+        const b: Business = { ...raw, plan_tier: normalizeTier(raw.plan_tier) };
+        settle("resolved", b);
+        if (PREMIUM_TIERS.has(b.plan_tier)) {
+          const { data: sp } = await supabase
+            .from("business_specials")
+            .select("id, headline, description, image_url, cta_url, cta_label, start_date, end_date")
+            .eq("business_id", b.id).eq("is_active", true)
+            .order("display_order", { ascending: true });
+          if (cancelled) return;
+          setSpecials((sp as Special[]) ?? []);
+        }
+      } catch {
+        settle("error");
+      } finally {
+        window.clearTimeout(timer);
       }
-      setLoading(false);
     })();
-    return () => { cancelled = true; };
-  }, [requestedSlug]);
+    return () => { cancelled = true; window.clearTimeout(timer); controller.abort(); };
+  }, [requestedSlug, attempt]);
+
+  // A result for another slug is stale: treat the page as loading until this slug settles.
+  const status: LoadStatus = result.slug === requestedSlug ? result.status : "loading";
+  const biz = status === "resolved" ? result.biz : null;
+  const pathname = typeof window === "undefined" ? "" : window.location.pathname;
+  const snapshot = staticSnapshotFor(pathname);
+
+  // The server's head tags stay until this page has an authoritative answer; then the app's own tags take over.
+  // On a client navigation they belong to an earlier document and are removed at once.
+  useEffect(() => {
+    if (!snapshot || status === "resolved" || status === "missing" || status === "suppressed") dropStaticHead();
+  }, [snapshot, status, requestedSlug]);
 
   // business_profile_view fires ONLY after a real database row has resolved,
   // and always carries the real business_id. Loading states, unknown slugs and
@@ -927,114 +1028,26 @@ const BizPage = () => {
     });
   }, [biz?.id]);
 
-  // Unknown slug: generic not-found, never a synthesized business identity.
-
-  if (!loading && notFound) {
-    return <ProfileNotFound />;
-  }
-
-  // While loading we must NOT render a slug-derived placeholder business:
-  // it briefly shows a guessed business name as if it were verified data.
-  // Render a neutral skeleton instead (this route is noindex until a real
-  // profile resolves, so there is no crawl downside).
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-background text-foreground">
-        <Helmet>
-          <meta name="robots" content="noindex, follow" />
-        </Helmet>
-        <CleanHeader />
-        <section className="px-6 md:px-10 pt-28 md:pt-32 pb-20 max-w-3xl mx-auto animate-pulse">
-          <div className="h-4 w-28 rounded-full bg-white/10" />
-          <div className="mt-6 h-10 w-2/3 rounded-lg bg-white/10" />
-          <div className="mt-4 h-4 w-1/3 rounded bg-white/10" />
-          <div className="mt-10 space-y-3">
-            <div className="h-3 w-full rounded bg-white/[0.07]" />
-            <div className="h-3 w-11/12 rounded bg-white/[0.07]" />
-            <div className="h-3 w-9/12 rounded bg-white/[0.07]" />
-          </div>
-          <span className="sr-only">Loading business profile…</span>
-        </section>
-      </div>
-    );
-  }
-
-  // Data settled but no row (e.g. transient query error) — never fabricate.
-  if (!biz) {
-    return <ProfileNotFound />;
-  }
+  if (status === "loading") return <ProfileLoading snapshot={snapshot} />;
+  if (status === "error") return <ProfileUnavailable snapshot={snapshot} onRetry={() => setAttempt(n => n + 1)} />;
+  // Confirmed missing or genuinely suppressed: generic not-found, never a synthesized business identity.
+  if (status === "missing" || status === "suppressed" || !biz) return <ProfileNotFound />;
 
   const activeBiz: Business = biz;
 
   const tier = activeBiz.plan_tier;
-  const isPremium = !loading && PREMIUM_TIERS.has(tier);
-  const isFeatured = !loading && FEATURED_TIERS.has(tier);
+  const isPremium = PREMIUM_TIERS.has(tier);
+  const isFeatured = FEATURED_TIERS.has(tier);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       {(() => {
         const biz = activeBiz;
-        const townRaw = biz.town_name || biz.city || "";
-        const town = townRaw || "Capital District";
-        const url = `https://www.capitaldistrictnest.com/biz/${biz.slug}`;
-        const desc = `View ${biz.name} in ${town} on Capital District Nest. Business details may include category, location, website, and contact information when available.`;
-        const title = `${biz.name} | ${town} Business Profile | Capital District Nest`;
-        const rawImage = biz.hero_image_url || biz.photos?.[0] || biz.logo_url || "/og-image-capital-district.jpg";
-        const image = rawImage.startsWith("http")
-          ? rawImage
-          : `https://www.capitaldistrictnest.com${rawImage.startsWith("/") ? "" : "/"}${rawImage}`;
-        // Structured-data contract: claim strength follows eligibility + verification.
-        // registry_only / unverified records emit an identity-only LocalBusiness —
-        // no ratings, no hours claims, no social graph assertions.
-        const eligibility = (biz as { eligibility_state?: string }).eligibility_state ?? "registry_only";
-        const verification = (biz as { verification_status?: string }).verification_status ?? "registry_candidate";
-        const canAssertRichClaims =
-          eligibility !== "registry_only" ||
-          verification === "owner_verified" ||
-          verification === "editorially_verified";
-        const ldBusiness: Record<string, unknown> = {
-          "@context": "https://schema.org",
-          "@type": "LocalBusiness",
-          name: biz.name,
-          url,
-          ...(image && { image }),
-          ...(biz.description && { description: biz.description }),
-          ...(isValidBusinessPhone(biz.phone, contactStatusOf(biz)) && { telephone: biz.phone }),
-          address: {
-            "@type": "PostalAddress",
-            ...(biz.address && { streetAddress: biz.address }),
-            addressLocality: biz.city || biz.town_name || undefined,
-            addressRegion: biz.state || "NY",
-            addressCountry: "US",
-          },
-          ...(biz.latitude && biz.longitude && {
-            geo: { "@type": "GeoCoordinates", latitude: biz.latitude, longitude: biz.longitude },
-          }),
-          ...(canAssertRichClaims && biz.email && { email: biz.email }),
-          ...(canAssertRichClaims && biz.website && {
-            sameAs: [biz.website, biz.facebook, biz.instagram, biz.linkedin].filter(Boolean),
-          }),
-          ...(canAssertRichClaims && biz.rating && biz.review_count && {
-            aggregateRating: {
-              "@type": "AggregateRating",
-              ratingValue: biz.rating,
-              reviewCount: biz.review_count,
-            },
-          }),
-          ...(biz.category && { additionalType: biz.category }),
-        };
-        const ldBreadcrumb = {
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: "https://www.capitaldistrictnest.com/" },
-            { "@type": "ListItem", position: 2, name: "Local Businesses", item: "https://www.capitaldistrictnest.com/local" },
-            ...(biz.town_slug
-              ? [{ "@type": "ListItem", position: 3, name: town, item: `https://www.capitaldistrictnest.com/towns/${biz.town_slug}` }]
-              : []),
-            { "@type": "ListItem", position: biz.town_slug ? 4 : 3, name: biz.name, item: url },
-          ],
-        };
+        // One source for the title, description, canonical and business entity: the same rules module the
+        // build-time HTML generator uses, so the initial document and the settled page agree.
+        const head = bizHead(biz as unknown as BizRecord);
+        const url = head.canonical;
+        const image = head.image || "https://www.capitaldistrictnest.com/og-image-capital-district.jpg";
         const ldEvents = specials.length
           ? specials.slice(0, 5).map((s) => ({
               "@context": "https://schema.org",
@@ -1061,26 +1074,23 @@ const BizPage = () => {
           : [];
         return (
           <Helmet>
-            <title>{title}</title>
-            <meta name="description" content={desc} />
-            <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+            <title>{head.title}</title>
+            <meta name="description" content={head.description} />
+            <meta name="robots" content={head.robots} />
             <link rel="canonical" href={url} />
             <meta property="og:type" content="business.business" />
             <meta property="og:site_name" content="Capital District Nest" />
-            <meta property="og:title" content={title} />
-            <meta property="og:description" content={desc} />
+            <meta property="og:title" content={head.title} />
+            <meta property="og:description" content={head.description} />
             <meta property="og:url" content={url} />
             <meta property="og:image" content={image} />
-            <meta property="og:image:secure_url" content={image} />
-            <meta property="og:image:width" content="1200" />
-            <meta property="og:image:height" content="630" />
             <meta property="og:image:alt" content={`${biz.name} — Capital District Nest`} />
             <meta name="twitter:card" content="summary_large_image" />
-            <meta name="twitter:title" content={title} />
-            <meta name="twitter:description" content={desc} />
+            <meta name="twitter:title" content={head.title} />
+            <meta name="twitter:description" content={head.description} />
             <meta name="twitter:image" content={image} />
-            <script type="application/ld+json">{JSON.stringify(ldBusiness)}</script>
-            <script type="application/ld+json">{JSON.stringify(ldBreadcrumb)}</script>
+            <script type="application/ld+json">{JSON.stringify(head.schema)}</script>
+            <script type="application/ld+json">{JSON.stringify(head.breadcrumb)}</script>
             {ldEvents.map((e, i) => (
               <script key={i} type="application/ld+json">{JSON.stringify(e)}</script>
             ))}
@@ -1090,21 +1100,6 @@ const BizPage = () => {
 
       <CleanHeader />
 
-      {loading && (
-        <section className="px-6 md:px-10 pt-24 pb-0">
-          <div className="max-w-4xl mx-auto nb-panel p-6 text-sm text-white/65">
-            <p className="font-medium text-white/80">
-              Accessing verified Capital District directory record index for {activeBiz.name}...
-            </p>
-            <div className="mt-5 space-y-3" aria-hidden="true">
-              <div className="h-3 w-2/3 rounded-full bg-white/10" />
-              <div className="h-3 w-1/2 rounded-full bg-white/10" />
-              <div className="h-3 w-5/6 rounded-full bg-white/10" />
-            </div>
-          </div>
-        </section>
-      )}
-
       {isPremium ? (
         <PremiumMicrosite biz={activeBiz} specials={specials} />
       ) : (
@@ -1113,19 +1108,19 @@ const BizPage = () => {
         </div>
       )}
 
+      <NearbyCompanies biz={activeBiz} />
+
       <section className="border-t border-white/[0.06] px-6 md:px-10 py-16 text-center">
         <p className="text-xs text-white/45">
-          Own this business?{" "}
-          <Link to={`/claim-business?slug=${activeBiz.slug}`} className="text-white hover:opacity-70 transition underline underline-offset-4">
-            Claim this profile
-          </Link>
-          {" · "}
+          {isClaimable(activeBiz) && <>
+            Own this business?{" "}
+            <Link to={`/claim-business?slug=${activeBiz.slug}`} className="text-white hover:opacity-70 transition underline underline-offset-4">
+              {claimLabel(activeBiz)}
+            </Link>
+            {" · "}
+          </>}
           <Link to={`/partner-auth?slug=${activeBiz.slug}`} className="text-white hover:opacity-70 transition underline underline-offset-4">
             Owner login
-          </Link>
-          {" · "}
-          <Link to="/pricing" className="text-white hover:opacity-70 transition underline underline-offset-4">
-            See plans
           </Link>
         </p>
       </section>

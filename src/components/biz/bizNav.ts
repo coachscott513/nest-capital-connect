@@ -9,40 +9,44 @@ export interface BizNavGroup {
   sections: { heading: string; links: BizNavLink[] }[];
 }
 
-export const BIZ_CTA = { label: 'Claim your profile', to: '/claim-business' } as const;
+export const BIZ_CTA = { label: 'Claim your free profile', to: '/claim-business' } as const;
 
 /** Grouped navigation for the business site. Every link is an existing route, query or section. */
 export function bizNavGroups(market: MarketConfig): BizNavGroup[] {
   const groups: BizNavGroup[] = [
     {
       id: 'companies', label: 'Companies',
-      primary: { label: 'Browse companies', to: '/companies', note: `Search every listed business in the Town of ${market.name}.` },
+      primary: { label: `Explore ${market.name}`, to: '/companies', note: `The featured edition: every listed business in the Town of ${market.name}.` },
       sections: [
         { heading: 'By area', links: market.submarkets.map(s => ({ label: s.name, to: `/companies?area=${s.slug}` })) },
+        { heading: 'Capital Region', links: [
+          ...market.editions.filter(e => e.slug !== market.marketId).map(e => ({ label: e.name, to: e.path })),
+          { label: 'All Capital District', to: '/local', note: 'Search businesses across the region.' },
+          { label: 'Companies by town', to: '/companies/towns' },
+        ] },
         { heading: 'Your business', links: [
-          { label: 'Claim your free profile', to: '/claim-business', note: 'Find your business and request access.' },
-          { label: 'Capital District directory', to: '/local', note: 'Businesses across the wider region.' },
+          { label: 'Claim your free profile', to: '/claim-business', note: 'Free across the Capital Region today.' },
         ] },
       ],
     },
   ];
+  groups.push({
+    id: 'insights', label: 'Insights',
+    primary: { label: 'Latest local insights', to: '/#insights', note: 'Dated local items, each linked to its original source.' },
+    sections: market.features.radar ? [{ heading: 'Property', links: [
+      { label: 'Nearby Property Updates', to: '/radar', note: 'Storefront and commercial building updates within three miles of an area.' },
+    ] }] : [],
+  });
   if (market.features.ownerTools) groups.push({
-    id: 'planning', label: 'Planning',
+    id: 'planning', label: 'Owner Tools',
     primary: { label: 'Business Planning', to: '/owner-tools', note: 'See how a change affects cash, costs and the sales you need.' },
     sections: [{ heading: 'Tools', links: [
       { label: 'Cash runway', to: '/owner-tools?view=cash-runway', note: 'Compare a baseline with a scenario, month by month.' },
       { label: 'Cost impact', to: '/owner-tools?view=cost-impact', note: 'Extra orders needed to cover a new monthly cost.' },
     ] }],
   });
-  groups.push({
-    id: 'insights', label: 'Local insights',
-    primary: { label: 'Latest local insights', to: '/#insights', note: 'Dated local items, each linked to its original source.' },
-    sections: market.features.radar ? [{ heading: 'Property', links: [
-      { label: 'Nearby Property Updates', to: '/radar', note: 'Storefront and commercial building updates within three miles of an area.' },
-    ] }] : [],
-  });
   if (market.features.founderStories) groups.push({
-    id: 'stories', label: 'Founder stories',
+    id: 'stories', label: 'Founder Stories',
     primary: { label: 'Read founder stories', to: '/founder-stories', note: `The people behind ${market.name} business.` },
     sections: [{ heading: 'Take part', links: [
       { label: 'Share your story', to: '/founder-stories/share', note: 'Answer a few short questions and save a private draft.' },

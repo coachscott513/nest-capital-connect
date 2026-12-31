@@ -1,4 +1,5 @@
 import fs from "node:fs";
+// Shared public-eligibility contract (pure rules live in ./biz-rules.mjs so the app uses the same ones).
 // Shared public-eligibility contract for DB-backed business pages.
 // Used by BOTH the sitemap generator and the Tier B static HTML generator so
 // sitemap membership and crawler-facing HTML can never drift apart.
@@ -13,30 +14,8 @@ import fs from "node:fs";
 // Thin/synthetic rows fail the floor and stay out of the sitemap and out of
 // Tier B output (they remain client-rendered and self-govern their robots).
 
-export const BIZ_SELECT =
-  "id, slug, name, category, town_slug, town_name, city, state, zipcode, address, phone, website, description, long_description, plan_tier, is_claimed, is_active, quarantine_status, record_status, updated_at";
-
-const clean = (v) => (typeof v === "string" ? v.trim() : "");
-
-export const isSuppressed = (b) =>
-  b.is_active === false ||
-  (clean(b.record_status) && clean(b.record_status) !== "active") ||
-  (clean(b.quarantine_status) && clean(b.quarantine_status) !== "none");
-
-const BAD_SLUG = /^(undefined|null|test|example|new|edit|admin|index)$/i;
-
-export const hasCanonicalSlug = (b) => {
-  const s = clean(b.slug).toLowerCase();
-  return !!s && s.length >= 2 && s.length <= 120 && !BAD_SLUG.test(s) && !s.includes("/");
-};
-
-export function isEligible(b) {
-  if (!b || isSuppressed(b) || !hasCanonicalSlug(b)) return false;
-  if (clean(b.name).length < 2) return false;
-  if (!clean(b.town_slug) && !clean(b.city)) return false;
-  if (!clean(b.category)) return false;
-  return !!(clean(b.address) || clean(b.phone) || clean(b.website));
-}
+import { BIZ_SELECT, clean, isSuppressed, hasCanonicalSlug, isEligible } from "./biz-rules.mjs";
+export { BIZ_SELECT, isSuppressed, hasCanonicalSlug, isEligible };
 
 // All active rows, paginated, de-duplicated by canonical slug.
 async function fetchActiveBusinesses(sb) {

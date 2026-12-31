@@ -20,7 +20,9 @@ import { createClient } from "@supabase/supabase-js";
 const BASE_URL = "https://www.capitaldistrictnest.com";
 
 function sitemapPaths(): Set<string> {
-  const xml = readFileSync(resolve("public/sitemap.xml"), "utf8");
+  const index = readFileSync(resolve("public/sitemap.xml"), "utf8");
+  const children = [...index.matchAll(/<sitemap>\s*<loc>([^<]+)<\/loc>/g)].map((m) => resolve("public", m[1].trim().split("/").pop()!));
+  const xml = children.length ? children.map((f) => readFileSync(f, "utf8")).join("\n") : index;
   const paths = new Set<string>();
   for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     try {

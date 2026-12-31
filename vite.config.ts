@@ -59,6 +59,7 @@ const PRERENDER_ROUTES = [
   "/businesses",
   "/for-businesses",
   "/pricing",
+  "/claim-business",
 ];
 
 /**
@@ -71,7 +72,7 @@ const PRERENDER_ROUTES = [
 function resolvePrerenderRoutes(): string[] {
   const routes = new Set(PRERENDER_ROUTES);
   try {
-    const xml = fs.readFileSync(path.resolve(__dirname, "public/sitemap.xml"), "utf8");
+    const xml = fs.readFileSync(path.resolve(__dirname, "public/sitemap-pages.xml"), "utf8");
     for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
       try {
         const u = new URL(m[1]);
@@ -81,7 +82,7 @@ function resolvePrerenderRoutes(): string[] {
         // deterministically from the database in seconds; rendering ~5,000
         // business pages through Puppeteer here would take hours and produce
         // duplicate output.
-        if (route.startsWith("/admin") || route.startsWith("/biz/")) continue;
+        if (route.startsWith("/admin") || route.startsWith("/biz/") || /^\/companies\/./.test(route)) continue;
         routes.add(route);
 
       } catch {
@@ -89,7 +90,7 @@ function resolvePrerenderRoutes(): string[] {
       }
     }
   } catch {
-    console.warn("[prerender] public/sitemap.xml not found — using curated route list only");
+    console.warn("[prerender] public/sitemap-pages.xml not found — using curated route list only");
   }
   return [...routes];
 }

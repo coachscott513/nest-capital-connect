@@ -18,6 +18,20 @@ export interface Submarket {
   center: { lat: number; lng: number };
 }
 
+export type EditionStatus = 'live' | 'upcoming';
+/** An editorial edition for one municipality. Status is independent of directory eligibility. */
+export interface Edition {
+  /** Stable municipality slug, matching `market_submarkets.slug` for the region. */
+  slug: string;
+  name: string;
+  /** Fallback only: `market_submarkets.edition_status` is authoritative once loaded. */
+  status: EditionStatus;
+  /** Where "Explore [name]" opens: the featured edition or the live directory results for that place. */
+  path: string;
+}
+/** Wording version the visitor agrees to; the server refuses any other value. */
+export const WAITLIST_CONSENT_VERSION = 'edition-alert-v1';
+
 export interface MarketConfig {
   regionSlug: string;
   marketId: string;
@@ -29,7 +43,9 @@ export interface MarketConfig {
   /** `businesses.town_slug` values that make up the municipality. */
   townSlugs: string[];
   submarkets: Submarket[];
-  brand: { siteName: string; legalName: string; pin: string; headline: string; lede: string; searchPlaceholder: string };
+  /** Editorial editions across the region, in display order. Changing a status never sends email or activates referrals. */
+  editions: Edition[];
+  brand: { eyebrow: string } & { siteName: string; legalName: string; pin: string; headline: string; lede: string; searchPlaceholder: string };
   seo: { title: string; description: string };
   /** Client-side presentation switches. Gated features are re-checked on the server. */
   features: { ownerTools: boolean; founderStories: boolean; radar: boolean; radarDelivery: boolean; advisoryDesk: boolean };
@@ -56,12 +72,20 @@ const BETHLEHEM: MarketConfig = {
     { slug: 'slingerlands', name: 'Slingerlands', cities: ['Slingerlands'], center: { lat: 42.6298, lng: -73.8651 } },
     { slug: 'selkirk', name: 'Selkirk', cities: ['Selkirk'], center: { lat: 42.5373, lng: -73.8043 } },
   ],
+  editions: [
+    { slug: 'bethlehem', name: 'Bethlehem', status: 'live', path: '/companies' },
+    { slug: 'albany', name: 'Albany', status: 'upcoming', path: '/companies/albany' },
+    { slug: 'schenectady', name: 'Schenectady', status: 'upcoming', path: '/companies/schenectady' },
+    { slug: 'troy', name: 'Troy', status: 'upcoming', path: '/companies/troy' },
+    { slug: 'saratoga-springs', name: 'Saratoga Springs', status: 'upcoming', path: '/companies/saratoga-springs' },
+  ],
   brand: {
+    eyebrow: 'Featured editorial edition',
     siteName: 'Capital District Nest',
     legalName: 'Capital District Nest LLC',
     pin: 'Delmar, New York',
     headline: 'Bethlehem Means Business.',
-    lede: 'Meet local founders. Discover companies and tools to grow your business.',
+    lede: 'Meet the people behind the storefronts.',
     searchPlaceholder: 'Search companies, services and stories',
   },
   seo: {

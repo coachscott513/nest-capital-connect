@@ -34,13 +34,16 @@ export const PRIVATE_ROUTE_RE =
   /^\/(admin|auth|dashboard|partner-dashboard|partner-auth|partner-success|reset-password|seo-audit|reports)/;
 
 export const isPrivateRoute = (p) => PRIVATE_ROUTE_RE.test(p);
-export const isTierB = (p) => p.startsWith("/biz/");
+export const isTierB = (p) => p.startsWith("/biz/") || /^\/companies\/./.test(p);
 
 /** Canonical route list, identical for both audits. */
 export function sitemapRoutes(distDir) {
-  const distMap = path.join(distDir, "sitemap.xml");
-  const file = fs.existsSync(distMap) ? distMap : path.resolve("public/sitemap.xml");
-  const xml = fs.readFileSync(file, "utf8");
+  // The sitemap is an index of child files; the route list is the union of their URLs.
+  const dir = fs.existsSync(path.join(distDir, "sitemap.xml")) ? distDir : path.resolve("public");
+  const file = path.join(dir, "sitemap.xml");
+  const index = fs.readFileSync(file, "utf8");
+  const children = [...index.matchAll(/<sitemap>\s*<loc>([^<]+)<\/loc>/g)].map((m) => path.join(dir, path.basename(m[1].trim())));
+  const xml = children.length ? children.map((f) => fs.readFileSync(f, "utf8")).join("\n") : index;
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
   const routes = locs.map((u) => {
     const p = u.replace(ORIGIN, "").replace(/\/+$/, "");

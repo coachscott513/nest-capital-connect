@@ -434,6 +434,9 @@ const App = () => {
           <Route path="/" element={<BusinessHome />} />
           <Route path="/home-search" element={<Home />} />
           <Route path="/companies" element={<Companies />} />
+          <Route path="/companies/:town" element={<CompanyHub />} />
+          <Route path="/companies/:town/:category" element={<CompanyHub />} />
+          <Route path="/companies/:town/:category/:page" element={<CompanyHub />} />
           <Route path="/owner-tools" element={<OwnerTools />} />
           <Route path="/founder-stories" element={<FounderStories />} />
           <Route path="/founder-stories/share" element={<ShareFounderStory />} />

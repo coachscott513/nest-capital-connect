@@ -1,4 +1,8 @@
-// Generates public/sitemap.xml at predev/prebuild.
+// Generates the sitemap set at predev/prebuild, so it refreshes with the data on every build:
+//   public/sitemap.xml             index of the three files below
+//   public/sitemap-pages.xml       curated + town + listing pages (also the Tier A prerender list)
+//   public/sitemap-businesses.xml  every eligible canonical /biz/:slug, exactly once
+//   public/sitemap-companies.xml   first page of each static town and category hub
 // Includes: curated static routes + all active /towns/:slug + every
 // publicly-eligible /biz/:slug from Supabase, using the SAME shared contract
 // (scripts/biz-eligibility.mjs) that drives Tier B static HTML generation, so
@@ -10,7 +14,9 @@ import { writeFileSync } from "fs";
 import { resolve } from "path";
 import { createClient } from "@supabase/supabase-js";
 // @ts-ignore - plain ESM module shared with the Tier B generator
-import { fetchEligibleBusinesses } from "./biz-eligibility.mjs";
+import { fetchEligibleBusinesses, loadProtectedOverrides } from "./biz-eligibility.mjs";
+// @ts-ignore - plain ESM module shared with the app
+import { buildHubs, hubPath } from "./biz-rules.mjs";
 
 
 const BASE_URL = "https://www.capitaldistrictnest.com";
@@ -114,9 +120,11 @@ const isExcluded = (slug: string) =>
   slug.length < 2 ||
   slug.length > 120;
 
-async function fetchDynamic(): Promise<Entry[]> {
+async function fetchDynamic(): Promise<{ pages: Entry[]; biz: Entry[]; hubs: Entry[] }> {
   const sb = createClient(SUPABASE_URL, SUPABASE_ANON);
   const out: Entry[] = [];
+  const bizOut: Entry[] = [];
+  const hubOut: Entry[] = [];
 
   // Towns — canonical URL is /living-in/:slug
   try {
@@ -158,20 +166,26 @@ async function fetchDynamic(): Promise<Entry[]> {
           : tier === "featured" || b.is_claimed
           ? "0.65"
           : "0.5";
-      out.push({
+      bizOut.push({
         path: `/biz/${slug}`,
         changefreq: "monthly",
         priority,
         lastmod: b.updated_at ? String(b.updated_at).slice(0, 10) : undefined,
       });
     }
+    for (const h of buildHubs(biz, loadProtectedOverrides().overrides)) {
+      hubOut.push({ path: hubPath(h.slug), changefreq: "weekly", priority: "0.6" });
+      for (const c of h.categories) hubOut.push({ path: hubPath(h.slug, c.slug), changefreq: "weekly", priority: "0.5" });
+    }
+    if (hubOut.length) hubOut.unshift({ path: "/companies/towns", changefreq: "weekly", priority: "0.6" });
     console.log(
       `sitemap: businesses ${biz.length} (eligible ${stats.eligible} + protected overrides ${stats.overrides.length}); protected held ${stats.heldProtected.length}${
         stats.heldProtected.length ? " -> " + stats.heldProtected.join(", ") : ""
       }`
     );
   } catch (e) {
-    console.warn("sitemap: business fetch failed", e);
+    // Never publish a sitemap that silently lost every business URL.
+    throw new Error(`sitemap: business fetch failed — ${(e as Error).message}`);
   }
 
   // Property board town pages (/homes/listings/:townSlug) — one per distinct town with listings.
@@ -245,7 +259,7 @@ async function fetchDynamic(): Promise<Entry[]> {
     console.warn("sitemap: agent fetch failed", e);
   }
 
-  return out;
+  return { pages: out, biz: bizOut, hubs: hubOut };
 }
 
 function renderXml(entries: Entry[]): string {
@@ -277,12 +291,25 @@ function renderXml(entries: Entry[]): string {
   ].join("\n");
 }
 
+function renderIndex(files: string[]): string {
+  const today = new Date().toISOString().slice(0, 10);
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...files.map((f) => `  <sitemap>\n    <loc>${BASE_URL}/${f}</loc>\n    <lastmod>${today}</lastmod>\n  </sitemap>`),
+    "</sitemapindex>",
+    "",
+  ].join("\n");
+}
+
 (async () => {
-  const dynamic = await fetchDynamic();
-  const all = [...STATIC, ...dynamic];
-  const xml = renderXml(all);
-  writeFileSync(resolve("public/sitemap.xml"), xml);
+  const { pages, biz, hubs } = await fetchDynamic();
+  const all = [...STATIC, ...pages];
+  writeFileSync(resolve("public/sitemap-pages.xml"), renderXml(all));
+  writeFileSync(resolve("public/sitemap-businesses.xml"), renderXml(biz));
+  writeFileSync(resolve("public/sitemap-companies.xml"), renderXml(hubs));
+  writeFileSync(resolve("public/sitemap.xml"), renderIndex(["sitemap-pages.xml", "sitemap-businesses.xml", "sitemap-companies.xml"]));
   console.log(
-    `sitemap.xml written — ${all.length} entries (${STATIC.length} static + ${dynamic.length} dynamic)`
+    `sitemap index written — pages ${all.length} (${STATIC.length} static + ${pages.length} dynamic), businesses ${biz.length}, company hubs ${hubs.length}`
   );
 })();

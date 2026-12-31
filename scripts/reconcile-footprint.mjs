@@ -15,7 +15,9 @@ const read = (f) => fs.readFileSync(f, "utf8");
 const exists = (f) => fs.existsSync(f);
 
 // ---------- sitemap ----------
-const xml = read(path.join(DIST, "sitemap.xml"));
+const sitemapIndex = read(path.join(DIST, "sitemap.xml"));
+const sitemapChildren = [...sitemapIndex.matchAll(/<sitemap>\s*<loc>([^<]+)<\/loc>/g)].map((m) => path.join(DIST, path.basename(m[1].trim())));
+const xml = sitemapChildren.length ? sitemapChildren.map(read).join("\n") : sitemapIndex;
 const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
 const dupSitemap = locs.filter((u, i) => locs.indexOf(u) !== i);
 const paths = locs.map((u) => u.replace(ORIGIN, ""));
