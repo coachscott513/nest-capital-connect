@@ -280,7 +280,7 @@ html .bz :is(input,select,textarea).bz-input{width:100%;min-height:46px;padding:
 html .bz textarea.bz-input{min-height:120px;resize:vertical}
 html .bz .bz-input::placeholder{color:#8a8a8f !important}
 html .bz .bz-input:hover{border-color:var(--bz-slate) !important}
-html .bz .bz-input:focus-visible{outline:none !important;border-color:var(--bz-focus) !important;box-shadow:0 0 0 3px rgba(10,102,216,.2)}
+html .bz .bz-input:focus-visible{outline:none !important;border-color:var(--bz-focus) !important;box-shadow:0 0 0 3px rgba(17,17,17,.2)}
 html .bz .bz-input[aria-invalid="true"]{border-color:var(--bz-neg) !important}
 .bz fieldset{border:0;padding:0;margin:0;display:grid;gap:10px;min-width:0}
 .bz-check{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0;font-size:15px;cursor:pointer}
