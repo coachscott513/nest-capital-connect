@@ -152,6 +152,32 @@ html .bz .bz-search input::placeholder{color:#6e6e73 !important}
 .bz-company .bz-company-act{grid-column:2;grid-row:1 / span 3;display:grid;gap:0;justify-items:end;font-size:13.5px;font-weight:450}
 .bz-company-act a{display:inline-flex;align-items:center;gap:4px;min-height:36px;white-space:nowrap;color:var(--bz-text)}
 .bz-company-act a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Directory cards: scoped separately from legacy .bz-company consumers. */
+.bz-directory-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;align-items:stretch}
+.bz-directory-card{display:flex;flex-direction:column;min-width:0;padding:14px 16px 8px;border:1px solid var(--bz-line);border-radius:20px;background:linear-gradient(145deg,var(--bz-paper),color-mix(in srgb,var(--bz-stone) 38%,var(--bz-paper)));box-shadow:0 1px 2px color-mix(in srgb,var(--bz-ink) 4%,transparent),0 8px 20px -16px color-mix(in srgb,var(--bz-ink) 22%,transparent);transition:transform .18s ease-out,box-shadow .18s ease-out,border-color .18s ease-out}
+.bz-directory-card-top{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.bz-directory-symbol{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--bz-line);border-radius:13px;background:linear-gradient(145deg,var(--bz-paper),var(--bz-stone));box-shadow:inset 0 1px 0 var(--bz-paper),0 1px 2px color-mix(in srgb,var(--bz-ink) 5%,transparent);color:var(--bz-text)}
+.bz .bz-directory-symbol svg{width:21px;height:21px}
+.bz-directory-identity{min-width:0}
+.bz-directory-card h3{font-size:17px;font-weight:550;letter-spacing:-.022em;line-height:1.2;overflow-wrap:anywhere}
+.bz-directory-profile{display:inline-flex;align-items:center;gap:5px;max-width:100%;min-height:44px;color:var(--bz-ink);overflow-wrap:anywhere}
+.bz-directory-profile>span{min-width:0;overflow-wrap:anywhere}
+.bz .bz-directory-profile svg{width:15px;height:15px;color:var(--bz-soft);margin-top:1px}
+.bz-directory-category{margin-top:-2px;color:var(--bz-soft);font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.bz-directory-address{display:flex;align-items:flex-start;gap:6px;margin-top:8px;color:var(--bz-soft);font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.bz .bz-directory-address svg{width:14px;height:14px;margin-top:2px}
+.bz-directory-actions{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;min-height:44px;margin-top:auto;padding-top:8px}
+.bz-directory-actions a{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;font-size:13px;font-weight:500;line-height:1.2;text-align:left}
+.bz-directory-website{padding:0 13px;border:1px solid transparent;border-radius:999px;background:var(--bz-stone);color:var(--bz-ink);transition:background .15s ease-out,transform .15s ease-out}
+.bz-directory-website:hover{background:color-mix(in srgb,var(--bz-stone) 78%,var(--bz-line))}
+.bz-directory-website:active{transform:scale(.98)}
+.bz-directory-claim{padding:0 3px;color:var(--bz-text);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:color .15s ease-out,text-decoration-color .15s ease-out}
+.bz-directory-claim:hover{color:var(--bz-ink);text-decoration-color:var(--bz-ink)}
+.bz-directory-card a:focus-visible{outline:2px solid var(--bz-focus);outline-offset:3px}
+.bz-directory-website:focus-visible{border-radius:999px}
+@media (hover:hover){.bz-directory-card:hover{transform:translateY(-2px);border-color:var(--bz-line-strong);box-shadow:0 2px 3px color-mix(in srgb,var(--bz-ink) 4%,transparent),0 12px 24px -16px color-mix(in srgb,var(--bz-ink) 24%,transparent)}}
+@media (prefers-reduced-motion:reduce){.bz-directory-card:hover{transform:none}.bz-directory-website:active{transform:none}}
 .bz-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .bz-chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--bz-line-strong);font-size:14.5px;font-weight:400;background:#fff;color:var(--bz-text);cursor:pointer;transition:border-color .15s,background .15s}
 .bz-chip:hover{border-color:var(--bz-ink)}
