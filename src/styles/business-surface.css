@@ -1,0 +1,105 @@
+/* Shared business card surface for the legacy-markup business destinations (/local cards, the business detail
+   dialog and /biz profiles). Hook classes only: nothing here matches legacy colour utilities, so the public
+   palette's substring rules are not overridden globally. Values mirror the .bz-directory-* cards in biz.css. */
+.nb-card,.nb-panel,.nb-modal,.nb-profile{
+  --nb-font:"Geist Variable",Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --nb-paper:hsl(var(--card));--nb-ink:hsl(var(--foreground));--nb-soft:hsl(var(--muted-foreground));
+  --nb-stone:hsl(var(--muted));--nb-canvas:hsl(var(--background));
+  --nb-edge:hsl(var(--foreground) / .1);--nb-rule:hsl(var(--foreground) / .08);--nb-hi:rgba(255,255,255,.06);
+  --nb-shadow:inset 0 1px 0 var(--nb-hi),0 2px 4px rgba(17,17,17,.04),0 12px 30px rgba(17,17,17,.07);
+  --nb-shadow-up:inset 0 1px 0 var(--nb-hi),0 4px 8px rgba(17,17,17,.05),0 22px 44px rgba(17,17,17,.11);
+  --nb-ease:cubic-bezier(.22,.61,.36,1);--nb-focus:#0a66d8;
+}
+html.nest-public-palette:not(.nest-public-dark) :is(.nb-card,.nb-panel,.nb-modal,.nb-profile){
+  --nb-paper:#ffffff;--nb-ink:#111111;--nb-soft:#6e6e73;--nb-stone:#f5f5f7;--nb-canvas:#f5f5f7;
+  --nb-edge:rgba(17,17,17,.075);--nb-rule:rgba(17,17,17,.06);--nb-hi:#ffffff;
+}
+
+/* Card */
+.nb-card{position:relative;border:1px solid var(--nb-edge);border-radius:24px;background:var(--nb-paper);background-clip:padding-box;
+  box-shadow:var(--nb-shadow);color:var(--nb-ink);font-family:var(--nb-font);letter-spacing:-.011em;
+  transition:transform .2s var(--nb-ease),box-shadow .2s var(--nb-ease)}
+.nb-card-link{cursor:pointer}
+.nb-card-link:active{transform:scale(.992)}
+.nb-card-link:focus-visible,.nb-card a:focus-visible,.nb-modal :is(a,button):focus-visible,.nb-profile :is(a,button):focus-visible{outline:2px solid var(--nb-focus);outline-offset:3px}
+@media (hover:hover){
+  .nb-card-link:hover{transform:translateY(-2px);box-shadow:var(--nb-shadow-up)}
+  .nb-card-link:hover:active{transform:translateY(-1px) scale(.992)}
+}
+.nb-card-title{font-size:18px;font-weight:525;letter-spacing:-.022em;line-height:1.25;color:var(--nb-ink);overflow-wrap:anywhere}
+.nb-card-title-lg{font-size:22px;font-weight:450;letter-spacing:-.026em;line-height:1.18}
+.nb-eyebrow{font-family:var(--nb-font);font-size:11px;font-weight:500;letter-spacing:.14em;line-height:1.4;text-transform:uppercase;color:var(--nb-soft,hsl(var(--muted-foreground)))}
+.nb-card-text{font-size:14.5px;line-height:1.5;color:var(--nb-soft);font-weight:400}
+.nb-card-foot-wrap{margin-top:auto;padding-top:20px}
+.nb-card-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 -24px -24px;padding:12px 24px;border-top:1px solid var(--nb-rule)}
+.nb-card-go{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:500;color:var(--nb-ink)}
+.nb-card-go svg{color:var(--nb-soft);transition:transform .2s var(--nb-ease)}
+@media (hover:hover){.nb-card-link:hover .nb-card-go svg{transform:translate(2px,-2px)}}
+.nb-tile{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--nb-edge);border-radius:15px;
+  background:linear-gradient(160deg,var(--nb-paper) 0%,var(--nb-stone) 60%,color-mix(in srgb,var(--nb-stone) 88%,var(--nb-ink)) 100%);
+  box-shadow:inset 0 1px 0 var(--nb-hi),0 1px 2px rgba(17,17,17,.06);color:var(--nb-ink)}
+.nb-tile svg{width:22px;height:22px;stroke-width:1.5}
+.nb-skel{border-radius:8px;background:var(--nb-stone)}
+.nb-skel-media{background:var(--nb-stone);border-bottom:1px solid var(--nb-rule)}
+
+.nb-card.nb-card .public-town-pill{color:var(--nb-soft) !important;background:transparent !important;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:color .2s,text-decoration-color .2s}
+.nb-card.nb-card .public-town-pill:hover{color:var(--nb-ink) !important;text-decoration-color:currentColor}
+.nb-card.nb-card .nb-media-badge{color:#fff !important}
+.nb-chip{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 11px;border-radius:999px;background:var(--nb-stone);box-shadow:inset 0 0 0 1px var(--nb-rule);
+  color:var(--nb-ink);font-size:12px;font-weight:500;line-height:1;transition:background-color .2s var(--nb-ease)}
+a.nb-chip:hover{background:color-mix(in srgb,var(--nb-stone) 92%,var(--nb-ink))}
+.nb-chip svg{color:var(--nb-soft)}
+.nb-chip-ghost{background:transparent;color:var(--nb-soft);opacity:.62}
+
+/* Buttons and capsules */
+.nb-btn,.nb-btn-quiet,.nb-card .directory-profile-cta,.nb-card .directory-claim-cta{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 20px;border:0;border-radius:999px;
+  font-family:var(--nb-font);font-size:14px;font-weight:500;line-height:1.2;letter-spacing:-.008em;text-decoration:none;
+  transition:background-color .2s var(--nb-ease),opacity .2s var(--nb-ease),transform .2s var(--nb-ease)}
+.nb-btn,.nb-card .directory-profile-cta{background:var(--nb-ink) !important;color:var(--nb-paper) !important}
+.nb-btn svg,.nb-card .directory-profile-cta svg{color:inherit !important;stroke:currentColor}
+.nb-btn:hover{opacity:.86}
+.nb-card .directory-profile-cta{flex:1 1 auto}
+.nb-btn-quiet{background:var(--nb-paper);color:var(--nb-ink);box-shadow:inset 0 0 0 1px var(--nb-edge),0 1px 2px rgba(17,17,17,.05)}
+.nb-btn-quiet:hover{background:color-mix(in srgb,var(--nb-paper) 94%,var(--nb-ink))}
+:is(.nb-card,.nb-panel) .nb-btn-quiet,.nb-card .directory-claim-cta{background:var(--nb-stone);color:var(--nb-ink);box-shadow:inset 0 0 0 1px var(--nb-rule)}
+:is(.nb-card,.nb-panel) .nb-btn-quiet:hover,.nb-card .directory-claim-cta:hover{background:color-mix(in srgb,var(--nb-stone) 93%,var(--nb-ink))}
+.nb-card .directory-claim-cta{flex:none;padding:0 16px}
+:is(.nb-btn,.nb-btn-quiet,.directory-claim-cta):active{transform:scale(.97)}
+.nb-btn-block{width:100%}
+.nb-btn[disabled]{opacity:.5}
+.nb-btn-muted{color:var(--nb-soft);cursor:default}
+
+/* Panels */
+.nb-panel{border:1px solid var(--nb-edge);border-radius:24px;background:var(--nb-paper);background-clip:padding-box;box-shadow:var(--nb-shadow);
+  color:var(--nb-ink);font-family:var(--nb-font);letter-spacing:-.011em}
+.nb-panel-pad{padding:28px}
+.nb-inset{border-radius:16px;background:var(--nb-stone);box-shadow:inset 0 0 0 1px var(--nb-rule);transition:background-color .2s var(--nb-ease)}
+a.nb-inset:hover{background:color-mix(in srgb,var(--nb-stone) 94%,var(--nb-ink))}
+.nb-h{font-family:var(--nb-font);font-size:clamp(20px,2.2vw,24px);font-weight:450;letter-spacing:-.024em;line-height:1.2;color:var(--nb-ink)}
+.nb-display{font-family:var(--nb-font);font-size:clamp(32px,5vw,52px);font-weight:300;letter-spacing:-.036em;line-height:1.06;color:var(--nb-ink);overflow-wrap:anywhere;text-wrap:balance}
+
+/* Business detail dialog */
+.nb-modal.nb-modal{border:1px solid var(--nb-edge);border-radius:28px;background:var(--nb-canvas);color:var(--nb-ink);
+  font-family:var(--nb-font);letter-spacing:-.011em;box-shadow:0 2px 6px rgba(17,17,17,.08),0 40px 90px rgba(17,17,17,.28)}
+.nb-modal.nb-modal>button.absolute{display:grid;place-items:center;width:36px;height:36px;right:14px;top:14px;border-radius:999px;background:rgba(255,255,255,.92);color:#111;opacity:1;z-index:5;
+  box-shadow:0 0 0 1px rgba(17,17,17,.08),0 2px 8px rgba(17,17,17,.14);transition:background-color .2s var(--nb-ease)}
+.nb-modal.nb-modal>button.absolute:hover{background:#fff}
+.nb-modal-head{background:var(--nb-paper);border-bottom:1px solid var(--nb-rule)}
+.nb-modal.nb-modal .nb-modal-media.nb-modal-media :is(h2,p,span){color:#fff !important}
+.nb-modal .nb-display{font-size:clamp(28px,4vw,42px)}
+.nb-modal-body{padding:20px;display:grid;gap:20px}
+.nb-modal-body>*{min-width:0}
+@media (min-width:768px){.nb-modal .nb-display{font-size:clamp(28px,4vw,42px)}
+.nb-modal-body{padding:32px;gap:24px}}
+
+/* Public /biz profile */
+.nb-profile{background:var(--nb-canvas);font-family:var(--nb-font);letter-spacing:-.011em}
+
+@media (max-width:640px){
+  .nb-modal.nb-modal{width:calc(100% - 16px);border-radius:24px}
+  .nb-panel-pad{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .nb-card,.nb-card-go svg,.nb-btn,.nb-btn-quiet,.nb-inset,.nb-card .directory-profile-cta,.nb-card .directory-claim-cta{transition:none}
+  .nb-card-link:hover,.nb-card-link:active,.nb-card-link:hover:active,.nb-card-link:hover .nb-card-go svg,:is(.nb-btn,.nb-btn-quiet,.directory-claim-cta):active{transform:none}
+}

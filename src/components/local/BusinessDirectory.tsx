@@ -1,4 +1,5 @@
 import React, { useMemo, useState, useEffect, useRef } from "react";
+import "@fontsource-variable/geist";
 import "./BusinessDirectory.css";
 import { Link, useSearchParams } from "react-router-dom";
 import { feedTownHref } from '@/components/feed/feedModel';
@@ -490,13 +491,13 @@ const BusinessDirectory = ({ townSlug, title, embedded }: Props) => {
 /* ─────────────────────────  CARDS  ───────────────────────── */
 
 const BusinessCardSkeleton = () => (
-  <div className="rounded-[22px] bg-[#1E2230] border border-white/[0.06] overflow-hidden animate-pulse min-h-[280px]">
-    <div className="h-32 w-full bg-white/[0.04]" />
-    <div className="p-6 space-y-3">
-      <div className="h-3 w-20 bg-white/10 rounded" />
-      <div className="h-4 w-3/4 bg-white/10 rounded" />
-      <div className="h-3 w-1/2 bg-white/[0.07] rounded" />
-      <div className="h-16 w-full bg-white/[0.04] rounded-xl mt-4" />
+  <div className="nb-card overflow-hidden min-h-[280px]" aria-hidden="true">
+    <div className="p-6 space-y-3 animate-pulse">
+      <div className="nb-skel h-3 w-20" />
+      <div className="nb-skel h-5 w-3/4" />
+      <div className="nb-skel h-3 w-1/2" />
+      <div className="nb-skel h-16 w-full mt-4" style={{ borderRadius: 16 }} />
+      <div className="nb-skel h-11 w-full mt-6" style={{ borderRadius: 999 }} />
     </div>
   </div>
 );
@@ -571,11 +572,10 @@ const GhostPill = ({ icon, label }: { icon: React.ReactNode; label: string }) =>
   <span
     title="Business owners can personalize this profile."
     aria-label={`${label} — claim to activate`}
-    className="snap-start shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.03] border border-white/10 text-[11px] text-white/35 backdrop-blur-md cursor-default select-none"
-    style={{ filter: "blur(0.4px)" }}
+    className="nb-chip nb-chip-ghost snap-start shrink-0 cursor-default select-none"
   >
-    <span className="opacity-70">{icon}</span>
-    <span className="tracking-wide">{label}</span>
+    <span>{icon}</span>
+    <span>{label}</span>
   </span>
 );
 
@@ -584,7 +584,8 @@ const FeaturedTile = ({ b, onOpen }: { b: Business; onOpen: () => void }) => {
   return (
   <button
     onClick={onOpen}
-    className="group relative text-left rounded-2xl overflow-hidden border border-white/10 bg-white/[0.04] hover:border-[#5eead4]/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-20px_rgba(94,234,212,0.25)]"
+    data-tier="featured"
+    className="nb-card nb-card-link group text-left overflow-hidden flex flex-col"
   >
     <div className="h-40 w-full overflow-hidden relative">
       {hasMedia && b.image ? (
@@ -605,10 +606,10 @@ const FeaturedTile = ({ b, onOpen }: { b: Business; onOpen: () => void }) => {
         >
           <div className="h-full w-full flex items-end p-5">
             <div>
-              <p className="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#5eead4]">
+              <p className="nb-eyebrow">
                 {b.category}
               </p>
-              <p className="mt-1.5 text-xl font-semibold tracking-[-0.015em] text-white leading-tight">
+              <p className="nb-card-title nb-card-title-lg mt-1.5">
                 {b.name}
               </p>
             </div>
@@ -619,10 +620,10 @@ const FeaturedTile = ({ b, onOpen }: { b: Business; onOpen: () => void }) => {
         <Sparkles className="w-3 h-3" /> Featured
       </span>
     </div>
-    <div className="p-6">
-      <p className="text-[10px] uppercase tracking-[0.18em] text-white/50 font-semibold">{b.category}</p>
-      <h3 className="mt-1.5 text-xl font-semibold tracking-tight text-white">{b.name}</h3>
-      <p className="mt-3 text-sm text-white/65 font-light leading-relaxed line-clamp-2">{b.tagline}</p>
+    <div className="p-6 flex flex-col flex-1">
+      <p className="nb-eyebrow">{b.category}</p>
+      <h3 className="nb-card-title nb-card-title-lg mt-1.5">{b.name}</h3>
+      <p className="nb-card-text mt-3 line-clamp-2">{b.tagline}</p>
 
       {/* Premium visible contact row — horizontally scrollable on mobile, snap pills */}
       <div className="mt-5 -mx-1 px-1 flex gap-1.5 overflow-x-auto snap-x snap-mandatory scrollbar-none flex-nowrap md:flex-wrap">
@@ -630,7 +631,7 @@ const FeaturedTile = ({ b, onOpen }: { b: Business; onOpen: () => void }) => {
           <a
             href={businessTelHref(b.phone, contactStatusOf(b)) ?? undefined}
             onClick={(e) => { e.stopPropagation(); fireBizAction("call", b, "directory_featured_tile"); }}
-            className="snap-start shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#5eead4]/10 border border-[#5eead4]/25 text-[11px] text-[#5eead4] hover:bg-[#5eead4]/20 transition"
+            className="nb-chip snap-start shrink-0"
           >
             <Phone className="w-3 h-3" /> Call Business
           </a>
@@ -643,7 +644,7 @@ const FeaturedTile = ({ b, onOpen }: { b: Business; onOpen: () => void }) => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => { e.stopPropagation(); fireBizAction("website", b, "directory_featured_tile"); }}
-            className="snap-start shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/15 text-[11px] text-white/80 hover:border-[#5eead4]/40 hover:text-[#5eead4] transition"
+            className="nb-chip snap-start shrink-0"
           >
             <Globe className="w-3 h-3" /> Website
           </a>
@@ -656,7 +657,7 @@ const FeaturedTile = ({ b, onOpen }: { b: Business; onOpen: () => void }) => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => { e.stopPropagation(); fireBizAction("directions", b, "directory_featured_tile"); }}
-            className="snap-start shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/15 text-[11px] text-white/80 hover:border-[#5eead4]/40 hover:text-[#5eead4] transition"
+            className="nb-chip snap-start shrink-0"
           >
             <Navigation className="w-3 h-3" /> Directions
           </a>
@@ -669,7 +670,7 @@ const FeaturedTile = ({ b, onOpen }: { b: Business; onOpen: () => void }) => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className="snap-start shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/15 text-[11px] text-white/80 hover:border-[#5eead4]/40 hover:text-[#5eead4] transition"
+            className="nb-chip snap-start shrink-0"
           >
             <Facebook className="w-3 h-3" /> Facebook
           </a>
@@ -682,7 +683,7 @@ const FeaturedTile = ({ b, onOpen }: { b: Business; onOpen: () => void }) => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className="snap-start shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/15 text-[11px] text-white/80 hover:border-[#5eead4]/40 hover:text-[#5eead4] transition"
+            className="nb-chip snap-start shrink-0"
           >
             <Instagram className="w-3 h-3" /> Instagram
           </a>
@@ -692,9 +693,11 @@ const FeaturedTile = ({ b, onOpen }: { b: Business; onOpen: () => void }) => {
       </div>
 
 
-      <span className="mt-5 inline-flex items-center gap-1 text-sm text-[#5eead4]">
-        View profile <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-      </span>
+      <div className="nb-card-foot-wrap">
+        <div className="nb-card-foot">
+          <span className="nb-card-go">View profile <ArrowUpRight className="w-3.5 h-3.5" /></span>
+        </div>
+      </div>
     </div>
   </button>
   );
@@ -724,19 +727,14 @@ const BusinessCard = ({ b, onOpen }: { b: Business; onOpen: () => void }) => {
   return (
     <button
       onClick={onOpen}
-      className={`group relative text-left rounded-[22px] bg-[#1E2230] border overflow-hidden transition-all duration-300 hover:-translate-y-1 flex flex-col ${
-        b.featured
-          ? "border-[#c9a449]/35 hover:border-[#c9a449]/70 hover:shadow-[0_28px_64px_-20px_rgba(201,164,73,0.30)]"
-          : claimed
-          ? "border-[#5eead4]/25 hover:border-[#5eead4]/55 hover:shadow-[0_24px_56px_-22px_rgba(94,234,212,0.22)]"
-          : "border-white/[0.07] hover:border-[#5eead4]/30 hover:shadow-[0_24px_56px_-22px_rgba(94,234,212,0.18)]"
-      }`}
+      data-tier={b.featured ? "featured" : claimed ? "claimed" : "standard"}
+      className="nb-card nb-card-link group text-left overflow-hidden flex flex-col"
     >
       {/* Razor-thin animated accent border for elevated profiles */}
       {elevated && (
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-0 rounded-[22px] opacity-80"
+          className="pointer-events-none absolute inset-0 rounded-[23px] opacity-80"
           style={{
             padding: 1,
             background: `linear-gradient(135deg, ${accent}66, transparent 35%, transparent 65%, ${accent}66)`,
@@ -766,7 +764,7 @@ const BusinessCard = ({ b, onOpen }: { b: Business; onOpen: () => void }) => {
           ))}
           <div className="absolute inset-0 bg-gradient-to-t from-[#1E2230] via-[#1E2230]/30 to-transparent" />
 
-          <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-[10px] font-semibold text-white">
+          <span className="nb-media-badge absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 text-[10px] font-semibold">
             <span className="relative flex w-1.5 h-1.5">
               <span className="absolute inset-0 rounded-full animate-ping opacity-60 bg-[#22c55e]" />
               <span className="relative rounded-full w-1.5 h-1.5 bg-[#22c55e]" />
@@ -798,7 +796,7 @@ const BusinessCard = ({ b, onOpen }: { b: Business; onOpen: () => void }) => {
            No fake stock photo, no clipped acronym badge. Typography carries the card. */
         <div className="relative px-6 pt-6">
           <div className="flex items-center justify-between gap-3">
-            <span className="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#5eead4]">
+            <span className="nb-eyebrow">
               {b.category}
             </span>
             {b.featured ? (
@@ -827,21 +825,21 @@ const BusinessCard = ({ b, onOpen }: { b: Business; onOpen: () => void }) => {
 
       <div className={`px-6 ${showImageHeader ? "pt-5" : "pt-3"} pb-6 flex flex-col flex-1`}>
         {showImageHeader && (
-          <p className="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#5eead4]">
+          <p className="nb-eyebrow">
             {b.category}
-            {b.townLabel && <span className="text-white/35"> · <Link onClick={e=>e.stopPropagation()} className="public-town-pill" to={feedTownHref(b.townLabel)}>{b.townLabel}</Link></span>}
+            {b.townLabel && <span> · <Link onClick={e=>e.stopPropagation()} className="public-town-pill" to={feedTownHref(b.townLabel)}>{b.townLabel}</Link></span>}
           </p>
         )}
-        <h3 className={`${showImageHeader ? "mt-1.5" : "mt-2"} text-lg font-semibold tracking-tight text-white leading-snug`}>
+        <h3 className={`${showImageHeader ? "mt-1.5" : "mt-2"} nb-card-title`}>
           {b.name}
         </h3>
         {!showImageHeader && b.townLabel && (
-          <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-white/45 font-medium">
+          <p className="nb-eyebrow mt-1.5">
             <Link onClick={e=>e.stopPropagation()} className="public-town-pill" to={feedTownHref(b.townLabel)}>{b.townLabel}</Link>
           </p>
         )}
         {b.tagline && (
-          <p className="mt-2.5 text-sm text-white/65 font-light leading-relaxed line-clamp-3">
+          <p className="nb-card-text mt-2.5 line-clamp-3">
             {b.tagline}
           </p>
         )}
@@ -857,24 +855,28 @@ const BusinessCard = ({ b, onOpen }: { b: Business; onOpen: () => void }) => {
         )}
 
         {claimed ? (
-          <span className="mt-auto pt-5 inline-flex items-center gap-1 text-sm font-semibold text-[#5eead4]">
-            View profile
-            <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </span>
+          <div className="nb-card-foot-wrap">
+            <div className="nb-card-foot">
+              <span className="nb-card-go">
+                View profile
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </span>
+            </div>
+          </div>
         ) : (
-          <div className="mt-auto pt-5 flex items-center gap-2">
-            <span className="directory-profile-cta flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-[13px] font-semibold transition">
+          <div className="nb-card-foot-wrap"><div className="nb-card-foot">
+            <span className="directory-profile-cta">
               View Profile <ArrowUpRight className="w-3.5 h-3.5" />
             </span>
             <a
               href={`/claim-business?slug=${b.slug}${b.town ? `&town=${b.town}` : ""}`}
               onClick={(e) => { e.stopPropagation(); fireBizAction("claim", b, "directory_card"); }}
-              className="shrink-0 inline-flex items-center justify-center px-3 py-2.5 rounded-full border border-white/15 bg-white/[0.04] text-white/85 text-[11px] font-semibold tracking-[0.1em] uppercase hover:border-[#5eead4]/55 hover:text-[#5eead4] hover:bg-white/[0.08] transition"
+              className="directory-claim-cta"
               aria-label="Claim this profile"
             >
               Claim
             </a>
-          </div>
+          </div></div>
         )}
       </div>
     </button>
@@ -885,30 +887,26 @@ const ClaimCtaCard = () => (
   <a
     href="/pricing"
     onClick={() => trackGAEvent.pricingClick({ source_location: "directory_inline_claim_card" })}
-    className="group relative rounded-[22px] overflow-hidden p-7 flex flex-col justify-between border border-[#5eead4]/25 bg-gradient-to-br from-[#0d6e66]/15 via-[#1E2230] to-[#1E2230] hover:border-[#5eead4]/60 hover:shadow-[0_30px_70px_-20px_rgba(94,234,212,0.35)] transition-all duration-300 hover:-translate-y-1 min-h-[280px]"
+    className="nb-card nb-card-link group overflow-hidden p-6 flex flex-col justify-between min-h-[280px]"
   >
-    <div
-      className="absolute -top-20 -right-20 w-60 h-60 rounded-full opacity-50 blur-3xl transition-opacity duration-500 group-hover:opacity-80"
-      style={{ background: "radial-gradient(circle, rgba(94,234,212,0.35) 0%, transparent 70%)" }}
-    />
     <div className="relative">
-      <div className="w-12 h-12 rounded-2xl border border-[#5eead4]/40 bg-[#5eead4]/10 flex items-center justify-center">
-        <Building2 className="w-5 h-5 text-[#5eead4]" />
+      <div className="nb-tile" aria-hidden="true">
+        <Building2 />
       </div>
-      <p className="mt-5 text-[10px] uppercase tracking-[0.22em] text-[#5eead4] font-semibold">Business Owners</p>
-      <h3 className="mt-2 text-2xl font-semibold tracking-tight text-white leading-tight">
+      <p className="nb-eyebrow mt-5">Business Owners</p>
+      <h3 className="nb-card-title nb-card-title-lg mt-2">
         Own this business?
       </h3>
-      <p className="mt-3 text-sm text-white/65 font-light leading-relaxed">
+      <p className="nb-card-text mt-3">
         Claim your free profile, then add events, specials, and social links — and unlock
         premium placement across town pages.
       </p>
     </div>
     <div className="relative mt-6 flex flex-wrap gap-2">
-      <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-black text-xs font-semibold">
+      <span className="nb-btn">
         For Businesses <ArrowUpRight className="w-3.5 h-3.5" />
       </span>
-      <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/20 text-white text-xs font-semibold">
+      <span className="nb-btn-quiet">
         Learn more
       </span>
     </div>
@@ -919,23 +917,23 @@ const PromoteCtaCard = () => (
   <a
     href="/pricing"
     onClick={() => trackGAEvent.pricingClick({ source_location: "directory_inline_promote_card" })}
-    className="group relative rounded-[22px] overflow-hidden p-7 flex flex-col justify-between border border-white/[0.08] bg-[#1E2230] hover:border-[#5eead4]/50 hover:shadow-[0_30px_70px_-20px_rgba(94,234,212,0.25)] transition-all duration-300 hover:-translate-y-1 min-h-[280px]"
+    className="nb-card nb-card-link group overflow-hidden p-6 flex flex-col justify-between min-h-[280px]"
   >
     <div className="relative">
-      <div className="w-12 h-12 rounded-2xl border border-white/15 bg-white/[0.04] flex items-center justify-center">
-        <Megaphone className="w-5 h-5 text-[#5eead4]" />
+      <div className="nb-tile" aria-hidden="true">
+        <Megaphone />
       </div>
-      <p className="mt-5 text-[10px] uppercase tracking-[0.22em] text-[#5eead4] font-semibold">Promote</p>
-      <h3 className="mt-2 text-2xl font-semibold tracking-tight text-white leading-tight">
+      <p className="nb-eyebrow mt-5">Promote</p>
+      <h3 className="nb-card-title nb-card-title-lg mt-2">
         Promote a special or event
       </h3>
-      <p className="mt-3 text-sm text-white/65 font-light leading-relaxed">
+      <p className="nb-card-text mt-3">
         Happy hours, grand openings, networking events, live music, seasonal promotions —
         surfaced across the weekly feed.
       </p>
     </div>
     <div className="relative mt-6">
-      <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#5eead4]/40 bg-[#5eead4]/10 text-[#5eead4] text-xs font-semibold">
+      <span className="nb-btn-quiet">
         Add Promotion <ArrowUpRight className="w-3.5 h-3.5" />
       </span>
     </div>
@@ -981,7 +979,7 @@ export const BusinessDetailModal = ({
 
   return (
     <Dialog open={!!biz} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-w-4xl p-0 overflow-hidden bg-[#0B0F19] border border-white/10 text-white max-h-[92vh] overflow-y-auto">
+      <DialogContent className="nb-modal max-w-4xl p-0 gap-0 max-h-[92vh] overflow-y-auto">
         <DialogTitle className="sr-only">{biz.name}</DialogTitle>
         <DialogDescription className="sr-only">{biz.tagline}</DialogDescription>
 
@@ -990,7 +988,7 @@ export const BusinessDetailModal = ({
             Otherwise we render a premium dark-onyx editorial header so free /
             unclaimed listings still feel intentional — never fake stock photos. */}
         {hasRealBusinessMedia(biz) ? (
-          <div className="relative h-[280px] md:h-[380px] w-full overflow-hidden">
+          <div className="nb-modal-media relative h-[280px] md:h-[380px] w-full overflow-hidden">
             {biz.heroVideo ? (
               <video
                 src={biz.heroVideo}
@@ -1024,7 +1022,7 @@ export const BusinessDetailModal = ({
                   </span>
                 )}
               </div>
-              <h2 className="text-3xl md:text-5xl font-semibold tracking-[-0.025em] leading-[1.05]">
+              <h2 className="nb-display">
                 {biz.name}
               </h2>
               {biz.atmosphere && (
@@ -1035,20 +1033,9 @@ export const BusinessDetailModal = ({
             </div>
           </div>
         ) : (
-          <div
-            className="relative px-7 md:px-10 pt-10 md:pt-14 pb-8 md:pb-10 overflow-hidden"
-            style={{
-              background:
-                "radial-gradient(120% 80% at 0% 0%, rgba(94,234,212,0.10) 0%, transparent 55%), linear-gradient(180deg, #0B0F19 0%, #0B0F19 100%)",
-            }}
-          >
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -bottom-px left-0 right-0 h-px"
-              style={{ background: "linear-gradient(90deg, transparent, rgba(94,234,212,0.35), transparent)" }}
-            />
+          <div className="nb-modal-head px-6 md:px-10 pt-12 md:pt-14 pb-7 md:pb-9">
             <div className="flex items-center gap-2 mb-4 flex-wrap">
-              <span className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#5eead4]">
+              <span className="nb-eyebrow">
                 {biz.category}{biz.townLabel && ` · ${biz.townLabel}`}
               </span>
               {biz.featured ? (
@@ -1065,23 +1052,23 @@ export const BusinessDetailModal = ({
                 </span>
               )}
             </div>
-            <h2 className="text-3xl md:text-5xl font-semibold tracking-[-0.025em] leading-[1.05] text-white">
+            <h2 className="nb-display">
               {biz.name}
             </h2>
             {biz.tagline && (
-              <p className="mt-4 text-white/70 font-light max-w-2xl text-base md:text-lg leading-relaxed">
+              <p className="mt-4 max-w-2xl text-base md:text-lg leading-relaxed" style={{ color: "var(--nb-soft)" }}>
                 {biz.tagline}
               </p>
             )}
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] text-white/55">
               {biz.address && (
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#5eead4]" /> {biz.address}
+                  <MapPin className="w-3.5 h-3.5" /> {biz.address}
                 </span>
               )}
               {hasBusinessPhone(biz) ? (
                 <span className="inline-flex items-center gap-1.5">
-                  <Phone className="w-3.5 h-3.5 text-[#5eead4]" /> {biz.phone}
+                  <Phone className="w-3.5 h-3.5" /> {biz.phone}
                 </span>
               ) : (
                 <span className="inline-flex items-center gap-1.5">
@@ -1090,14 +1077,14 @@ export const BusinessDetailModal = ({
               )}
               {biz.website && (
                 <span className="inline-flex items-center gap-1.5">
-                  <Globe className="w-3.5 h-3.5 text-[#5eead4]" /> Website
+                  <Globe className="w-3.5 h-3.5" /> Website
                 </span>
               )}
             </div>
           </div>
         )}
 
-        <div className="p-7 md:p-10 space-y-10">
+        <div className="nb-modal-body">
           {/* Primary actions — Action Hub opens a popover with every available
               channel (call/text/email/website/order/directions). */}
           <div className="flex flex-wrap gap-2">
@@ -1108,7 +1095,7 @@ export const BusinessDetailModal = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => fireBizAction("website", biz, "business_modal")}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white text-black text-sm font-semibold hover:bg-white/90 transition"
+                className="nb-btn-quiet"
               >
                 <Globe className="w-4 h-4" /> Website
               </a>
@@ -1119,7 +1106,7 @@ export const BusinessDetailModal = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => fireBizAction("directions", biz, "business_modal")}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-white/15 bg-white/[0.04] text-white text-sm font-semibold hover:bg-white/[0.08] hover:border-[#5eead4]/40 transition"
+                className="nb-btn-quiet"
               >
                 <Navigation className="w-4 h-4" /> Directions
               </a>
@@ -1128,7 +1115,7 @@ export const BusinessDetailModal = ({
               <a
                 href={`/claim-business?slug=${biz.slug}`}
                 onClick={() => fireBizAction("claim", biz, "business_modal")}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-[#5eead4]/40 bg-[#5eead4]/10 text-[#5eead4] text-sm font-semibold hover:bg-[#5eead4]/20 transition"
+                className="nb-btn-quiet"
               >
                 <Sparkles className="w-4 h-4" /> Claim This Profile
               </a>
@@ -1145,7 +1132,7 @@ export const BusinessDetailModal = ({
             </p>
             {biz.knownFor && biz.knownFor.length > 0 && (
               <div className="mt-6">
-                <p className="text-[10px] uppercase tracking-[0.22em] text-[#5eead4] font-semibold mb-3">
+                <p className="nb-eyebrow mb-3">
                   Known for
                 </p>
                 <ul className="grid sm:grid-cols-2 gap-2.5">
@@ -1183,7 +1170,7 @@ export const BusinessDetailModal = ({
             <Section eyebrow="What's on" title="Specials & events">
               <div className="grid sm:grid-cols-2 gap-3">
                 {biz.specials.map((s) => (
-                  <div key={s.title} className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5 hover:border-[#5eead4]/30 transition">
+                  <div key={s.title} className="nb-inset p-5">
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         {s.tag && (
@@ -1238,7 +1225,7 @@ export const BusinessDetailModal = ({
           {/* Contact info grid */}
           <Section eyebrow="Visit" title="Business contact information">
               {!claimed && (
-                <div className="mb-4 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-4 text-sm text-white/65">
+                <div className="nb-inset mb-4 p-4 text-sm text-white/65">
                   <p className="font-semibold text-white">This profile has not been claimed by the business owner.</p>
                   <p className="mt-1 text-xs leading-relaxed">Capital District Nest is a local directory and community search platform. Business information may be incomplete or pending verification.</p>
                 </div>
@@ -1251,7 +1238,7 @@ export const BusinessDetailModal = ({
                     href={biz.website}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 p-4 rounded-2xl border border-white/[0.08] bg-white/[0.03] hover:border-[#5eead4]/40 hover:bg-white/[0.06] transition"
+                    className="nb-inset flex items-center gap-3 p-4"
                   >
                     <Globe className="w-4 h-4 text-white/45 shrink-0" />
                     <div className="min-w-0">
@@ -1291,10 +1278,10 @@ export const BusinessDetailModal = ({
                   <a
                     key={n.label}
                     href={n.href ?? "#"}
-                    className="flex items-center justify-between gap-3 p-4 rounded-xl border border-white/[0.08] bg-white/[0.03] hover:border-[#5eead4]/30 hover:bg-white/[0.06] transition"
+                    className="nb-inset flex items-center justify-between gap-3 p-4"
                   >
                     <div>
-                      <p className="text-[10px] uppercase tracking-[0.18em] text-[#5eead4] font-semibold">
+                      <p className="nb-eyebrow">
                         {n.kind ?? "Nearby"}
                       </p>
                       <p className="mt-1 text-sm font-semibold text-white">{n.label}</p>
@@ -1308,7 +1295,7 @@ export const BusinessDetailModal = ({
 
           {/* Standard CTA */}
           {!claimed && (
-            <div className="rounded-2xl border border-dashed border-[#5eead4]/30 bg-[#5eead4]/[0.04] p-7">
+            <div className="nb-panel nb-panel-pad">
               <p className="text-sm font-semibold text-white">Is this your business?</p>
               <p className="mt-1.5 text-sm text-white/65 font-light">
                 Claim this profile to update your phone number, website, hours, photos, social links, and contact details.
@@ -1317,10 +1304,10 @@ export const BusinessDetailModal = ({
                 This profile is part of the Capital District Nest local directory and may be incomplete or pending verification. Capital District Nest is not the listed business.
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
-                <a href={`/claim-business?slug=${biz.slug}`} onClick={() => fireBizAction("claim", biz, "business_modal_claim_strip")} className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#5eead4] text-[#0B0F19] text-sm font-semibold hover:opacity-90 transition">
+                <a href={`/claim-business?slug=${biz.slug}`} onClick={() => fireBizAction("claim", biz, "business_modal_claim_strip")} className="nb-btn">
                   <Sparkles className="w-4 h-4" /> Claim This Profile
                 </a>
-                <a href={`/claim-business?slug=${biz.slug}&intent=login`} onClick={() => fireBizAction("claim", biz, "business_modal_owner_login")} className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-white/20 text-sm font-semibold text-white hover:border-[#5eead4]/40 transition">
+                <a href={`/claim-business?slug=${biz.slug}&intent=login`} onClick={() => fireBizAction("claim", biz, "business_modal_owner_login")} className="nb-btn-quiet">
                   Owner Login
                 </a>
               </div>
@@ -1352,11 +1339,11 @@ const Section = ({
   title: string;
   children: React.ReactNode;
 }) => (
-  <section>
-    <p className="text-[10px] uppercase tracking-[0.22em] text-[#5eead4] font-semibold mb-2">
+  <section className="nb-panel nb-panel-pad">
+    <p className="nb-eyebrow mb-2">
       {eyebrow}
     </p>
-    <h3 className="text-xl md:text-2xl font-semibold tracking-[-0.015em] text-white mb-5">
+    <h3 className="nb-h mb-5">
       {title}
     </h3>
     {children}
@@ -1364,8 +1351,8 @@ const Section = ({
 );
 
 const Info = ({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) => (
-  <div className="flex items-start gap-2.5 p-3.5 rounded-xl border border-white/[0.06] bg-white/[0.02]">
-    <span className="mt-0.5 text-[#5eead4]">{icon}</span>
+  <div className="nb-inset flex items-start gap-2.5 p-4">
+    <span className="mt-0.5" style={{ color: "var(--nb-soft)" }}>{icon}</span>
     <div>
       <p className="text-[10px] uppercase tracking-[0.18em] font-semibold text-white/55">{label}</p>
       <p className="text-sm text-white">{value}</p>
@@ -1431,7 +1418,7 @@ const BusinessActionHub = ({ biz, claimed = false }: { biz: Business; claimed?: 
       <a
         href={`/claim-business?slug=${biz.slug}`}
         onClick={() => fireBizAction("claim", biz, "business_action_hub_empty")}
-        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#5eead4] text-[#0B0F19] text-sm font-semibold hover:opacity-90 transition"
+        className="nb-btn"
       >
         <Sparkles className="w-4 h-4" /> Claim This Profile
       </a>
@@ -1445,7 +1432,7 @@ const BusinessActionHub = ({ biz, claimed = false }: { biz: Business; claimed?: 
         <button
           type="button"
           onClick={() => trackGAEvent.businessContactOpen(bizPayload(biz, "business_action_hub"))}
-          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#5eead4] text-[#0B0F19] text-sm font-semibold hover:opacity-90 transition"
+          className="nb-btn"
         >
           <Phone className="w-4 h-4" /> Business Contact
         </button>
@@ -1533,7 +1520,7 @@ const SocialFootprint = ({ biz, claimed }: { biz: Business; claimed: boolean }) 
           )}
         </div>
       ) : (
-        <div className="rounded-2xl border border-dashed border-[#5eead4]/30 bg-[#5eead4]/[0.04] p-6">
+        <div className="nb-inset p-5">
           <div className="flex items-center gap-2.5 mb-4 opacity-60">
             {items.map(({ Icon, label }) => (
               <span
@@ -1551,7 +1538,7 @@ const SocialFootprint = ({ biz, claimed }: { biz: Business; claimed: boolean }) 
           </p>
           <a
             href={`/claim-business?slug=${biz.slug}${claimed ? "&intent=login" : ""}`}
-            className="mt-4 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#5eead4] text-[#0B0F19] text-sm font-semibold hover:opacity-90 transition"
+            className="nb-btn mt-4"
           >
             <Sparkles className="w-4 h-4" /> {claimed ? "Manage Profile" : "Claim This Profile"}
           </a>

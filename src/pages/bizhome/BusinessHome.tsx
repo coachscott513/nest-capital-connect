@@ -119,7 +119,7 @@ export default function BusinessHome() {
         </section>
       </div>
 
-      <section id="companies" className="bz-section" tabIndex={-1} aria-labelledby="bz-companies-h">
+      <section id="companies" className="bz-section bz-directory-section" tabIndex={-1} aria-labelledby="bz-companies-h">
         <div className="bz-wrap">
           <div className="bz-section-head">
             <div>

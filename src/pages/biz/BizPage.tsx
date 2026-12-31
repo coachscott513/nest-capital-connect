@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
+import "@fontsource-variable/geist";
+import "@/styles/business-surface.css";
 import { Helmet } from "react-helmet-async";
 import {
   Phone,
@@ -192,49 +194,48 @@ const ActionChips = ({
   return (
     <div className="mt-7 flex flex-wrap gap-2.5">
       {telHref && (
-        <a href={telHref} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#0B0F19] text-sm font-semibold hover:opacity-90 transition">
+        <a href={telHref} className="nb-btn">
           <Phone className="w-4 h-4" /> Call Business
         </a>
       )}
       {!telHref && (
-        <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/15 bg-white/[0.04] text-white/55 text-sm font-semibold">
+        <span className="nb-btn-quiet nb-btn-muted">
           <Phone className="w-4 h-4" /> Phone unavailable
         </span>
       )}
       {smsHref && (
-        <a href={smsHref} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/15 bg-white/[0.04] text-white text-sm font-semibold hover:bg-white/[0.08] transition">
+        <a href={smsHref} className="nb-btn-quiet">
           <MessageSquare className="w-4 h-4" /> Text
         </a>
       )}
       {biz.email && (
-        <a href={`mailto:${biz.email}`} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/15 bg-white/[0.04] text-white text-sm font-semibold hover:bg-white/[0.08] transition">
+        <a href={`mailto:${biz.email}`} className="nb-btn-quiet">
           <Mail className="w-4 h-4" /> Email
         </a>
       )}
       <a
         href={quoteHref}
         onClick={trackQuote}
-        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-[#0B0F19] text-sm font-semibold hover:opacity-90 transition"
-        style={{ backgroundColor: TEAL }}
+        className="nb-btn-quiet"
       >
         <ArrowRight className="w-4 h-4" /> Request a Quote
       </a>
       {directionsHref && (
-        <a href={directionsHref} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/15 bg-white/[0.04] text-white text-sm font-semibold hover:bg-white/[0.08] transition">
+        <a href={directionsHref} target="_blank" rel="noreferrer" className="nb-btn-quiet">
           <MapPin className="w-4 h-4" /> Directions
         </a>
       )}
       {biz.website && (
-        <a href={biz.website} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/15 bg-white/[0.04] text-white text-sm font-semibold hover:bg-white/[0.08] transition">
+        <a href={biz.website} target="_blank" rel="noreferrer" className="nb-btn-quiet">
           <Globe className="w-4 h-4" /> Website
         </a>
       )}
       {biz.menu_url && (
-        <a href={biz.menu_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/15 bg-white/[0.04] text-white text-sm font-semibold hover:bg-white/[0.08] transition">
+        <a href={biz.menu_url} target="_blank" rel="noreferrer" className="nb-btn-quiet">
           <ArrowRight className="w-4 h-4" /> Menu
         </a>
       )}
-      <button type="button" onClick={onShare} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/15 bg-white/[0.04] text-white text-sm font-semibold hover:bg-white/[0.08] transition">
+      <button type="button" onClick={onShare} className="nb-btn-quiet">
         <Share2 className="w-4 h-4" /> Share
       </button>
     </div>
@@ -255,7 +256,7 @@ const DigitalChannels = ({ biz }: { biz: Business }) => {
 
   return (
     <article>
-      <p className="text-[10px] font-semibold tracking-[0.26em] uppercase mb-4" style={{ color: TEAL }}>
+      <p className="nb-eyebrow mb-4">
         Digital Channels
       </p>
       {channels.length > 0 ? (
@@ -268,7 +269,7 @@ const DigitalChannels = ({ biz }: { biz: Business }) => {
           ))}
         </div>
       ) : (
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-5 text-sm text-white/65 font-light leading-relaxed">
+        <div className="nb-panel p-5 text-sm text-white/65 font-light leading-relaxed">
           Social links pending.{" "}
           <Link to={`/claim-business?slug=${biz.slug}`} className="text-white font-semibold hover:opacity-70 underline underline-offset-4">
             Claim this profile
@@ -282,8 +283,8 @@ const DigitalChannels = ({ biz }: { biz: Business }) => {
 
 
 const HoursBlock = ({ hours }: { hours: Record<string, string> }) => (
-  <div className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-6">
-    <p className="text-[10px] font-semibold tracking-[0.26em] uppercase mb-4 inline-flex items-center gap-1.5" style={{ color: TEAL }}>
+  <div className="nb-panel p-6">
+    <p className="nb-eyebrow mb-4 inline-flex items-center gap-1.5">
       <Clock className="w-3.5 h-3.5" /> Hours
     </p>
     <ul className="space-y-1.5 text-sm">
@@ -299,13 +300,12 @@ const HoursBlock = ({ hours }: { hours: Record<string, string> }) => (
 
 const ClaimCard = ({ biz }: { biz: Business }) => (
   <div
-    className="rounded-2xl border p-6 backdrop-blur-xl"
-    style={{ borderColor: "rgba(94,234,212,0.25)", background: "rgba(94,234,212,0.05)" }}
+    className="nb-panel p-6"
   >
-    <p className="text-[10px] font-semibold tracking-[0.26em] uppercase mb-3" style={{ color: TEAL }}>
+    <p className="nb-eyebrow mb-3">
       Own or manage this business?
     </p>
-    <h3 className="text-lg font-semibold text-white tracking-[-0.01em]">
+    <h3 className="nb-card-title">
       Claim this profile
     </h3>
     <p className="mt-2 text-sm text-white/65 font-light leading-relaxed">
@@ -313,13 +313,13 @@ const ClaimCard = ({ biz }: { biz: Business }) => (
     </p>
     <Link
       to={`/claim-business?slug=${biz.slug}&tier=featured`}
-      className="mt-5 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white text-[#0B0F19] text-sm font-semibold hover:opacity-90 transition w-full"
+      className="nb-btn nb-btn-block mt-5"
     >
       Claim Business <ArrowRight className="w-4 h-4" />
     </Link>
     <Link
       to={`/partner-auth?slug=${biz.slug}`}
-      className="mt-2.5 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full border border-white/15 bg-white/[0.04] text-white text-sm font-semibold hover:bg-white/[0.08] transition w-full"
+      className="nb-btn-quiet nb-btn-block mt-2.5"
     >
       <LogIn className="w-4 h-4" /> Owner Login
     </Link>
@@ -368,7 +368,7 @@ const FreeProfile = ({ biz }: { biz: Business }) => {
               </span>
             )}
           </div>
-          <h1 className="text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-white leading-[1.05]">
+          <h1 className="nb-display">
             {biz.name}
           </h1>
           <div className="mt-4 flex flex-wrap items-center gap-5 text-sm text-white/65">
@@ -388,7 +388,7 @@ const FreeProfile = ({ biz }: { biz: Business }) => {
       <section className="px-6 md:px-10 pb-20">
         <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8">
           <div className="space-y-6">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-6 space-y-4">
+            <div className="nb-panel p-6 space-y-4">
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45 mb-1">Business contact information</p>
                 {!biz.is_claimed && (
@@ -432,13 +432,13 @@ const FreeProfile = ({ biz }: { biz: Business }) => {
             )}
 
             {biz.description ? (
-              <div className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-6">
-                <p className="text-[10px] font-semibold tracking-[0.26em] uppercase mb-3" style={{ color: TEAL }}>About</p>
+              <div className="nb-panel p-6">
+                <p className="nb-eyebrow mb-3">About</p>
                 <p className="text-[15px] text-white/75 font-light leading-relaxed">{biz.description}</p>
               </div>
             ) : (
-              <div className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-6">
-                <p className="text-[10px] font-semibold tracking-[0.26em] uppercase mb-3" style={{ color: TEAL }}>About</p>
+              <div className="nb-panel p-6">
+                <p className="nb-eyebrow mb-3">About</p>
                 <p className="text-[15px] text-white/75 font-light leading-relaxed">
                   {biz.name} is listed in the Capital District Nest local business index for {biz.town_name || biz.city || "the Capital District"}, NY. This profile includes available contact details, business category information, and local discovery tools. Business owners can claim this profile to add photos, social links, hours, specials, and updates.
                 </p>
@@ -497,7 +497,7 @@ const FeaturedProfile = ({ biz }: { biz: Business }) => {
               <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/55">{biz.category}</span>
             )}
           </div>
-          <h1 className="text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-white leading-[1.04]">{biz.name}</h1>
+          <h1 className="nb-display">{biz.name}</h1>
           {biz.tagline && <p className="mt-3 text-lg text-white/65 font-light">{biz.tagline}</p>}
           <div className="mt-4 flex flex-wrap items-center gap-5 text-sm text-white/65">
             {biz.rating && (
@@ -518,7 +518,7 @@ const FeaturedProfile = ({ biz }: { biz: Business }) => {
           <div className="space-y-10">
             {(biz.long_description || biz.description) && (
               <article>
-                <p className="text-[10px] font-semibold tracking-[0.26em] uppercase mb-4" style={{ color: TEAL }}>About</p>
+                <p className="nb-eyebrow mb-4">About</p>
                 <div className="text-[15px] text-white/75 font-light leading-[1.75] whitespace-pre-wrap">
                   {biz.long_description || biz.description}
                 </div>
@@ -527,7 +527,7 @@ const FeaturedProfile = ({ biz }: { biz: Business }) => {
 
             {gallery.length > 1 && (
               <article>
-                <p className="text-[10px] font-semibold tracking-[0.26em] uppercase mb-5" style={{ color: TEAL }}>Gallery</p>
+                <p className="nb-eyebrow mb-5">Gallery</p>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                   {gallery.slice(1).map((src, i) => (
                     <div key={i} className="aspect-square overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.02]">
@@ -542,21 +542,21 @@ const FeaturedProfile = ({ biz }: { biz: Business }) => {
           </div>
 
           <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-6 space-y-3">
-              <p className="text-[10px] font-semibold tracking-[0.26em] uppercase" style={{ color: TEAL }}>Business contact information</p>
+            <div className="nb-panel p-6 space-y-3">
+              <p className="nb-eyebrow">Business contact information</p>
               {!biz.is_claimed && <p className="text-sm text-white/60">This profile has not been claimed by the business owner.</p>}
               <p className="text-sm text-white/75"><span className="text-white/45">Phone:</span> {isValidBusinessPhone(biz.phone, contactStatusOf(biz)) ? biz.phone : "Not available yet"}</p>
               {biz.website && <p className="text-sm text-white/75 break-all"><span className="text-white/45">Website:</span> {biz.website.replace(/^https?:\/\//, "")}</p>}
               {!biz.is_claimed && <p className="text-xs text-white/45 leading-relaxed">This profile is part of the Capital District Nest local directory and may be incomplete or pending verification. Capital District Nest is not the listed business.</p>}
             </div>
             {biz.hours && Object.keys(biz.hours).length > 0 && <HoursBlock hours={biz.hours} />}
-            <div className="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl p-6">
-              <p className="text-[10px] font-semibold tracking-[0.26em] uppercase mb-3" style={{ color: TEAL }}>Want more?</p>
+            <div className="nb-panel p-6">
+              <p className="nb-eyebrow mb-3">Want more?</p>
               <p className="text-sm text-white/65 font-light leading-relaxed">
                 Upgrade to <span className="text-white font-semibold">Spotlight</span> to unlock a cinematic microsite, video showcase, unlimited gallery, and embedded lead form.
               </p>
               <Link to="/pricing"
-                className="mt-5 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white text-[#0B0F19] text-sm font-semibold hover:opacity-90 transition w-full">
+                className="nb-btn nb-btn-block mt-5">
                 Explore Spotlight <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -678,7 +678,7 @@ const PremiumMicrosite = ({ biz, specials }: { biz: Business; specials: Special[
                 <p className="text-[10px] font-semibold tracking-[0.26em] uppercase mb-5" style={{ color: GOLD }}>Current Specials</p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {specials.map((s) => (
-                    <div key={s.id} className="rounded-2xl overflow-hidden border border-white/10 bg-white/[0.03] backdrop-blur-xl hover:border-white/20 transition">
+                    <div key={s.id} className="nb-panel overflow-hidden">
                       {s.image_url && (
                         <div className="aspect-[16/10] overflow-hidden bg-black">
                           <img src={s.image_url} alt={s.headline} className="w-full h-full object-cover" loading="lazy" />
@@ -704,7 +704,7 @@ const PremiumMicrosite = ({ biz, specials }: { biz: Business; specials: Special[
               <article>
                 <p className="text-[10px] font-semibold tracking-[0.26em] uppercase mb-5" style={{ color: TEAL }}>Services & Menu</p>
                 {biz.services && biz.services.length > 0 && (
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl divide-y divide-white/[0.06]">
+                  <div className="nb-panel divide-y divide-white/[0.06]">
                     {biz.services.map((srv, i) => (
                       <div key={i} className="flex items-start justify-between gap-6 p-5">
                         <div>
@@ -727,14 +727,14 @@ const PremiumMicrosite = ({ biz, specials }: { biz: Business; specials: Special[
           </div>
 
           <aside className="lg:sticky lg:top-24 lg:self-start space-y-5">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl p-6 space-y-3">
+            <div className="nb-panel p-6 space-y-3">
               <p className="text-[10px] font-semibold tracking-[0.26em] uppercase" style={{ color: TEAL }}>Business contact information</p>
               {!biz.is_claimed && <p className="text-sm text-white/60">This profile has not been claimed by the business owner.</p>}
               <p className="text-sm text-white/75"><span className="text-white/45">Phone:</span> {isValidBusinessPhone(biz.phone, contactStatusOf(biz)) ? biz.phone : "Not available yet"}</p>
               {biz.website && <p className="text-sm text-white/75 break-all"><span className="text-white/45">Website:</span> {biz.website.replace(/^https?:\/\//, "")}</p>}
               {!biz.is_claimed && <p className="text-xs text-white/45 leading-relaxed">This profile is part of the Capital District Nest local directory and may be incomplete or pending verification. Capital District Nest is not the listed business.</p>}
             </div>
-            <div className="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl p-6">
+            <div className="nb-panel p-6">
               <p className="text-[10px] font-semibold tracking-[0.26em] uppercase mb-3" style={{ color: TEAL }}>Contact & Inquire</p>
               <h3 className="text-xl font-semibold text-white tracking-[-0.01em]">Get in touch with {biz.name.split(" ")[0]}</h3>
               {submitted ? (
@@ -764,7 +764,7 @@ const PremiumMicrosite = ({ biz, specials }: { biz: Business; specials: Special[
             {biz.hours && Object.keys(biz.hours).length > 0 && <HoursBlock hours={biz.hours} />}
 
             {biz.latitude && biz.longitude && (
-              <div className="rounded-2xl overflow-hidden border border-white/10 bg-white/[0.03]">
+              <div className="nb-panel overflow-hidden">
                 <iframe title={`${biz.name} map`}
                   src={`https://www.openstreetmap.org/export/embed.html?bbox=${biz.longitude - 0.01}%2C${biz.latitude - 0.005}%2C${biz.longitude + 0.01}%2C${biz.latitude + 0.005}&layer=mapnik&marker=${biz.latitude}%2C${biz.longitude}`}
                   className="w-full h-48" loading="lazy" />
@@ -1085,7 +1085,7 @@ const BizPage = () => {
 
       {loading && (
         <section className="px-6 md:px-10 pt-24 pb-0">
-          <div className="max-w-4xl mx-auto rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-6 text-sm text-white/65">
+          <div className="max-w-4xl mx-auto nb-panel p-6 text-sm text-white/65">
             <p className="font-medium text-white/80">
               Accessing verified Capital District directory record index for {activeBiz.name}...
             </p>
@@ -1100,10 +1100,10 @@ const BizPage = () => {
 
       {isPremium ? (
         <PremiumMicrosite biz={activeBiz} specials={specials} />
-      ) : isFeatured ? (
-        <FeaturedProfile biz={activeBiz} />
       ) : (
-        <FreeProfile biz={activeBiz} />
+        <div className="nb-profile">
+          {isFeatured ? <FeaturedProfile biz={activeBiz} /> : <FreeProfile biz={activeBiz} />}
+        </div>
       )}
 
       <section className="border-t border-white/[0.06] px-6 md:px-10 py-16 text-center">

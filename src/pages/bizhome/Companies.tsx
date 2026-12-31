@@ -53,7 +53,7 @@ export default function Companies() {
         </nav>
       </PageIntro>
 
-      <section className="bz-section" style={{ paddingTop: 12 }} aria-labelledby="bz-co-results">
+      <section className="bz-section bz-directory-section bz-directory-results" aria-labelledby="bz-co-results">
         <div className="bz-wrap">
           <div className="bz-section-head" style={{ marginBottom: 14 }}>
             <p id="bz-co-results" className="bz-status" role="status" aria-live="polite">
@@ -81,16 +81,20 @@ export default function Companies() {
             </nav>
           )}
 
-          {q && stories.data && stories.data.length > 0 && (
-            <div style={{ marginTop: 48 }}>
+        </div>
+      </section>
+      {q && stories.data && stories.data.length > 0 && (
+        <section className="bz-section" style={{ paddingTop: 48 }}>
+          <div className="bz-wrap">
+            <div>
               <h2>Founder stories matching “{q}”</h2>
               <ul className="bz-companies" style={{ marginTop: 18 }}>
                 {stories.data.map(s => <li key={s.id} className="bz-company"><h3><Link to={`/founder-stories/${s.slug}`}>{s.headline}</Link></h3><p>{s.business_name}</p></li>)}
               </ul>
             </div>
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
       {market.features.advisoryDesk && <AdvisoryCta />}
     </BizShell>
   );

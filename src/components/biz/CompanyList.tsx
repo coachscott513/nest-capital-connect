@@ -45,7 +45,7 @@ function categoryIcon(category: string | null, subcategory: string | null): Luci
   return Store;
 }
 
-/** Compact directory cards. Profile and claim are separate links; nothing is ranked or badged. */
+/** Elevated directory cards on a stone backdrop. Profile and claim are separate links; nothing is ranked or badged. */
 export default function CompanyList({ rows }: { rows: CompanyRow[] }) {
   return (
     <ul className="bz-directory-list">
@@ -55,14 +55,16 @@ export default function CompanyList({ rows }: { rows: CompanyRow[] }) {
         const CategoryIcon = categoryIcon(b.category, b.subcategory);
         return (
           <li key={b.id} className="bz-directory-card">
-            <div className="bz-directory-card-top">
-              <span className="bz-directory-symbol" aria-hidden="true"><CategoryIcon strokeWidth={1.5} /></span>
-              <div className="bz-directory-identity">
-                <h3><Link className="bz-directory-profile" to={`/biz/${b.slug}`}><span>{b.name}</span><ChevronRight aria-hidden /></Link></h3>
-                <p className="bz-directory-category">{b.subcategory || b.category || 'Local business'}</p>
+            <div className="bz-directory-body">
+              <div className="bz-directory-card-top">
+                <span className="bz-directory-symbol" aria-hidden="true"><CategoryIcon strokeWidth={1.5} /></span>
+                <div className="bz-directory-identity">
+                  <h3><Link className="bz-directory-profile" to={`/biz/${b.slug}`}><span>{b.name}</span><ChevronRight aria-hidden /></Link></h3>
+                  <p className="bz-directory-category">{b.subcategory || b.category || 'Local business'}</p>
+                </div>
               </div>
+              {place && <p className="bz-directory-address"><MapPin aria-hidden /><span>{place}</span></p>}
             </div>
-            {place && <p className="bz-directory-address"><MapPin aria-hidden /><span>{place}</span></p>}
             <div className="bz-directory-actions">
               {site && <a className="bz-directory-website" href={site} target="_blank" rel="noopener noreferrer" aria-label={`${b.name} website (opens in a new tab)`}>Website <ArrowUpRight aria-hidden /></a>}
               <Link className="bz-directory-claim" to={`/claim-business?slug=${encodeURIComponent(b.slug)}`} aria-label={`${b.is_claimed ? 'Request access to' : 'Claim'} the ${b.name} profile`}>{b.is_claimed ? 'Request access' : 'Claim free'}</Link>
