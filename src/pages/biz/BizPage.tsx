@@ -216,13 +216,13 @@ const ActionChips = ({
           <Mail className="w-4 h-4" /> Email
         </a>
       )}
-      <a
+      {(biz.email || isClaimable(biz)) && <a
         href={quoteHref}
         onClick={trackQuote}
         className="nb-btn-quiet"
       >
-        <ArrowRight className="w-4 h-4" /> Request a Quote
-      </a>
+        <ArrowRight className="w-4 h-4" /> {biz.email ? 'Request a Quote' : claimLabel(biz)}
+      </a>}
       {directionsHref && (
         <a href={directionsHref} target="_blank" rel="noreferrer" className="nb-btn-quiet">
           <MapPin className="w-4 h-4" /> Directions

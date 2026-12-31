@@ -93,7 +93,8 @@ export const useDbBusinesses = (options: UseDbBusinessesOptions = {}) => {
           // they belong in the detail modal, not in a list fetch.
           "id,name,slug,town_slug,town_name,city,county,category,subcategory,tagline,tags,phone,website,email,address,rating,review_count,hero_image_url,latitude,longitude,is_featured,is_claimed,is_verified",
         )
-        .eq("is_active", true);
+        .eq("is_active", true)
+        .eq("is_directory_visible", true);
 
       if (townSlug && townSlug !== "capital-district") {
         query = query.eq("town_slug", townSlug);

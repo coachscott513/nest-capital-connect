@@ -652,10 +652,10 @@ const TownPageTemplate = ({ town, beforeFooter, afterHero }: Props) => {
               </div>
             ) : (
               <EmptyCTA
-                headline={`Featured ${name} placements are opening soon.`}
-                body={`Local businesses can request a Premier Business Page or Featured Listing during the launch pilot.`}
+                headline={`Own a business in ${name}?`}
+                body="Company profiles are free across the Capital Region today."
                 primary={{
-                  label: "Request Featured Placement",
+                  label: "Claim your free profile",
                   href: premierHref,
                   onClick: () =>
                     trackTown("town_featured_partner_click", {
@@ -665,7 +665,7 @@ const TownPageTemplate = ({ town, beforeFooter, afterHero }: Props) => {
                     }),
                 }}
                 secondary={{
-                  label: "Claim or Add Your Business",
+                  label: "Find your business",
                   href: claimHref,
                   onClick: () =>
                     trackTown("town_claim_business_click", {
@@ -870,7 +870,7 @@ const TownPageTemplate = ({ town, beforeFooter, afterHero }: Props) => {
               <EmptyCTA
                 headline={`Trusted home pros in ${name} are being verified.`}
                 body={`Contractors, plumbers, electricians, painters, HVAC, landscapers, and handyman pros — claim or add your business to be listed here.`}
-                primary={{ label: "Claim or Add Your Business", href: claimHref }}
+                primary={{ label: "Find your business", href: claimHref }}
                 secondary={{
                   label: "Browse Capital District Pros",
                   href: "/local?group=Home%20Services",
@@ -1069,7 +1069,7 @@ const TownPageTemplate = ({ town, beforeFooter, afterHero }: Props) => {
                 }
                 className="inline-flex items-center gap-2 rounded-full border border-white/25 text-white px-6 py-3 text-sm font-semibold hover:bg-white/10 transition"
               >
-                <Sparkles className="w-4 h-4 text-[#5eead4]" /> Request Premier Profile
+                <Sparkles className="w-4 h-4 text-[#5eead4]" /> Claim your free profile
               </Link>
             </div>
           </div>

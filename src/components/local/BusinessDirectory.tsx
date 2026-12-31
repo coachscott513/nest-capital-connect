@@ -877,9 +877,9 @@ const BusinessCard = ({ b, onOpen, art }: { b: Business; onOpen: () => void; art
               href={`/claim-business?slug=${b.slug}${b.town ? `&town=${b.town}` : ""}`}
               onClick={(e) => { e.stopPropagation(); fireBizAction("claim", b, "directory_card"); }}
               className="directory-claim-cta"
-              aria-label={`Claim your free profile for ${b.name}`}
+              aria-label={`${b.claimed ? "Request access to" : "Claim your free profile for"} ${b.name}`}
             >
-              Claim your free profile
+              {b.claimed ? "Request access" : "Claim your free profile"}
             </a>}
           </div></div>
         )}
@@ -1116,7 +1116,7 @@ export const BusinessDetailModal = ({
                 onClick={() => fireBizAction("claim", biz, "business_modal")}
                 className="nb-btn-quiet"
               >
-                <Sparkles className="w-4 h-4" /> Claim This Profile
+                <Sparkles className="w-4 h-4" /> Claim your free profile
               </a>
             )}
           </div>
@@ -1304,7 +1304,7 @@ export const BusinessDetailModal = ({
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
                 <a href={`/claim-business?slug=${biz.slug}`} onClick={() => fireBizAction("claim", biz, "business_modal_claim_strip")} className="nb-btn">
-                  <Sparkles className="w-4 h-4" /> Claim This Profile
+                  <Sparkles className="w-4 h-4" /> Claim your free profile
                 </a>
                 <a href={`/claim-business?slug=${biz.slug}&intent=login`} onClick={() => fireBizAction("claim", biz, "business_modal_owner_login")} className="nb-btn-quiet">
                   Owner Login
@@ -1405,7 +1405,7 @@ const BusinessActionHub = ({ biz, claimed = false }: { biz: Business; claimed?: 
     rows.push({
       href: `/claim-business?slug=${biz.slug}`,
       icon: <Sparkles className="w-4 h-4" />,
-      label: "Owner: Request Profile Edits",
+      label: "Claim your free profile",
       sub: "Claim & customize this listing",
       accent: true,
       action: "claim",
@@ -1419,7 +1419,7 @@ const BusinessActionHub = ({ biz, claimed = false }: { biz: Business; claimed?: 
         onClick={() => fireBizAction("claim", biz, "business_action_hub_empty")}
         className="nb-btn"
       >
-        <Sparkles className="w-4 h-4" /> Claim This Profile
+        <Sparkles className="w-4 h-4" /> Claim your free profile
       </a>
     );
   }
@@ -1539,7 +1539,7 @@ const SocialFootprint = ({ biz, claimed }: { biz: Business; claimed: boolean }) 
             href={`/claim-business?slug=${biz.slug}${claimed ? "&intent=login" : ""}`}
             className="nb-btn mt-4"
           >
-            <Sparkles className="w-4 h-4" /> {claimed ? "Manage Profile" : "Claim This Profile"}
+            <Sparkles className="w-4 h-4" /> {claimed ? "Request access" : "Claim your free profile"}
           </a>
         </div>
       )}

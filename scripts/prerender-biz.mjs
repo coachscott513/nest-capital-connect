@@ -78,7 +78,10 @@ ${body}
 `;
 }
 
+const MAX_STATIC_PAGES = Math.min(Number(process.env.NEST_MAX_STATIC_PAGES) || 20000, 20000);
+let generatedPages = 0;
 const write = (route, html) => {
+  if (++generatedPages > MAX_STATIC_PAGES) throw new Error(`Static page limit ${MAX_STATIC_PAGES} exceeded; stop rather than produce an oversized deployment.`);
   const dir = path.join(DIST, route.replace(/^\//, ""));
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), html, "utf8");

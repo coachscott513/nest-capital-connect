@@ -866,15 +866,15 @@ const TownPulse = () => {
             Own a business in {townName}?
           </h2>
           <p className="mt-5 text-base md:text-lg text-white/65 max-w-2xl mx-auto leading-relaxed">
-            Claim your free profile, update your business information, and request
-            placement in local specials, events, and featured town sections.
+            Company profiles are free across the Capital Region. Confirm your connection
+            to your business and keep its information up to date.
           </p>
           <Link
             to="/claim-business"
             className="mt-10 inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-white text-base font-semibold transition hover:opacity-90"
             style={{ backgroundColor: TEAL }}
           >
-            For Local Businesses <ArrowRight className="w-4 h-4" />
+            Claim your free profile <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </section>

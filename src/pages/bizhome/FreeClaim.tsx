@@ -78,12 +78,15 @@ export default function FreeClaim() {
         if (error) throw error;
         return { rows: (data ?? []) as unknown as Candidate[], total: count ?? 0 };
       };
-      // The typed name (or street) first; word-by-word matching only when that finds nothing.
-      const exact = await run([n ? `name.ilike.%${n}%` : `address.ilike.%${a}%`]);
-      if (exact.total > 0) return exact;
+      // Choose the match mode at offset zero, independently of the requested page. An offset of 20
+      // against an empty exact-name set is a 416, not a signal to try the word-by-word fallback.
+      const exactClauses = [n ? `name.ilike.%${n}%` : `address.ilike.%${a}%`];
+      const probe = await base().or(exactClauses.join(',')).range(0, 0);
+      if (probe.error) throw probe.error;
+      if ((probe.count ?? 0) > 0) return run(exactClauses);
       const terms = n.split(/\s+/).filter(x => x.length > 2).slice(0, 3);
       const loose = [...terms.map(x => `name.ilike.%${x}%`), a && `address.ilike.%${a}%`].filter(Boolean) as string[];
-      return loose.length ? run(loose) : exact;
+      return loose.length ? run(loose) : { rows: [] as Candidate[], total: 0 };
     },
   });
   const pages = found.data ? Math.max(1, Math.ceil(found.data.total / PAGE_SIZE)) : 1;

@@ -18,7 +18,7 @@ const PrivacyPolicyPage: React.FC = () => {
         <div className="max-w-4xl mx-auto">
           <article className="prose prose-invert max-w-none">
             <h1 className="text-4xl font-bold text-foreground mb-4">Privacy Policy</h1>
-            <p className="text-muted-foreground mb-8"><strong>Last Updated: December 11, 2025</strong></p>
+            <p className="text-muted-foreground mb-8"><strong>Last Updated: December 31, 2026</strong></p>
             
             <p className="text-foreground mb-6">
               Capital District Nest ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our website, submit a lead form, request an Intelligence Report, or communicate with us by phone, text, email, or social platforms.
@@ -29,6 +29,10 @@ const PrivacyPolicyPage: React.FC = () => {
             </p>
 
             <hr className="border-border my-8" />
+
+            <h2 className="text-2xl font-semibold text-foreground mt-8 mb-4">Editorial city launch alerts</h2>
+            <p className="text-foreground mb-4">The editorial waitlist is separate from free business profiles, claims, property updates and the Private Advisory Desk. With your separate consent, we store your chosen city, email, consent wording version and time to send one email when that city’s editorial edition opens. Joining does not claim a business or start a referral. Emails are not placed in URLs or analytics.</p>
+            <p className="text-foreground mb-4">You may ask to withdraw at <a href="mailto:team@capitaldistrictnest.com" className="underline">team@capitaldistrictnest.com</a>. Authorized staff mark your signup withdrawn; withdrawn addresses are excluded from launch mailings and are not automatically reactivated by a repeat signup. We keep active signups only for the editorial launch purpose and review their retention before any launch mailing. This list is never synced to the desk, property updates or a customer-management system.</p>
 
             <h2 className="text-2xl font-semibold text-foreground mt-8 mb-4">1. Information We Collect</h2>
             <p className="text-foreground mb-4">We may collect the following information:</p>

@@ -99,3 +99,13 @@ describe('profile page loading contract', () => {
     expect(src).toMatch(/if \(!row\) \{ settle\("missing"\)/);
   });
 });
+
+describe('regional claim fallback pagination', () => {
+  it('chooses exact versus word matching using offset zero, then fetches the chosen page', async () => {
+    const source = (await import('../pages/bizhome/FreeClaim.tsx?raw')).default;
+    expect(source).toContain("const probe = await base().or(exactClauses.join(',')).range(0, 0)");
+    expect(source).toContain('if ((probe.count ?? 0) > 0) return run(exactClauses)');
+    expect(source).toContain('range(from, from + PAGE_SIZE - 1)');
+    expect(source).not.toContain('const exact = await run(');
+  });
+});

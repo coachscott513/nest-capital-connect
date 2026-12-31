@@ -381,6 +381,7 @@ export const useFeaturedBusinesses = (limit = 6) => {
         .from("businesses")
         .select(CARD_COLUMNS)
         .eq("is_active", true)
+        .eq("is_directory_visible", true)
         .eq("is_featured", true)
         .order("name", { ascending: true })
         .limit(limit);

@@ -40,7 +40,7 @@ export function useFeedTowns(edition: FeedEdition) {
     for (const t of data || []) if (!t.region || t.region === edition.slug) towns.set(t.town_slug,t.town_name);
     // Only location metadata is collected; this is not a business search index.
     for (let offset=0;;offset+=1000) {
-      const result = await supabase.from('businesses').select('town_slug,town_name').eq('is_active',true).eq('region',edition.slug).order('id').range(offset,offset+999);
+      const result = await supabase.from('businesses').select('town_slug,town_name').eq('is_active',true).eq('is_directory_visible',true).eq('region',edition.slug).order('id').range(offset,offset+999);
       if (result.error) throw result.error;
       for (const t of result.data || []) if (t.town_slug && t.town_slug !== 'unknown' && t.town_name) towns.set(t.town_slug,t.town_name);
       if ((result.data?.length || 0)<1000) break;
