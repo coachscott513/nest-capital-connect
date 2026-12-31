@@ -131,3 +131,36 @@ describe('chart axis ticks', () => {
     expect(niceTicks([NaN, 500])).toEqual([0, 100, 200, 300, 400, 500]);
   });
 });
+
+describe('cost impact contribution precision', () => {
+  const finiteResult = (r: ReturnType<typeof costImpact>) => r.ok === false || [r.ordersPerMonth, r.ordersPerDay, r.costPerOpenDay, ...r.sensitivity.flatMap(x => [x.contributionPerOrder, x.ordersPerMonth, x.ordersPerDay])].every(Number.isFinite);
+  it('rejects a contribution below one cent or in fractional cents', () => {
+    for (const c of [0.001, 0.005, 0.015, 6.005]) {
+      const r = costImpact({ extraMonthlyCost: 900, openDaysPerMonth: 25, contributionPerOrder: c });
+      expect(r.ok).toBe(false);
+      if (r.ok === false) expect(r.errors.contributionPerOrder).toBe('Enter a contribution of at least $0.01, in whole cents.');
+    }
+  });
+  it('divides by the exact scaled contribution at $0.01', () => {
+    const r = costImpact({ extraMonthlyCost: 900, openDaysPerMonth: 25, contributionPerOrder: 0.01 });
+    expect(r.ok).toBe(true);
+    if (r.ok) {
+      expect(r.sensitivity.map(x => x.contributionPerOrder)).toEqual([0.0075, 0.01, 0.0125]);
+      expect(r.sensitivity.map(x => x.ordersPerMonth)).toEqual([120000, 90000, 72000]);
+      expect(r.sensitivity.map(x => x.ordersPerDay)).toEqual([4800, 3600, 2880]);
+    }
+  });
+  it('keeps the default $6 example unchanged', () => {
+    const r = costImpact({ extraMonthlyCost: 900, openDaysPerMonth: 25, contributionPerOrder: 6 });
+    expect(r).toMatchObject({ ok: true, ordersPerMonth: 150, ordersPerDay: 6 });
+    if (r.ok) expect(r.sensitivity.map(x => [x.contributionPerOrder, x.ordersPerMonth, x.ordersPerDay])).toEqual([[4.5, 200, 8], [6, 150, 6], [7.5, 120, 5]]);
+  });
+  it('never returns a non-finite figure', () => {
+    for (const c of [0.001, 0.004, 0.01, 0.03, 6, 1e-320, Number.MAX_VALUE, Infinity, NaN])
+      for (const cost of [0, 900, Number.MAX_VALUE])
+        expect(finiteResult(costImpact({ extraMonthlyCost: cost, openDaysPerMonth: 25, contributionPerOrder: c }))).toBe(true);
+  });
+  it('leaves the legacy daily break-even contract alone', () => {
+    expect(dailyBreakEven({ extraMonthlyCost: 900, openDaysPerMonth: 25, contributionPerOrder: 0.001 })).toMatchObject({ ok: true, ordersPerDay: 36000 });
+  });
+});

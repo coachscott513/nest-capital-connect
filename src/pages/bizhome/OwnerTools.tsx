@@ -120,7 +120,7 @@ export default function OwnerTools() {
             <Fields prefix="be" values={be} errors={beErrors} onChange={(k, v) => { setBe(p => ({ ...p, [k]: v })); setNotice(''); }} defs={[
               { key: 'extraMonthlyCost', label: 'Added monthly cost ($)', min: '0', wide: true },
               { key: 'openDaysPerMonth', label: 'Open days per month', min: '1', max: '31', step: '1' },
-              { key: 'contributionPerOrder', label: 'Contribution per order ($)', min: '0.01' },
+              { key: 'contributionPerOrder', label: 'Contribution per order ($)', min: '0.01', step: '0.01' },
             ]} />
             <p className="bz-hint bz-wide" style={{ gridColumn: '1 / -1' }}>Contribution per order is what one order leaves after its own variable costs, such as ingredients or materials. It is not the price.</p>
           </div>}
@@ -146,13 +146,13 @@ export default function OwnerTools() {
               <div className="bz-chart" role="img" aria-label={`Line chart of baseline and scenario cash from month 0 to month ${cfInput.months}. ${describeCashRunway(cfInput)} The same figures are in the data table below.`}>
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={series} margin={{ top: 8, right: 12, bottom: 18, left: 4 }}>
-                    <CartesianGrid stroke="#e9ebef" vertical={false} />
-                    <XAxis dataKey="month" tickLine={false} axisLine={{ stroke: '#c6c9d1' }} tick={{ fill: '#646870' }} interval="preserveStartEnd" minTickGap={18} label={{ value: 'Month', position: 'insideBottom', offset: -10, fill: '#646870' }} />
-                    <YAxis width={60} tickLine={false} axisLine={false} tick={{ fill: '#646870' }} tickFormatter={compact} ticks={ticks} domain={[ticks[0], ticks[ticks.length - 1]]} />
+                    <CartesianGrid stroke="#ececee" vertical={false} />
+                    <XAxis dataKey="month" tickLine={false} axisLine={{ stroke: '#c7c7cc' }} tick={{ fill: '#6e6e73' }} interval="preserveStartEnd" minTickGap={18} label={{ value: 'Month', position: 'insideBottom', offset: -10, fill: '#6e6e73' }} />
+                    <YAxis width={60} tickLine={false} axisLine={false} tick={{ fill: '#6e6e73' }} tickFormatter={compact} ticks={ticks} domain={[ticks[0], ticks[ticks.length - 1]]} />
                     <ReferenceLine y={0} stroke="#b3261e" strokeWidth={1} />
-                    <Tooltip formatter={(v: number, name: string) => [usd(v), name]} labelFormatter={m => `Month ${m}`} contentStyle={{ borderRadius: 10, border: '1px solid #e2e4e9', fontSize: 13, boxShadow: '0 8px 24px rgba(16,24,40,.08)' }} />
-                    <Line type="linear" dataKey="base" name="Baseline" stroke="#7b8494" strokeWidth={2} strokeDasharray="5 4" dot={false} isAnimationActive={false} />
-                    <Line type="linear" dataKey="scenario" name="Scenario" stroke="#1d4fd7" strokeWidth={2.5} dot={false} activeDot={{ r: 4 }} isAnimationActive={false} />
+                    <Tooltip formatter={(v: number, name: string) => [usd(v), name]} labelFormatter={m => `Month ${m}`} contentStyle={{ borderRadius: 10, border: '1px solid #e3e3e6', fontSize: 13, boxShadow: '0 8px 24px rgba(0,0,0,.08)' }} />
+                    <Line type="linear" dataKey="base" name="Baseline" stroke="#8a8a8f" strokeWidth={2} strokeDasharray="5 4" dot={false} isAnimationActive={false} />
+                    <Line type="linear" dataKey="scenario" name="Scenario" stroke="#111111" strokeWidth={2.5} dot={false} activeDot={{ r: 4 }} isAnimationActive={false} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
@@ -187,7 +187,7 @@ export default function OwnerTools() {
               <h2 id="bz-csens-h">If each order contributes more or less</h2>
               <p className="bz-hint" style={{ marginTop: 4 }}>The same added cost with contribution per order 25% lower and 25% higher. Scenarios, not benchmarks.</p>
               <div className="bz-scroll"><table className="bz-table"><thead><tr><th scope="col">Contribution per order</th><th scope="col">Extra orders a month</th><th scope="col">Per open day</th></tr></thead>
-                <tbody>{ci.sensitivity.map((r, i) => <tr key={i} data-entered={i === 1 || undefined}><th scope="row">{r.contributionPerOrder.toLocaleString('en-US', { style: 'currency', currency: 'USD' })}{i === 1 ? ' (as entered)' : ''}</th><td>{r.ordersPerMonth.toLocaleString('en-US')}</td><td>{r.ordersPerDay.toLocaleString('en-US')}</td></tr>)}</tbody></table></div>
+                <tbody>{ci.sensitivity.map((r, i) => <tr key={i} data-entered={i === 1 || undefined}><th scope="row">{r.contributionPerOrder.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 4 })}{i === 1 ? ' (as entered)' : ''}</th><td>{r.ordersPerMonth.toLocaleString('en-US')}</td><td>{r.ordersPerDay.toLocaleString('en-US')}</td></tr>)}</tbody></table></div>
               <details className="bz-more"><summary>How this is calculated</summary><div>
                 <p>Extra orders a month = added monthly cost ÷ contribution per order, rounded up to a whole order.</p>
                 <p>Extra orders per open day = added monthly cost ÷ open days ÷ contribution per order, rounded up. Because each day is rounded up, the daily figure times open days can be a little more than the monthly figure.</p>

@@ -93,12 +93,12 @@ export default function BusinessHome() {
           <Link to="/owner-tools" className="bz-card-go">Open planning tools <ArrowRight aria-hidden /></Link>
           {/* Conceptual diagram only: two paths from one starting point. No axis values, no data. */}
           <svg className="bz-graph" viewBox="0 0 300 190" fill="none" aria-hidden="true" focusable="false">
-            <g stroke="#d5d9e1" strokeWidth="1"><path d="M28 30h260M28 70h260M28 110h260" /></g>
-            <path d="M28 150h260" stroke="#9aa1ae" strokeWidth="1" />
-            <path d="M28 96 288 52" stroke="#7b8494" strokeWidth="2" strokeDasharray="5 5" strokeLinecap="round" />
-            <path d="M28 96 288 128" stroke="#1d4fd7" strokeWidth="2.5" strokeLinecap="round" />
-            <circle cx="28" cy="96" r="4.5" fill="#111214" /><circle cx="288" cy="52" r="3.5" fill="#7b8494" /><circle cx="288" cy="128" r="4" fill="#1d4fd7" />
-            <g fontSize="12" fontFamily="inherit" fill="#646870"><text x="282" y="42" textAnchor="end">Baseline</text><text x="282" y="146" textAnchor="end" fill="#173fae">Scenario</text><text x="28" y="172">Today</text><text x="288" y="172" textAnchor="end">Later</text></g>
+            <g stroke="#d8d8dc" strokeWidth="1"><path d="M28 30h260M28 70h260M28 110h260" /></g>
+            <path d="M28 150h260" stroke="#a1a1a6" strokeWidth="1" />
+            <path d="M28 96 288 52" stroke="#8a8a8f" strokeWidth="2" strokeDasharray="5 5" strokeLinecap="round" />
+            <path d="M28 96 288 128" stroke="#111111" strokeWidth="2.5" strokeLinecap="round" />
+            <circle cx="28" cy="96" r="4.5" fill="#111111" /><circle cx="288" cy="52" r="3.5" fill="#8a8a8f" /><circle cx="288" cy="128" r="4" fill="#111111" />
+            <g fontSize="12" fontFamily="inherit" fill="#6e6e73"><text x="282" y="42" textAnchor="end">Baseline</text><text x="282" y="146" textAnchor="end" fill="#111111">Scenario</text><text x="28" y="172">Today</text><text x="288" y="172" textAnchor="end">Later</text></g>
           </svg>
         </section>
 

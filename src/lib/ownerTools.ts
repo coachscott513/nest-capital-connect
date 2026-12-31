@@ -130,15 +130,19 @@ export function costImpact(input: BreakEvenInput): CostImpactResult {
   const r = dailyBreakEven(input);
   if (r.ok === false) return r;
   if (!Number.isInteger(input.openDaysPerMonth)) return { ok: false, errors: { openDaysPerMonth: 'Enter a whole number of open days.' } };
-  const row = (c: number): CostImpactRow => ({
-    contributionPerOrder: c,
-    ordersPerMonth: wholeUp(input.extraMonthlyCost / c),
-    ordersPerDay: wholeUp(input.extraMonthlyCost / input.openDaysPerMonth / c),
+  const c = input.contributionPerOrder, cents = c * 100;
+  if (c < 0.01 || Math.abs(cents - Math.round(cents)) > 1e-6) return { ok: false, errors: { contributionPerOrder: 'Enter a contribution of at least $0.01, in whole cents.' } };
+  // Sensitivity divides by the exact scaled contribution; only the label is formatted, never the denominator.
+  const row = (per: number): CostImpactRow => ({
+    contributionPerOrder: per,
+    ordersPerMonth: wholeUp(input.extraMonthlyCost / per),
+    ordersPerDay: wholeUp(input.extraMonthlyCost / input.openDaysPerMonth / per),
   });
-  return {
-    ok: true, ordersPerMonth: wholeUp(input.extraMonthlyCost / input.contributionPerOrder), ordersPerDay: r.ordersPerDay, costPerOpenDay: r.costPerOpenDay,
-    sensitivity: [0.75, 1, 1.25].map(f => row(Math.round(input.contributionPerOrder * f * 100) / 100)),
-  };
+  const sensitivity = [0.75, 1, 1.25].map(f => row(+(c * f).toPrecision(12)));
+  const ordersPerMonth = wholeUp(input.extraMonthlyCost / c);
+  if (![ordersPerMonth, r.ordersPerDay, r.costPerOpenDay, ...sensitivity.flatMap(x => [x.contributionPerOrder, x.ordersPerMonth, x.ordersPerDay])].every(Number.isFinite))
+    return { ok: false, errors: { contributionPerOrder: 'These numbers are too large or too small to calculate.' } };
+  return { ok: true, ordersPerMonth, ordersPerDay: r.ordersPerDay, costPerOpenDay: r.costPerOpenDay, sensitivity };
 }
 
 /** Form values (strings) from a saved record. Older records have no one-time cost; it loads as 0. */
