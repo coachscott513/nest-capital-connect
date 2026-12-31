@@ -1,0 +1,94 @@
+/**
+ * Market configuration layer.
+ *
+ * Every business-first surface (home, companies, owner tools, founder stories, claims, radar, desk)
+ * reads its copy, geography and switches from here, keyed by region slug + market id. Shared
+ * components must never hardcode a town: add a market below (and its rows in `market_submarkets`)
+ * instead. Server-side switches (`regions.feature_flags`) stay authoritative for anything gated.
+ */
+export interface Submarket {
+  slug: string;
+  name: string;
+  /** `businesses.city` values that belong to this hamlet. */
+  cities?: string[];
+  /** Street fragment for hamlets that have no postal city of their own. */
+  street?: string;
+  /** Shown above results when the filter is narrower than the place name suggests. */
+  note?: string;
+  center: { lat: number; lng: number };
+}
+
+export interface MarketConfig {
+  regionSlug: string;
+  marketId: string;
+  name: string;
+  state: string;
+  timezone: string;
+  canonicalPath: string;
+  aliasPaths: string[];
+  /** `businesses.town_slug` values that make up the municipality. */
+  townSlugs: string[];
+  submarkets: Submarket[];
+  brand: { siteName: string; legalName: string; pin: string; headline: string; lede: string; searchPlaceholder: string };
+  seo: { title: string; description: string };
+  /** Client-side presentation switches. Gated features are re-checked on the server. */
+  features: { ownerTools: boolean; founderStories: boolean; radar: boolean; radarDelivery: boolean; advisoryDesk: boolean };
+  footerLinks: { label: string; href: string }[];
+}
+
+const BETHLEHEM: MarketConfig = {
+  regionSlug: 'capital-district',
+  marketId: 'bethlehem',
+  name: 'Bethlehem',
+  state: 'NY',
+  timezone: 'America/New_York',
+  canonicalPath: '/',
+  aliasPaths: [],
+  townSlugs: ['delmar', 'bethlehem', 'delmar-bethlehem', 'slingerlands'],
+  submarkets: [
+    { slug: 'delmar', name: 'Delmar', cities: ['Delmar'], center: { lat: 42.622, lng: -73.8326 } },
+    {
+      slug: 'elsmere', name: 'Elsmere', street: 'Elsmere',
+      note: 'Elsmere businesses are filed under a Delmar mailing address. These are the records on Elsmere Avenue; others appear under Delmar.',
+      center: { lat: 42.6262, lng: -73.8129 },
+    },
+    { slug: 'glenmont', name: 'Glenmont', cities: ['Glenmont'], center: { lat: 42.5959, lng: -73.7743 } },
+    { slug: 'slingerlands', name: 'Slingerlands', cities: ['Slingerlands'], center: { lat: 42.6298, lng: -73.8651 } },
+    { slug: 'selkirk', name: 'Selkirk', cities: ['Selkirk'], center: { lat: 42.5373, lng: -73.8043 } },
+  ],
+  brand: {
+    siteName: 'Capital District Nest',
+    legalName: 'Capital District Nest LLC',
+    pin: 'Delmar, New York',
+    headline: 'Bethlehem Means Business.',
+    lede: 'Meet local founders. Discover companies and tools to grow your business.',
+    searchPlaceholder: 'Search companies, services and stories',
+  },
+  seo: {
+    title: 'Bethlehem Means Business — Local Companies, Owner Tools & Founder Stories | Capital District Nest',
+    description: 'Find Delmar, Elsmere, Glenmont, Slingerlands and Selkirk companies, claim your free business profile, and use owner tools built for the Town of Bethlehem, New York.',
+  },
+  features: { ownerTools: true, founderStories: true, radar: true, radarDelivery: false, advisoryDesk: true },
+  footerLinks: [
+    { label: 'CoachOneMedia.com', href: 'https://coachonemedia.com' },
+    { label: 'AnalyzeAnyProperty.com', href: 'https://analyzeanyproperty.com' },
+  ],
+};
+
+export const MARKETS: MarketConfig[] = [BETHLEHEM];
+export const DEFAULT_MARKET = BETHLEHEM;
+
+/** Resolve by alias/canonical path first, then fall back to the default market for the region. */
+export function resolveMarket(pathname = '/'): MarketConfig {
+  const path = pathname.replace(/\/+$/, '') || '/';
+  return MARKETS.find(m => m.canonicalPath !== '/' && (path === m.canonicalPath || m.aliasPaths.includes(path))) || DEFAULT_MARKET;
+}
+
+export const findSubmarket = (market: MarketConfig, slug?: string | null) =>
+  market.submarkets.find(s => s.slug === (slug || '').toLowerCase());
+
+/** Directory filter for a market or one of its hamlets; never widens beyond the municipality. */
+export function marketDirectoryFilter(market: MarketConfig, area?: string | null) {
+  const sub = findSubmarket(market, area);
+  return { townSlugs: market.townSlugs, cities: sub?.cities, street: sub?.street };
+}

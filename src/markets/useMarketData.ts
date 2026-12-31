@@ -1,0 +1,104 @@
+import { useQuery } from '@tanstack/react-query';
+import { supabase } from '@/integrations/supabase/client';
+import { businessDirectoryQuery } from '@/hooks/usePaginatedBusinesses';
+import { marketDirectoryFilter, type MarketConfig } from './config';
+
+export interface CompanyRow {
+  id: string; name: string; slug: string; city: string | null; town_name: string | null; category: string | null;
+  subcategory: string | null; address: string | null; phone: string | null; website: string | null; is_claimed: boolean; is_verified: boolean;
+}
+export const COMPANY_COLUMNS = 'id,name,slug,city,town_name,category,subcategory,address,phone,website,is_claimed,is_verified';
+export const COMPANY_PAGE_SIZE = 12;
+
+/** Market-scoped directory page: the shared query builder with the market's own town and hamlet scope. */
+export function useMarketCompanies(market: MarketConfig, q: string, area: string, page: number, size = COMPANY_PAGE_SIZE) {
+  return useQuery({
+    queryKey: ['market-companies', market.regionSlug, market.marketId, q, area, page, size],
+    queryFn: async () => {
+      const from = (page - 1) * size;
+      const { data, error, count } = await businessDirectoryQuery({ search: q, ...marketDirectoryFilter(market, area) }, COMPANY_COLUMNS, true, market.regionSlug, true).range(from, from + size - 1);
+      if (error) throw error;
+      return { rows: (data ?? []) as unknown as CompanyRow[], total: count ?? 0 };
+    },
+  });
+}
+
+/** A small daily-rotating window of real records, so the homepage never implies a ranking. */
+export function useDailyCompanies(market: MarketConfig, size = 6) {
+  return useQuery({
+    queryKey: ['market-daily-companies', market.regionSlug, market.marketId, size],
+    queryFn: async () => {
+      const filter = marketDirectoryFilter(market);
+      const head = await businessDirectoryQuery(filter, 'id', true, market.regionSlug, true).range(0, 0);
+      if (head.error) throw head.error;
+      const total = head.count ?? 0;
+      if (!total) return { rows: [] as CompanyRow[], total };
+      const pages = Math.max(1, Math.floor(total / size));
+      const day = Math.floor(Date.now() / 86400000);
+      const from = (day % pages) * size;
+      const { data, error } = await businessDirectoryQuery(filter, COMPANY_COLUMNS, false, market.regionSlug, true).range(from, from + size - 1);
+      if (error) throw error;
+      return { rows: (data ?? []) as unknown as CompanyRow[], total };
+    },
+    staleTime: 1000 * 60 * 30,
+  });
+}
+
+export interface PublishedStory { id: string; slug: string; headline: string; dek: string | null; body: string; business_name: string; founder_name: string | null; photo_url: string | null; photo_credit: string | null; published_at: string | null; }
+const STORY_COLUMNS = 'id,slug,headline,dek,body,business_name,founder_name,photo_url,photo_credit,published_at';
+
+export function useFounderStories(market: MarketConfig, search = '', limit = 24) {
+  return useQuery({
+    queryKey: ['founder-stories', market.regionSlug, search, limit],
+    queryFn: async () => {
+      let q = supabase.from('founder_story_publications').select(STORY_COLUMNS).eq('is_published', true).eq('region_slug', market.regionSlug);
+      const safe = search.replace(/[%,()]/g, ' ').trim();
+      if (safe.length >= 2) q = q.or(`headline.ilike.%${safe}%,business_name.ilike.%${safe}%,dek.ilike.%${safe}%`);
+      const { data, error } = await q.order('published_at', { ascending: false }).order('id').limit(limit);
+      if (error) throw error;
+      return (data ?? []) as PublishedStory[];
+    },
+  });
+}
+
+export function useFounderStory(slug?: string) {
+  return useQuery({
+    queryKey: ['founder-story', slug],
+    enabled: !!slug && /^[a-z0-9-]{1,120}$/.test(slug),
+    queryFn: async () => {
+      const { data, error } = await supabase.from('founder_story_publications').select(STORY_COLUMNS).eq('is_published', true).eq('slug', slug!).maybeSingle();
+      if (error) throw error;
+      return data as PublishedStory | null;
+    },
+  });
+}
+
+export interface InsightRow { id: string; headline: string; summary: string | null; category: string | null; town: string | null; source_name: string | null; source_article_url: string | null; published_at: string | null; }
+/** Approved, sourced, dated stories only: regional items or ones filed for this market's places. */
+export function useMarketInsights(market: MarketConfig, limit = 3) {
+  return useQuery({
+    queryKey: ['market-insights', market.regionSlug, market.marketId, limit],
+    queryFn: async () => {
+      const places = [market.name, ...market.submarkets.map(s => s.name)];
+      const { data, error } = await supabase.from('media_stories')
+        .select('id,headline,summary,category,town,source_name,source_article_url,published_at')
+        .eq('approved', true).not('published_at', 'is', null).not('source_article_url', 'is', null)
+        .or(`town.is.null,town.in.(${places.map(p => `"${p}"`).join(',')})`)
+        .order('published_at', { ascending: false }).order('id').limit(limit);
+      if (error) throw error;
+      return ((data ?? []) as InsightRow[]).filter(r => /^https:\/\//i.test(r.source_article_url || ''));
+    },
+  });
+}
+
+export function useFooterDisclosure(regionSlug: string) {
+  return useQuery({
+    queryKey: ['advisory-footer-disclosure', regionSlug],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('advisory_footer_disclosure', { _region: regionSlug });
+      if (error) return null;
+      return (data?.[0] ?? null) as { version: number; body: string } | null;
+    },
+    staleTime: 1000 * 60 * 30,
+  });
+}

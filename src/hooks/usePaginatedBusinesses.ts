@@ -144,6 +144,12 @@ export interface PaginatedBusinessOptions {
   hasPhone?: boolean;
   hasWebsite?: boolean;
   pageSize?: number;
+  /** Market scope: exact town slugs of one municipality (see src/markets/config). */
+  townSlugs?: string[];
+  /** Hamlet scope: exact `city` values inside the market. */
+  cities?: string[];
+  /** Hamlet scope for places without a postal city: street fragment matched on address. */
+  street?: string;
 }
 
 export const escapeIlike = (v: string) => v.replace(/[%,()]/g, " ").trim();
@@ -232,7 +238,7 @@ const expandSearchSynonyms = (raw: string): string[] => {
 
 /** Shared server query: homepage and /local keep identical keyword/alias semantics. */
 export function businessDirectoryQuery(opts: PaginatedBusinessOptions, columns = CARD_COLUMNS, countMode = true, region?: string, alphabetical = false) {
-  const {townSlug,search,category,directoryCategory,tier='all',hasPhone,hasWebsite}=opts;
+  const {townSlug,search,category,directoryCategory,tier='all',hasPhone,hasWebsite,townSlugs,cities,street}=opts;
     let q = supabase
       .from("businesses")
       .select(columns, countMode ? { count: "exact" } : undefined)
@@ -240,6 +246,10 @@ export function businessDirectoryQuery(opts: PaginatedBusinessOptions, columns =
 
     if (region) q=q.eq("region",region);
     if (townSlug && townSlug !== "capital-district") q = q.in("town_slug", equivalentFeedTowns(townSlug));
+
+    if (townSlugs?.length) q = q.in("town_slug", townSlugs);
+    if (cities?.length) q = q.in("city", cities);
+    if (street) { const safeStreet = escapeIlike(street); if (safeStreet) q = q.ilike("address", `%${safeStreet}%`); }
 
     if (category) {
       const safe = escapeIlike(category);

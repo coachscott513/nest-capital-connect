@@ -37,6 +37,7 @@ export type Database = {
           updated_at: string
           website_url: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           created_at?: string
@@ -83,6 +84,189 @@ export type Database = {
         }
         Relationships: []
       }
+      advisory_disclosures: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          body: string
+          created_at: string
+          id: string
+          is_active: boolean
+          placement: string
+          region_slug: string
+          updated_at: string
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          body: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          placement: string
+          region_slug: string
+          updated_at?: string
+          version: number
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          body?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          placement?: string
+          region_slug?: string
+          updated_at?: string
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "advisory_disclosures_region_slug_fkey"
+            columns: ["region_slug"]
+            isOneToOne: false
+            referencedRelation: "regions"
+            referencedColumns: ["slug"]
+          },
+        ]
+      }
+      advisory_providers: {
+        Row: {
+          agreement_signed_at: string | null
+          agreement_valid_until: string | null
+          approved_at: string | null
+          approved_by: string | null
+          broker_approved_at: string | null
+          created_at: string
+          display_name: string
+          firm_name: string
+          id: string
+          internal_notes: string | null
+          license_expires_on: string | null
+          license_number: string | null
+          license_state: string | null
+          license_verified_at: string | null
+          provider_type: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          agreement_signed_at?: string | null
+          agreement_valid_until?: string | null
+          approved_at?: string | null
+          approved_by?: string | null
+          broker_approved_at?: string | null
+          created_at?: string
+          display_name: string
+          firm_name: string
+          id?: string
+          internal_notes?: string | null
+          license_expires_on?: string | null
+          license_number?: string | null
+          license_state?: string | null
+          license_verified_at?: string | null
+          provider_type: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          agreement_signed_at?: string | null
+          agreement_valid_until?: string | null
+          approved_at?: string | null
+          approved_by?: string | null
+          broker_approved_at?: string | null
+          created_at?: string
+          display_name?: string
+          firm_name?: string
+          id?: string
+          internal_notes?: string | null
+          license_expires_on?: string | null
+          license_number?: string | null
+          license_state?: string | null
+          license_verified_at?: string | null
+          provider_type?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      advisory_routes: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          demo_only: boolean
+          destination_region_slug: string
+          id: string
+          intake_disclosure_id: string | null
+          is_active: boolean
+          provider_id: string
+          service_key: string
+          shared_fields: string[]
+          updated_at: string
+          valid_from: string | null
+          valid_until: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          demo_only?: boolean
+          destination_region_slug: string
+          id?: string
+          intake_disclosure_id?: string | null
+          is_active?: boolean
+          provider_id: string
+          service_key: string
+          shared_fields?: string[]
+          updated_at?: string
+          valid_from?: string | null
+          valid_until?: string | null
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          demo_only?: boolean
+          destination_region_slug?: string
+          id?: string
+          intake_disclosure_id?: string | null
+          is_active?: boolean
+          provider_id?: string
+          service_key?: string
+          shared_fields?: string[]
+          updated_at?: string
+          valid_from?: string | null
+          valid_until?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "advisory_routes_destination_region_slug_fkey"
+            columns: ["destination_region_slug"]
+            isOneToOne: false
+            referencedRelation: "regions"
+            referencedColumns: ["slug"]
+          },
+          {
+            foreignKeyName: "advisory_routes_intake_disclosure_id_fkey"
+            columns: ["intake_disclosure_id"]
+            isOneToOne: false
+            referencedRelation: "advisory_disclosures"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "advisory_routes_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "advisory_providers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       analyzer_leads: {
         Row: {
           asking_price: number | null
@@ -118,6 +302,7 @@ export type Database = {
           utm_medium: string | null
           utm_source: string | null
         }
+        ComputedFields: never
         Insert: {
           asking_price?: number | null
           branding_brokerage?: string | null
@@ -203,6 +388,7 @@ export type Database = {
           window_end: string
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           business_slug?: string | null
@@ -308,6 +494,7 @@ export type Database = {
           town_slug: string | null
           url: string
         }
+        ComputedFields: never
         Insert: {
           average_position?: number | null
           business_id?: string | null
@@ -415,6 +602,7 @@ export type Database = {
           hits: number
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           expires_at?: string
           fingerprint: string
@@ -460,6 +648,7 @@ export type Database = {
           town_slug: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           business_id?: string | null
@@ -575,7 +764,7 @@ export type Database = {
       business_applications: {
         Row: {
           address: string | null
-          badges: Json
+          badges: NonNullable<Json>
           business_name: string
           category: string | null
           contact_name: string | null
@@ -583,14 +772,14 @@ export type Database = {
           editorial_notes: string | null
           email: string
           facebook: string | null
-          features: Json
+          features: NonNullable<Json>
           first_timer: string | null
           hours: string | null
           id: string
           instagram: string | null
           known_for: string | null
           logo_url: string | null
-          media: Json
+          media: NonNullable<Json>
           own_words: string | null
           phone: string | null
           photos: string[]
@@ -601,19 +790,20 @@ export type Database = {
           seasonal: string | null
           selected_plan_key: string | null
           sms_consent: boolean
-          social: Json
+          social: NonNullable<Json>
           status: string
           story_origin: string | null
           submitted_by: string | null
-          team: Json
+          team: NonNullable<Json>
           town: string | null
           updated_at: string
           video_url: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
-          badges?: Json
+          badges?: NonNullable<Json>
           business_name: string
           category?: string | null
           contact_name?: string | null
@@ -621,14 +811,14 @@ export type Database = {
           editorial_notes?: string | null
           email: string
           facebook?: string | null
-          features?: Json
+          features?: NonNullable<Json>
           first_timer?: string | null
           hours?: string | null
           id?: string
           instagram?: string | null
           known_for?: string | null
           logo_url?: string | null
-          media?: Json
+          media?: NonNullable<Json>
           own_words?: string | null
           phone?: string | null
           photos?: string[]
@@ -639,11 +829,11 @@ export type Database = {
           seasonal?: string | null
           selected_plan_key?: string | null
           sms_consent?: boolean
-          social?: Json
+          social?: NonNullable<Json>
           status?: string
           story_origin?: string | null
           submitted_by?: string | null
-          team?: Json
+          team?: NonNullable<Json>
           town?: string | null
           updated_at?: string
           video_url?: string | null
@@ -651,7 +841,7 @@ export type Database = {
         }
         Update: {
           address?: string | null
-          badges?: Json
+          badges?: NonNullable<Json>
           business_name?: string
           category?: string | null
           contact_name?: string | null
@@ -659,14 +849,14 @@ export type Database = {
           editorial_notes?: string | null
           email?: string
           facebook?: string | null
-          features?: Json
+          features?: NonNullable<Json>
           first_timer?: string | null
           hours?: string | null
           id?: string
           instagram?: string | null
           known_for?: string | null
           logo_url?: string | null
-          media?: Json
+          media?: NonNullable<Json>
           own_words?: string | null
           phone?: string | null
           photos?: string[]
@@ -677,11 +867,11 @@ export type Database = {
           seasonal?: string | null
           selected_plan_key?: string | null
           sms_consent?: boolean
-          social?: Json
+          social?: NonNullable<Json>
           status?: string
           story_origin?: string | null
           submitted_by?: string | null
-          team?: Json
+          team?: NonNullable<Json>
           town?: string | null
           updated_at?: string
           video_url?: string | null
@@ -689,21 +879,157 @@ export type Database = {
         }
         Relationships: []
       }
+      business_claim_requests: {
+        Row: {
+          attested_authority: boolean
+          authority_statement: string
+          business_id: string | null
+          business_name: string
+          category: string | null
+          city: string | null
+          contact_email: string
+          contact_name: string
+          contact_phone: string | null
+          created_at: string
+          id: string
+          location_note: string | null
+          region_slug: string
+          request_type: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          reviewer_notes: string | null
+          role_at_business: string
+          status: string
+          street_address: string | null
+          submarket_slug: string | null
+          submission_key: string
+          submitted_by: string | null
+          updated_at: string
+          website: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          attested_authority?: boolean
+          authority_statement: string
+          business_id?: string | null
+          business_name: string
+          category?: string | null
+          city?: string | null
+          contact_email: string
+          contact_name: string
+          contact_phone?: string | null
+          created_at?: string
+          id?: string
+          location_note?: string | null
+          region_slug?: string
+          request_type: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          reviewer_notes?: string | null
+          role_at_business: string
+          status?: string
+          street_address?: string | null
+          submarket_slug?: string | null
+          submission_key: string
+          submitted_by?: string | null
+          updated_at?: string
+          website?: string | null
+        }
+        Update: {
+          attested_authority?: boolean
+          authority_statement?: string
+          business_id?: string | null
+          business_name?: string
+          category?: string | null
+          city?: string | null
+          contact_email?: string
+          contact_name?: string
+          contact_phone?: string | null
+          created_at?: string
+          id?: string
+          location_note?: string | null
+          region_slug?: string
+          request_type?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          reviewer_notes?: string | null
+          role_at_business?: string
+          status?: string
+          street_address?: string | null
+          submarket_slug?: string | null
+          submission_key?: string
+          submitted_by?: string | null
+          updated_at?: string
+          website?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "business_claim_requests_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "business_billing"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "business_claim_requests_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "business_claim_requests_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "v_business_answerability_readiness"
+            referencedColumns: ["business_id"]
+          },
+          {
+            foreignKeyName: "business_claim_requests_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "v_business_cohorts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "business_claim_requests_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "v_preview_category_conflicts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "business_claim_requests_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "v_preview_poi_candidates"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "business_claim_requests_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "v_preview_town_mismatch"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       business_correction_audit: {
         Row: {
           action: string
           actor_id: string | null
           correction_id: string
           created_at: string
-          detail: Json
+          detail: NonNullable<Json>
           id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
           correction_id: string
           created_at?: string
-          detail?: Json
+          detail?: NonNullable<Json>
           id?: string
         }
         Update: {
@@ -711,7 +1037,7 @@ export type Database = {
           actor_id?: string | null
           correction_id?: string
           created_at?: string
-          detail?: Json
+          detail?: NonNullable<Json>
           id?: string
         }
         Relationships: [
@@ -745,6 +1071,7 @@ export type Database = {
           value_after: string | null
           value_before: string | null
         }
+        ComputedFields: never
         Insert: {
           batch_key?: string | null
           business_id: string
@@ -842,7 +1169,7 @@ export type Database = {
           confidence: number
           created_at: string
           duplicate_business_id: string | null
-          evidence: Json
+          evidence: NonNullable<Json>
           group_key: string
           id: string
           match_reason: string
@@ -851,11 +1178,12 @@ export type Database = {
           reviewer_id: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           confidence?: number
           created_at?: string
           duplicate_business_id?: string | null
-          evidence?: Json
+          evidence?: NonNullable<Json>
           group_key: string
           id?: string
           match_reason: string
@@ -868,7 +1196,7 @@ export type Database = {
           confidence?: number
           created_at?: string
           duplicate_business_id?: string | null
-          evidence?: Json
+          evidence?: NonNullable<Json>
           group_key?: string
           id?: string
           match_reason?: string
@@ -986,6 +1314,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1017,20 +1346,21 @@ export type Database = {
           created_at: string
           detail: string | null
           detected_by: string
-          evidence: Json
+          evidence: NonNullable<Json>
           id: string
           reason: string
           reviewed_at: string | null
           reviewer_id: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           confidence?: number
           created_at?: string
           detail?: string | null
           detected_by?: string
-          evidence?: Json
+          evidence?: NonNullable<Json>
           id?: string
           reason: string
           reviewed_at?: string | null
@@ -1043,7 +1373,7 @@ export type Database = {
           created_at?: string
           detail?: string | null
           detected_by?: string
-          evidence?: Json
+          evidence?: NonNullable<Json>
           id?: string
           reason?: string
           reviewed_at?: string | null
@@ -1122,6 +1452,7 @@ export type Database = {
           source_url: string | null
           state: string
         }
+        ComputedFields: never
         Insert: {
           asserted_at?: string
           asserted_by?: string | null
@@ -1233,6 +1564,7 @@ export type Database = {
           town_slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           business_name?: string | null
@@ -1407,6 +1739,7 @@ export type Database = {
           x_url: string | null
           zipcode: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           business_status?: string
@@ -1583,6 +1916,7 @@ export type Database = {
           mapped_by: string
           raw_category: string
         }
+        ComputedFields: never
         Insert: {
           approved?: boolean
           canonical_category: string
@@ -1625,6 +1959,7 @@ export type Database = {
           service_area: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           approved_by?: string | null
@@ -1682,6 +2017,7 @@ export type Database = {
           sms_consent: boolean
           strategy: string
         }
+        ComputedFields: never
         Insert: {
           agreed_to_updates?: boolean
           created_at?: string
@@ -1724,6 +2060,7 @@ export type Database = {
           window_end: string | null
           window_start: string | null
         }
+        ComputedFields: never
         Insert: {
           clicks?: number
           created_at?: string
@@ -1756,6 +2093,194 @@ export type Database = {
         }
         Relationships: []
       }
+      desk_inquiries: {
+        Row: {
+          accepted_offer_status: string | null
+          assigned_to: string | null
+          business_only: boolean | null
+          contact_channel: string
+          contact_name: string
+          contact_value: string
+          created_at: string
+          destination_place: string | null
+          destination_region_slug: string | null
+          home_region_slug: string
+          id: string
+          is_demo: boolean
+          kind: string
+          no_contact_at_business: boolean
+          representation_status: string | null
+          safe_time: string
+          safe_timezone: string
+          service_key: string | null
+          staff_notes: string | null
+          status: string
+          submission_key: string
+          submitted_by: string | null
+          summary: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_offer_status?: string | null
+          assigned_to?: string | null
+          business_only?: boolean | null
+          contact_channel: string
+          contact_name: string
+          contact_value: string
+          created_at?: string
+          destination_place?: string | null
+          destination_region_slug?: string | null
+          home_region_slug: string
+          id?: string
+          is_demo?: boolean
+          kind: string
+          no_contact_at_business?: boolean
+          representation_status?: string | null
+          safe_time: string
+          safe_timezone: string
+          service_key?: string | null
+          staff_notes?: string | null
+          status?: string
+          submission_key: string
+          submitted_by?: string | null
+          summary: string
+          updated_at?: string
+        }
+        Update: {
+          accepted_offer_status?: string | null
+          assigned_to?: string | null
+          business_only?: boolean | null
+          contact_channel?: string
+          contact_name?: string
+          contact_value?: string
+          created_at?: string
+          destination_place?: string | null
+          destination_region_slug?: string | null
+          home_region_slug?: string
+          id?: string
+          is_demo?: boolean
+          kind?: string
+          no_contact_at_business?: boolean
+          representation_status?: string | null
+          safe_time?: string
+          safe_timezone?: string
+          service_key?: string | null
+          staff_notes?: string | null
+          status?: string
+          submission_key?: string
+          submitted_by?: string | null
+          summary?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      desk_referral_consents: {
+        Row: {
+          consented_at: string
+          disclosure_id: string
+          disclosure_version: number
+          firm_name_shown: string
+          id: string
+          inquiry_id: string
+          provider_id: string
+          provider_name_shown: string
+          released_at: string | null
+          released_by: string | null
+          route_id: string
+          shared_fields: string[]
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          consented_at?: string
+          disclosure_id: string
+          disclosure_version: number
+          firm_name_shown: string
+          id?: string
+          inquiry_id: string
+          provider_id: string
+          provider_name_shown: string
+          released_at?: string | null
+          released_by?: string | null
+          route_id: string
+          shared_fields: string[]
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          consented_at?: string
+          disclosure_id?: string
+          disclosure_version?: number
+          firm_name_shown?: string
+          id?: string
+          inquiry_id?: string
+          provider_id?: string
+          provider_name_shown?: string
+          released_at?: string | null
+          released_by?: string | null
+          route_id?: string
+          shared_fields?: string[]
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "desk_referral_consents_disclosure_id_fkey"
+            columns: ["disclosure_id"]
+            isOneToOne: false
+            referencedRelation: "advisory_disclosures"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "desk_referral_consents_inquiry_id_fkey"
+            columns: ["inquiry_id"]
+            isOneToOne: false
+            referencedRelation: "desk_inquiries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "desk_referral_consents_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "advisory_providers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "desk_referral_consents_route_id_fkey"
+            columns: ["route_id"]
+            isOneToOne: false
+            referencedRelation: "advisory_routes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      desk_staff: {
+        Row: {
+          added_by: string | null
+          can_view_all: boolean
+          created_at: string
+          is_active: boolean
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          added_by?: string | null
+          can_view_all?: boolean
+          created_at?: string
+          is_active?: boolean
+          user_id: string
+        }
+        Update: {
+          added_by?: string | null
+          can_view_all?: boolean
+          created_at?: string
+          is_active?: boolean
+          user_id?: string
+        }
+        Relationships: []
+      }
       engagement_event_types: {
         Row: {
           category: string | null
@@ -1764,6 +2289,7 @@ export type Database = {
           event_type: string
           is_active: boolean
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -1792,7 +2318,7 @@ export type Database = {
           event_type: string
           id: string
           internal_test: boolean
-          metadata: Json
+          metadata: NonNullable<Json>
           referrer: string | null
           referrer_host: string | null
           region_slug: string
@@ -1805,6 +2331,7 @@ export type Database = {
           traffic_source: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           browser_family?: string | null
           business_id?: string | null
@@ -1816,7 +2343,7 @@ export type Database = {
           event_type: string
           id?: string
           internal_test?: boolean
-          metadata?: Json
+          metadata?: NonNullable<Json>
           referrer?: string | null
           referrer_host?: string | null
           region_slug?: string
@@ -1840,7 +2367,7 @@ export type Database = {
           event_type?: string
           id?: string
           internal_test?: boolean
-          metadata?: Json
+          metadata?: NonNullable<Json>
           referrer?: string | null
           referrer_host?: string | null
           region_slug?: string
@@ -1920,6 +2447,7 @@ export type Database = {
           hits: number
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           bucket: string
           expires_at?: string
@@ -1935,6 +2463,192 @@ export type Database = {
           window_start?: string
         }
         Relationships: []
+      }
+      founder_story_publications: {
+        Row: {
+          body: string
+          business_name: string
+          created_at: string
+          created_by: string | null
+          dek: string | null
+          founder_name: string | null
+          headline: string
+          id: string
+          is_published: boolean
+          photo_credit: string | null
+          photo_url: string | null
+          published_at: string | null
+          region_slug: string
+          slug: string
+          submarket_slug: string | null
+          submission_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          business_name: string
+          created_at?: string
+          created_by?: string | null
+          dek?: string | null
+          founder_name?: string | null
+          headline: string
+          id?: string
+          is_published?: boolean
+          photo_credit?: string | null
+          photo_url?: string | null
+          published_at?: string | null
+          region_slug?: string
+          slug: string
+          submarket_slug?: string | null
+          submission_id: string
+          updated_at?: string
+        }
+        Update: {
+          body?: string
+          business_name?: string
+          created_at?: string
+          created_by?: string | null
+          dek?: string | null
+          founder_name?: string | null
+          headline?: string
+          id?: string
+          is_published?: boolean
+          photo_credit?: string | null
+          photo_url?: string | null
+          published_at?: string | null
+          region_slug?: string
+          slug?: string
+          submarket_slug?: string | null
+          submission_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "founder_story_publications_submission_id_fkey"
+            columns: ["submission_id"]
+            isOneToOne: true
+            referencedRelation: "founder_story_submissions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      founder_story_submissions: {
+        Row: {
+          answers: NonNullable<Json>
+          business_id: string | null
+          business_name: string
+          created_at: string
+          draft_for_owner: string | null
+          editor_notes: string | null
+          founder_name: string
+          founder_role: string
+          id: string
+          owner_final_approval: boolean
+          owner_final_approved_at: string | null
+          photo_note: string | null
+          photo_rights_confirmed: boolean
+          region_slug: string
+          reviewed_by: string | null
+          status: string
+          submarket_slug: string | null
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answers?: NonNullable<Json>
+          business_id?: string | null
+          business_name: string
+          created_at?: string
+          draft_for_owner?: string | null
+          editor_notes?: string | null
+          founder_name?: string
+          founder_role?: string
+          id?: string
+          owner_final_approval?: boolean
+          owner_final_approved_at?: string | null
+          photo_note?: string | null
+          photo_rights_confirmed?: boolean
+          region_slug?: string
+          reviewed_by?: string | null
+          status?: string
+          submarket_slug?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          answers?: NonNullable<Json>
+          business_id?: string | null
+          business_name?: string
+          created_at?: string
+          draft_for_owner?: string | null
+          editor_notes?: string | null
+          founder_name?: string
+          founder_role?: string
+          id?: string
+          owner_final_approval?: boolean
+          owner_final_approved_at?: string | null
+          photo_note?: string | null
+          photo_rights_confirmed?: boolean
+          region_slug?: string
+          reviewed_by?: string | null
+          status?: string
+          submarket_slug?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "founder_story_submissions_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "business_billing"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "founder_story_submissions_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "founder_story_submissions_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "v_business_answerability_readiness"
+            referencedColumns: ["business_id"]
+          },
+          {
+            foreignKeyName: "founder_story_submissions_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "v_business_cohorts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "founder_story_submissions_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "v_preview_category_conflicts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "founder_story_submissions_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "v_preview_poi_candidates"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "founder_story_submissions_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "v_preview_town_mismatch"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       high_yield_assets: {
         Row: {
@@ -1954,6 +2668,7 @@ export type Database = {
           units: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           cap_rate?: number | null
@@ -2003,6 +2718,7 @@ export type Database = {
           sms_consent: boolean
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -2044,6 +2760,7 @@ export type Database = {
           sms_consent: boolean
           source_page: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -2091,6 +2808,7 @@ export type Database = {
           sms_consent: boolean
           type: string
         }
+        ComputedFields: never
         Insert: {
           assigned_agent_id?: string | null
           bedrooms?: string | null
@@ -2147,6 +2865,7 @@ export type Database = {
           utm_source: string | null
           utm_term: string | null
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           campaign_id?: string | null
@@ -2283,6 +3002,7 @@ export type Database = {
           updated_at: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           active_count?: number
           brokerage_name?: string | null
@@ -2341,6 +3061,7 @@ export type Database = {
           towns: string[] | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active_count?: number
           agent_count?: number
@@ -2394,6 +3115,7 @@ export type Database = {
           town_slug: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           agent_slug?: string | null
           claimant_company?: string | null
@@ -2485,6 +3207,7 @@ export type Database = {
           year_built: number | null
           zipcode: string | null
         }
+        ComputedFields: never
         Insert: {
           address_slug?: string | null
           agency?: string | null
@@ -2600,6 +3323,7 @@ export type Database = {
           town_slug: string
           website_url: string | null
         }
+        ComputedFields: never
         Insert: {
           alpha_insight?: string | null
           business_logo_url?: string | null
@@ -2647,6 +3371,7 @@ export type Database = {
           town_name: string
           town_slug: string
         }
+        ComputedFields: never
         Insert: {
           address_to_analyze?: string | null
           buyer_type: string
@@ -2673,6 +3398,87 @@ export type Database = {
         }
         Relationships: []
       }
+      market_submarkets: {
+        Row: {
+          alias_paths: string[]
+          canonical_path: string | null
+          center_lat: number | null
+          center_lng: number | null
+          coverage_note: string | null
+          created_at: string
+          feature_flags: NonNullable<Json>
+          id: string
+          is_active: boolean
+          kind: string
+          match_cities: string[]
+          match_street: string | null
+          match_town_slugs: string[]
+          name: string
+          parent_slug: string | null
+          region_slug: string
+          slug: string
+          sort_order: number
+          state: string
+          timezone: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          alias_paths?: string[]
+          canonical_path?: string | null
+          center_lat?: number | null
+          center_lng?: number | null
+          coverage_note?: string | null
+          created_at?: string
+          feature_flags?: NonNullable<Json>
+          id?: string
+          is_active?: boolean
+          kind?: string
+          match_cities?: string[]
+          match_street?: string | null
+          match_town_slugs?: string[]
+          name: string
+          parent_slug?: string | null
+          region_slug: string
+          slug: string
+          sort_order?: number
+          state?: string
+          timezone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          alias_paths?: string[]
+          canonical_path?: string | null
+          center_lat?: number | null
+          center_lng?: number | null
+          coverage_note?: string | null
+          created_at?: string
+          feature_flags?: NonNullable<Json>
+          id?: string
+          is_active?: boolean
+          kind?: string
+          match_cities?: string[]
+          match_street?: string | null
+          match_town_slugs?: string[]
+          name?: string
+          parent_slug?: string | null
+          region_slug?: string
+          slug?: string
+          sort_order?: number
+          state?: string
+          timezone?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "market_submarkets_region_slug_fkey"
+            columns: ["region_slug"]
+            isOneToOne: false
+            referencedRelation: "regions"
+            referencedColumns: ["slug"]
+          },
+        ]
+      }
       media_stories: {
         Row: {
           approved: boolean
@@ -2693,6 +3499,7 @@ export type Database = {
           updated_at: string
           video_embed_url: string | null
         }
+        ComputedFields: never
         Insert: {
           approved?: boolean
           category: string
@@ -2745,6 +3552,7 @@ export type Database = {
           template: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -2794,6 +3602,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           business_name?: string | null
@@ -2885,6 +3694,37 @@ export type Database = {
           },
         ]
       }
+      owner_tool_results: {
+        Row: {
+          created_at: string
+          id: string
+          inputs: NonNullable<Json>
+          label: string
+          results: NonNullable<Json>
+          tool: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          inputs: NonNullable<Json>
+          label?: string
+          results: NonNullable<Json>
+          tool: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          inputs?: NonNullable<Json>
+          label?: string
+          results?: NonNullable<Json>
+          tool?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       partner_inquiries: {
         Row: {
           company: string | null
@@ -2904,6 +3744,7 @@ export type Database = {
           updated_at: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           company?: string | null
           created_at?: string
@@ -2962,6 +3803,7 @@ export type Database = {
           town_slug: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           badge_text?: string | null
           category?: string | null
@@ -3028,6 +3870,7 @@ export type Database = {
           project_type: Database["public"]["Enums"]["referral_project_type"]
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           client_name: string
           client_phone: string
@@ -3069,6 +3912,7 @@ export type Database = {
           purchased_at: string | null
           subscription_type: Database["public"]["Enums"]["partner_subscription_type"]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at?: string | null
@@ -3127,6 +3971,7 @@ export type Database = {
           updated_at: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           bio?: string | null
           brokerage_or_company?: string | null
@@ -3208,6 +4053,7 @@ export type Database = {
           year_built: number | null
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           address: string
           baths?: number | null
@@ -3296,6 +4142,7 @@ export type Database = {
           updated_at: string
           year_built: number | null
         }
+        ComputedFields: never
         Insert: {
           acres?: number | null
           address: string
@@ -3372,71 +4219,197 @@ export type Database = {
         }
         Relationships: []
       }
+      radar_items: {
+        Row: {
+          address: string | null
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          item_type: string
+          latitude: number
+          longitude: number
+          region_slug: string
+          source_authorized: boolean
+          source_date: string
+          source_name: string
+          source_url: string
+          status: string
+          summary: string | null
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string | null
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          item_type: string
+          latitude: number
+          longitude: number
+          region_slug?: string
+          source_authorized?: boolean
+          source_date: string
+          source_name: string
+          source_url: string
+          status?: string
+          summary?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          address?: string | null
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          item_type?: string
+          latitude?: number
+          longitude?: number
+          region_slug?: string
+          source_authorized?: boolean
+          source_date?: string
+          source_name?: string
+          source_url?: string
+          status?: string
+          summary?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      radar_subscriptions: {
+        Row: {
+          center_label: string
+          center_lat: number
+          center_lng: number
+          consented_at: string
+          created_at: string
+          delivery_day: string
+          id: string
+          radius_miles: number
+          region_slug: string
+          status: string
+          timezone: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          center_label: string
+          center_lat: number
+          center_lng: number
+          consented_at?: string
+          created_at?: string
+          delivery_day?: string
+          id?: string
+          radius_miles?: number
+          region_slug?: string
+          status?: string
+          timezone?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          center_label?: string
+          center_lat?: number
+          center_lng?: number
+          consented_at?: string
+          created_at?: string
+          delivery_day?: string
+          id?: string
+          radius_miles?: number
+          region_slug?: string
+          status?: string
+          timezone?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       regions: {
         Row: {
+          alias_paths: string[]
+          canonical_path: string
           created_at: string
           default_cta_href: string | null
           default_cta_label: string | null
           default_hero_subtitle: string | null
           default_hero_title: string | null
           domain: string | null
+          feature_flags: NonNullable<Json>
           font_family: string
           hero_image_url: string | null
           id: string
           launch_status: string
           logo_url: string | null
           name: string
-          partner_pricing: Json
+          partner_pricing: NonNullable<Json>
           primary_color: string
           realscout_id: string | null
           secondary_color: string
           slug: string
           sort_order: number
           tagline: string | null
+          timezone: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
+          alias_paths?: string[]
+          canonical_path?: string
           created_at?: string
           default_cta_href?: string | null
           default_cta_label?: string | null
           default_hero_subtitle?: string | null
           default_hero_title?: string | null
           domain?: string | null
+          feature_flags?: NonNullable<Json>
           font_family?: string
           hero_image_url?: string | null
           id?: string
           launch_status?: string
           logo_url?: string | null
           name: string
-          partner_pricing?: Json
+          partner_pricing?: NonNullable<Json>
           primary_color?: string
           realscout_id?: string | null
           secondary_color?: string
           slug: string
           sort_order?: number
           tagline?: string | null
+          timezone?: string
           updated_at?: string
         }
         Update: {
+          alias_paths?: string[]
+          canonical_path?: string
           created_at?: string
           default_cta_href?: string | null
           default_cta_label?: string | null
           default_hero_subtitle?: string | null
           default_hero_title?: string | null
           domain?: string | null
+          feature_flags?: NonNullable<Json>
           font_family?: string
           hero_image_url?: string | null
           id?: string
           launch_status?: string
           logo_url?: string | null
           name?: string
-          partner_pricing?: Json
+          partner_pricing?: NonNullable<Json>
           primary_color?: string
           realscout_id?: string | null
           secondary_color?: string
           slug?: string
           sort_order?: number
           tagline?: string | null
+          timezone?: string
           updated_at?: string
         }
         Relationships: []
@@ -3455,6 +4428,7 @@ export type Database = {
           rental_id: string | null
           sms_consent: boolean
         }
+        ComputedFields: never
         Insert: {
           annual_income: string
           created_at?: string
@@ -3518,6 +4492,7 @@ export type Database = {
           updated_at: string
           utilities_included: boolean | null
         }
+        ComputedFields: never
         Insert: {
           address: string
           available_date?: string | null
@@ -3598,6 +4573,7 @@ export type Database = {
           updated_at: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           allow_merge?: boolean
           allow_noindex?: boolean
@@ -3706,7 +4682,7 @@ export type Database = {
           annual_price_cents: number
           created_at: string
           description: string | null
-          features: Json
+          features: NonNullable<Json>
           id: string
           monthly_price_cents: number
           plan_key: string
@@ -3718,12 +4694,13 @@ export type Database = {
           stripe_product_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           annual_price_cents?: number
           created_at?: string
           description?: string | null
-          features?: Json
+          features?: NonNullable<Json>
           id?: string
           monthly_price_cents?: number
           plan_key: string
@@ -3740,7 +4717,7 @@ export type Database = {
           annual_price_cents?: number
           created_at?: string
           description?: string | null
-          features?: Json
+          features?: NonNullable<Json>
           id?: string
           monthly_price_cents?: number
           plan_key?: string
@@ -3779,6 +4756,7 @@ export type Database = {
           updated_at: string
           website_url: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           calendar_url?: string | null
@@ -3851,6 +4829,7 @@ export type Database = {
           updated_at: string
           venue_name: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           business_id?: string | null
@@ -3962,6 +4941,7 @@ export type Database = {
           x: number
           y: number
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -4009,6 +4989,7 @@ export type Database = {
           title: string
           town_slug: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           content?: string | null
@@ -4079,6 +5060,7 @@ export type Database = {
           town_slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active_listings?: number | null
           agent_search_url?: string | null
@@ -4189,6 +5171,7 @@ export type Database = {
           town_tier: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activity_score?: number | null
           county?: string | null
@@ -4247,6 +5230,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           campaign_id?: string | null
@@ -4346,6 +5330,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -4371,6 +5356,7 @@ export type Database = {
           subscription_current_period_end: string | null
           subscription_status: string | null
         }
+        ComputedFields: never
         Insert: {
           claimed_by_user_id?: string | null
           id?: string | null
@@ -4401,6 +5387,7 @@ export type Database = {
           town_slug: string | null
           zero_result_actions: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "engagement_events_business_id_fkey"
@@ -4467,6 +5454,7 @@ export type Database = {
           internal_test: boolean | null
           traffic_class: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_ask_nest_queue: {
@@ -4489,6 +5477,7 @@ export type Database = {
           town_slug: string | null
           unread: boolean | null
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           business_slug?: string | null
@@ -4558,6 +5547,7 @@ export type Database = {
           verification_status: string | null
           website_evidenced: boolean | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_business_cohorts: {
@@ -4575,6 +5565,7 @@ export type Database = {
           slug: string | null
           town_slug: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_business_field_evidence: {
@@ -4592,6 +5583,7 @@ export type Database = {
           source_count: number | null
           website_evidenced: boolean | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "business_sources_business_id_fkey"
@@ -4659,6 +5651,7 @@ export type Database = {
           verified_basic: number | null
           verified_records: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_data_health_summary: {
@@ -4683,6 +5676,7 @@ export type Database = {
           verified_basic: number | null
           with_provenance: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_demand_summary: {
@@ -4692,6 +5686,7 @@ export type Database = {
           events_28d: number | null
           traffic_source: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "engagement_events_event_type_fkey"
@@ -4714,6 +5709,7 @@ export type Database = {
           subcategory: string | null
           town_slug: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_preview_duplicates: {
@@ -4729,6 +5725,7 @@ export type Database = {
           slug: string | null
           town_slug: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_preview_poi_candidates: {
@@ -4745,6 +5742,7 @@ export type Database = {
           slug: string | null
           town_slug: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_preview_taxonomy_mapping: {
@@ -4758,6 +5756,7 @@ export type Database = {
           review_state: string | null
           source_category: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_preview_town_mismatch: {
@@ -4775,12 +5774,41 @@ export type Database = {
           town_name: string | null
           town_slug: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
     Functions: {
+      advisory_footer_disclosure: {
+        Args: { _region: string }
+        Returns: {
+          body: string
+          version: number
+        }[]
+      }
+      advisory_route_options: {
+        Args: { _destination_region: string; _service_key: string }
+        Returns: {
+          disclosure_body: string
+          disclosure_id: string
+          disclosure_version: number
+          firm_name: string
+          is_demo: boolean
+          license_number: string
+          license_state: string
+          provider_id: string
+          provider_name: string
+          route_id: string
+          shared_fields: string[]
+        }[]
+      }
       ask_nest_next_business_day: { Args: { _from?: string }; Returns: string }
-      claim_first_admin: { Args: never; Returns: string }
+      claim_first_admin: { Args: Record<PropertyKey, never>; Returns: string }
+      desk_access_level: { Args: Record<PropertyKey, never>; Returns: string }
+      desk_has_new_inquiry: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -4794,6 +5822,10 @@ export type Database = {
         Returns: boolean
       }
       purge_ask_nest_pii: { Args: { retention_days?: number }; Returns: number }
+      submit_desk_inquiry: {
+        Args: { _dry_run?: boolean; _payload: Json }
+        Returns: Json
+      }
     }
     Enums: {
       app_role: "admin" | "editor" | "user"
