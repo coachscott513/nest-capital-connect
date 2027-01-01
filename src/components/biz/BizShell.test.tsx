@@ -26,7 +26,7 @@ describe('business navigation', () => {
     // No residential promotion in the business navigation, and one exact label for the free claim.
     expect(all.map(l => l.to).join(' ')).not.toMatch(/home-search|\/homes|rentals|listings|owner-tools|planning/);
     expect(all.filter(l => l.to === '/claim-business').map(l => l.label)).toEqual(['Claim your free profile']);
-    expect(all.map(l => `${l.label} ${l.note || ''}`).join(' ')).not.toMatch(/radar|3-Mile|Room to grow|benchmark|Cash runway|Cost impact|Business News/i);
+    expect(all.map(l => `${l.label} ${l.note || ''}`).join(' ')).not.toMatch(/radar|3-Mile|Room to grow|benchmark|Cash runway|Cost impact|Business News|Never miss|in a minute/i);
   });
 
   it('opens one full-width panel per trigger and reports it with aria-expanded', () => {
@@ -37,7 +37,7 @@ describe('business navigation', () => {
     expect(planning).toHaveAttribute('aria-expanded', 'true');
     const panel = document.getElementById(planning.getAttribute('aria-controls')!)!;
     expect(panel).not.toHaveAttribute('hidden');
-    expect(within(panel).getByRole('link', { name: /Weekly specials/ })).toHaveAttribute('href', '/ai-for-business#specials');
+    expect(within(panel).getByRole('link', { name: /next special/ })).toHaveAttribute('href', '/ai-for-business#specials');
     fireEvent.click(trigger('Companies'));
     expect(planning).toHaveAttribute('aria-expanded', 'false');
     expect(trigger('Companies')).toHaveAttribute('aria-expanded', 'true');
@@ -66,7 +66,7 @@ describe('business navigation', () => {
     renderAt('/ai-for-business');
     const t = trigger('AI for Business');
     fireEvent.click(t);
-    fireEvent.click(within(document.getElementById(t.getAttribute('aria-controls')!)!).getByRole('link', { name: /Weekly specials/ }));
+    fireEvent.click(within(document.getElementById(t.getAttribute('aria-controls')!)!).getByRole('link', { name: /next special/ }));
     expect(screen.getByTestId('where')).toHaveTextContent('/ai-for-business#specials');
     expect(t).toHaveAttribute('aria-expanded', 'false');
   });

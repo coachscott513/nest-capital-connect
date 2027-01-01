@@ -39,11 +39,11 @@ export function bizNavGroups(market: MarketConfig): BizNavGroup[] {
   });
   groups.push({
     id: 'ai', label: 'AI for Business',
-    primary: { label: 'Practical AI for Business', to: '/ai-for-business', note: 'Short reads on follow-up, weekly updates and everyday admin.' },
-    sections: [{ heading: 'One-minute reads', links: [
-      { label: 'Never miss a customer inquiry', to: '/ai-for-business#inquiries', note: 'Draft a helpful reply, then approve it yourself.' },
-      { label: 'Weekly specials, ready in a minute', to: '/ai-for-business#specials', note: 'Turn a voice note or photo into a draft to review.' },
-      { label: 'Receipts and to-dos, in one place', to: '/ai-for-business#receipts', note: 'Capture, organize and choose what comes next.' },
+    primary: { label: 'Practical AI for Business', to: '/ai-for-business', note: 'Learn simple ways to follow up, share updates and clear everyday admin.' },
+    sections: [{ heading: 'Examples', links: [
+      { label: 'Follow up with confidence', to: '/ai-for-business#inquiries', note: 'Draft a helpful reply, then approve it yourself.' },
+      { label: 'Turn a quick note into your next special', to: '/ai-for-business#specials', note: 'Turn a voice note or photo into a draft to review.' },
+      { label: 'Keep the everyday details together', to: '/ai-for-business#receipts', note: 'Capture, organize and choose what comes next.' },
     ] }],
   });
   if (market.features.founderStories) groups.push({

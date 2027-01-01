@@ -1,6 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { canRunScrollStages, stageIndex, stageProgress } from '@/lib/scrollStages';
+import learn from '@/assets/biz/coach-gateway-learn.jpg.asset.json';
 import followUp from '@/assets/biz/coach-ai-follow-up.jpg.asset.json';
 import website from '@/assets/biz/coach-ai-website-updates.jpg.asset.json';
 import receipts from '@/assets/biz/coach-ai-receipts.jpg.asset.json';
@@ -9,30 +10,32 @@ import training from '@/assets/biz/coach-ai-team-training.jpg.asset.json';
 
 export const AI_PATH = '/ai-for-business';
 
+export const AI_LEARN = { title: 'Learn practical AI.', line: 'Lessons built on real work, taught by a coach.', photo: learn.url, w: 1536, h: 1024, focus: '40% 22%', focusSm: '45% center' } as const;
+
 /** Workflows Coach One Media can help set up. Editorial only: nothing here runs, sends or publishes anything. Photos are the original Coach One illustrations. */
 export const AI_STAGES = [
-  { no: '01', title: 'Customer follow-up', line: 'A missed call or message becomes a drafted reply, ready for you to read and approve.', photo: followUp.url, w: 1600, h: 900, focus: '40% center', focusSm: '22% center' },
-  { no: '02', title: 'Website updates & promotions', line: 'A quick note or photo becomes a draft update or special. You check the details, then post it.', photo: website.url, w: 800, h: 450, focus: '40% center', focusSm: '43% center' },
-  { no: '03', title: 'Receipts & admin', line: 'Snap a receipt and keep it with your notes, organized for you to review.', photo: receipts.url, w: 1600, h: 900, focus: '60% center', focusSm: '62% center' },
-  { no: '04', title: 'Daily tasks', line: 'One short list of what needs doing today, drawn from your own notes and reminders.', photo: tasks.url, w: 1600, h: 900, focus: '80% center', focusSm: '90% center' },
-  { no: '05', title: 'Team training', line: 'Hands-on sessions so you and your team can use these tools with confidence.', photo: training.url, w: 1600, h: 900, focus: '50% center', focusSm: '56% center' },
+  { no: '01', title: 'Customer follow-up', line: 'A missed call or message becomes a drafted reply for you to approve.', photo: followUp.url, w: 1600, h: 900, focus: '40% center', focusSm: '22% center' },
+  { no: '02', title: 'Website updates & promotions', line: 'A quick note or photo becomes a draft update or special.', photo: website.url, w: 800, h: 450, focus: '40% center', focusSm: '43% center' },
+  { no: '03', title: 'Receipts & admin', line: 'Snap a receipt and keep it with your notes, ready to review.', photo: receipts.url, w: 1600, h: 900, focus: '60% center', focusSm: '62% center' },
+  { no: '04', title: 'Daily tasks', line: 'One short list of what needs doing today.', photo: tasks.url, w: 1600, h: 900, focus: '80% center', focusSm: '90% center' },
+  { no: '05', title: 'Team training', line: 'Hands-on sessions for you and your team.', photo: training.url, w: 1600, h: 900, focus: '50% center', focusSm: '56% center' },
 ] as const;
 
+const SCENES = [AI_LEARN, ...AI_STAGES];
+
 /**
- * "AI for Business": one pinned photo scene whose five topics change as the visitor scrolls the page normally.
- * Nothing intercepts the wheel or moves focus. Without motion, on short screens, in print and at build time,
- * every topic is shown as plain text in one static scene.
+ * Homepage "AI for Business" entry: the Learn practical AI photo panel, then five topics that change inside the same
+ * panel as the visitor scrolls the page normally (no wheel interception, no autoplay, no moved focus).
+ * Without motion, on short screens, in print and at build time it is the photo panel plus a plain list of the topics.
  */
-export default function AiBusinessHero({ page = false }: { page?: boolean }) {
-  const Heading = page ? 'h1' : 'h2';
-  const Topic = page ? 'h2' : 'h3';
+export default function AiBusinessHero() {
   const ref = useRef<HTMLElement>(null);
   const [live, setLive] = useState(false);
   const [active, setActive] = useState(0);
 
   useLayoutEffect(() => {
     const motion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-    // Pinning needs overflow-x:clip on the page body (see biz.css); browsers without it get the static scene.
+    // Pinning needs overflow-x:clip on the page body (see biz.css); browsers without it get the static panel.
     const canPin = typeof CSS !== 'undefined' && !!CSS.supports?.('overflow-x', 'clip');
     const evaluate = () => setLive(canPin && canRunScrollStages({ reducedMotion: !!motion?.matches, viewportHeight: window.innerHeight, automated: navigator.webdriver === true }));
     evaluate();
@@ -57,7 +60,7 @@ export default function AiBusinessHero({ page = false }: { page?: boolean }) {
       if (!el || !scene) return;
       const rect = el.getBoundingClientRect();
       const pin = parseFloat(getComputedStyle(scene).top) || 0;
-      setActive(stageIndex(stageProgress(rect.top, rect.height, scene.offsetHeight, pin), AI_STAGES.length));
+      setActive(stageIndex(stageProgress(rect.top, rect.height, scene.offsetHeight, pin), SCENES.length));
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(measure); };
     measure();
@@ -66,41 +69,35 @@ export default function AiBusinessHero({ page = false }: { page?: boolean }) {
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); };
   }, [live]);
 
-  const toExamples = (e: MouseEvent) => {
-    const el = document.getElementById('examples');
-    if (!el) return;
-    e.preventDefault();
-    el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-    el.focus({ preventScroll: true });
-  };
-
+  const shown = live ? SCENES : [AI_LEARN];
   return (
-    <section ref={ref} className="bz-seq bz-on-dark" data-live={live || undefined} aria-labelledby="bz-ai-h" style={{ '--seq-n': AI_STAGES.length } as CSSProperties}>
+    <section ref={ref} className="bz-seq" data-live={live || undefined} aria-labelledby="bz-ai-h" style={{ '--seq-n': SCENES.length } as CSSProperties}>
       <div className="bz-seq-scene">
-        <div className="bz-seq-photos" aria-hidden="true">
-          {AI_STAGES.map((s, i) => (
-            <img key={s.no} className="bz-seq-photo" data-active={i === active || undefined} src={s.photo} alt="" width={s.w} height={s.h} decoding="async"
-              loading={page && i === 0 ? 'eager' : 'lazy'} style={{ '--focus': s.focus, '--focus-sm': s.focusSm } as CSSProperties} />
-          ))}
+        <div className="bz-gw bz-on-dark bz-seq-panel">
+          <div className="bz-seq-photos" aria-hidden="true">
+            {shown.map((s, i) => (
+              <img key={s.title} className="bz-gw-img bz-seq-photo" data-active={i === active || undefined} src={s.photo} alt="" width={s.w} height={s.h} decoding="async" loading="lazy"
+                style={{ '--focus': s.focus, '--focus-sm': s.focusSm } as CSSProperties} />
+            ))}
+          </div>
+          <p className="bz-gw-eyebrow">AI for Business</p>
+          <ol className="bz-seq-stack">
+            {shown.map((s, i) => (
+              <li key={s.title} data-active={i === active || undefined} data-past={i < active || undefined}>
+                {i === 0 ? <h2 id="bz-ai-h" className="bz-gw-h">{s.title}</h2> : <h3 className="bz-gw-h">{s.title}</h3>}
+                <p className="bz-gw-line">{s.line}</p>
+              </li>
+            ))}
+          </ol>
+          <Link className="bz-gw-go" to={AI_PATH}>Explore learning <span aria-hidden="true">→</span></Link>
+          {live && <ol className="bz-seq-progress" aria-hidden="true">{SCENES.map((s, i) => <li key={s.title} data-active={i === active || undefined} />)}</ol>}
         </div>
-        <Heading id="bz-ai-h" className="bz-seq-title">AI for Business.</Heading>
-        <p className="bz-seq-lede">Simple ways to follow up, share updates and clear everyday admin.</p>
-        <ol className="bz-seq-list">
-          {AI_STAGES.map((s, i) => (
-            <li key={s.no} data-active={i === active || undefined} data-past={i < active || undefined}>
-              <p className="bz-seq-no bz-num">{s.no}<span aria-hidden="true"> / 05</span></p>
-              <Topic className="bz-seq-name">{s.title}</Topic>
-              <p className="bz-seq-line">{s.line}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="bz-seq-note">Workflows Coach One Media can help set up. A person reviews every result. Photography is illustrative.</p>
-        {page
-          ? <a className="bz-pill" href="#examples" onClick={toExamples}>Explore practical AI</a>
-          : <Link className="bz-pill" to={AI_PATH}>Explore practical AI</Link>}
-        <ol className="bz-seq-progress bz-num" aria-hidden="true">
-          {AI_STAGES.map((s, i) => <li key={s.no} data-active={i === active || undefined}>{s.no}</li>)}
-        </ol>
+        {!live && (
+          <ol className="bz-seq-index">
+            {AI_STAGES.map(s => <li key={s.no}><p className="bz-seq-no bz-num">{s.no}</p><h3>{s.title}</h3><p>{s.line}</p></li>)}
+          </ol>
+        )}
+        <p className="bz-seq-note">Photography is illustrative.</p>
       </div>
     </section>
   );
