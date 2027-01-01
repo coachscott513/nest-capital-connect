@@ -38,4 +38,4 @@
 - `/companies/towns|:town[/all/:page]|:town/:category[/:page]` are static link hubs; `public/sitemap.xml` is an index.
 - `businesses.is_directory_visible`/`is_claimable` gate discovery and claims only, never robots/sitemaps; editions use `market_submarkets.edition_status`; waitlist signups only via `join_edition_waitlist`.
 - Public colour is monochrome (#111111/white, `.bz-link` secondary); no blue.
-- Home stages: identity band, hero, `WeeklyNest`, `CoachOneBanner`, editions; weekly rules pure in `src/lib/weeklyNest.ts`; region count via `businessDirectoryQuery`.
+- Home stages: identity, hero, `WeeklyNest`, `CoachOneBanner`, editions; weekly rules in `src/lib/weeklyNest.ts`; count via `businessDirectoryQuery`.
