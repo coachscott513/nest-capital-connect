@@ -535,10 +535,6 @@ html .bz .bz-assume .bz-input{min-height:44px;padding:8px 12px;font-variant-nume
 }
 
 /* ── Regional identity, This Week and Coach One (Jan 1, 2027) ─────────────────────────────────────────── */
-.bz-ident{background:var(--bz-stone);text-align:center;padding:16px 22px 15px}
-.bz-ident-name{font-family:var(--bz-display);font-size:clamp(20px,5.4vw,26px);line-height:1.15;font-weight:600;letter-spacing:-.02em}
-.bz-ident-tag{margin-top:3px;font-size:clamp(14px,3.9vw,17px);line-height:1.35;color:var(--bz-text);text-wrap:balance}
-.bz-ident-count{margin-top:4px;font-size:13px;color:var(--bz-soft)}
 
 .bz-week{background:#fff;text-align:center;padding:clamp(36px,5vw,56px) 22px clamp(32px,4.4vw,52px)}
 .bz-week:focus{outline:none}
@@ -593,9 +589,6 @@ html .bz .bz-assume .bz-input{min-height:44px;padding:8px 12px;font-variant-nume
 @media (max-width:834px){.bz-follow-row{grid-template-columns:minmax(0,1fr)}}
 
 /* AI for Business: the Coach One photo treatment with the training photo, plus three short reads. */
-.bz-coach-photo h1{margin-top:10px;max-width:64rem;font-size:clamp(2.6rem,7.6vw,6.6rem);line-height:1;letter-spacing:-.042em;font-weight:300;color:#fff;text-wrap:balance}
-.bz-ai-photo .bz-coach-image{object-position:40% 20%}
-@media (max-width:700px){.bz-ai-photo .bz-coach-image{object-position:45% center}}
 .bz-ai{padding-bottom:clamp(40px,6vw,72px)}
 .bz-ai:focus,.bz-ai-card:focus{outline:none}
 .bz-ai-grid{list-style:none;margin:0 auto;padding:0 22px;width:min(1180px,100%);display:grid;gap:var(--bz-gutter);grid-template-columns:minmax(0,1fr)}
@@ -622,3 +615,61 @@ html .bz .bz-assume .bz-input{min-height:44px;padding:8px 12px;font-variant-nume
 .bz-ai-close h2{max-width:20em;font-size:clamp(28px,6.4vw,48px);line-height:1.08;letter-spacing:-.03em;font-weight:300;color:var(--bz-ink);text-wrap:balance}
 .bz-ai-close h2 span{display:block}
 .bz-ai-close .bz-pill svg{width:16px;height:16px}
+
+/* Regional identity band: the Albany skyline in its natural cool tones under a slate overlay (Jan 1, 2027). */
+.bz-ident{position:relative;isolation:isolate;text-align:center;overflow:hidden;display:grid;align-content:center;justify-items:center;min-height:clamp(240px,24vw,320px);padding:44px 22px 40px;background:#1b2530;color:#fff}
+.bz-ident-photo{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 66%}
+.bz-ident::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,20,30,.62) 0%,rgba(12,20,30,.54) 45%,rgba(12,20,30,.74) 100%)}
+.bz-ident-name{font-size:clamp(34px,6.2vw,60px);line-height:1.02;font-weight:300;letter-spacing:-.04em;color:#fff;text-wrap:balance}
+.bz-ident-tag{margin-top:12px;max-width:34em;font-size:clamp(16px,2.1vw,21px);line-height:1.35;color:#fff;text-wrap:balance}
+.bz-ident-count{margin-top:10px;font-size:14px;color:rgba(255,255,255,.9)}
+.bz-ident-credit{position:absolute;right:12px;bottom:8px;font-size:11px;line-height:1.3;color:rgba(255,255,255,.78)}
+.bz-ident-credit a{color:inherit;text-decoration:underline}
+@media (max-width:700px){.bz-ident{padding:36px 22px 18px}.bz-ident-credit{position:static;margin-top:18px;text-align:center}}
+@media (forced-colors:active){.bz-ident{border-bottom:1px solid CanvasText}}
+
+/* AI for Business scroll sequence. Static by default (every topic listed); the pinned scene applies only on screens
+   tall enough, with motion allowed, once the script marks it live. Ordinary document scrolling throughout. */
+.bz-seq{position:relative;background:#10161e;color:#fff}
+.bz-seq-scene{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;min-height:clamp(560px,80svh,900px);padding:72px 24px 56px}
+.bz-seq-photos{position:absolute;inset:0;z-index:-2}
+.bz-seq-photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--focus,center);opacity:0}
+.bz-seq-photo[data-active]{opacity:1}
+@media (max-width:700px){.bz-seq-photo{object-position:var(--focus-sm,center)}}
+.bz-seq-scene::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,16,24,.5) 0%,rgba(10,16,24,.62) 35%,rgba(10,16,24,.84) 70%,rgba(10,16,24,.92) 100%)}
+.bz-seq-title{max-width:64rem;font-size:clamp(2.6rem,7.6vw,6.6rem);line-height:1;letter-spacing:-.042em;font-weight:300;color:#fff;text-wrap:balance}
+.bz-seq-lede{margin-top:20px;max-width:30em;font-size:clamp(17px,2vw,21px);line-height:1.35;color:#fff;text-wrap:balance}
+.bz-seq-list{list-style:none;margin:36px 0 0;padding:0;width:min(1180px,100%);display:grid;gap:0 24px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));text-align:left}
+.bz-seq-list li{padding:16px 0 18px;border-top:1px solid rgba(255,255,255,.28);min-width:0}
+.bz-seq-no{font-size:12px;font-weight:600;letter-spacing:.08em;color:rgba(255,255,255,.82)}
+.bz-seq-name{margin-top:6px;font-size:20px;line-height:1.2;letter-spacing:-.018em;font-weight:500;color:#fff;overflow-wrap:anywhere}
+.bz-seq-line{margin-top:6px;font-size:15px;line-height:1.45;color:rgba(255,255,255,.92)}
+.bz-seq-note{margin-top:20px;max-width:44em;font-size:13px;line-height:1.45;color:rgba(255,255,255,.82)}
+.bz-seq .bz-pill{margin-top:24px}
+.bz-seq-progress{display:none}
+@media screen and (prefers-reduced-motion:no-preference) and (min-height:560px){
+  .bz-seq[data-live]{height:calc(100svh + (var(--seq-n,5) - 1) * 52svh)}
+  .bz-seq[data-live] .bz-seq-scene{position:sticky;top:0;height:100svh;min-height:0;padding:28px 24px 26px}
+  .bz-seq[data-live] .bz-seq-scene::before{background:linear-gradient(180deg,rgba(10,16,24,.5) 0%,rgba(10,16,24,.3) 26%,rgba(10,16,24,.58) 52%,rgba(10,16,24,.86) 100%)}
+  .bz-seq[data-live] .bz-seq-photo{transition:opacity .8s ease}
+  .bz-seq[data-live] .bz-seq-title{font-size:clamp(17px,1.7vw,21px);line-height:1.2;letter-spacing:-.01em;font-weight:500;margin-bottom:auto}
+  .bz-seq[data-live] .bz-seq-lede{display:none}
+  .bz-seq[data-live] .bz-seq-list{margin-top:24px;width:100%;grid-template-columns:minmax(0,1fr);gap:0;text-align:center}
+  .bz-seq[data-live] .bz-seq-list li{grid-area:1/1;align-self:end;display:grid;justify-items:center;padding:0;border:0;opacity:0;transform:translateY(32px);transition:opacity .45s ease,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+  .bz-seq[data-live] .bz-seq-list li[data-past]{transform:translateY(-32px)}
+  .bz-seq[data-live] .bz-seq-list li[data-active]{opacity:1;transform:none;transition-delay:.12s;pointer-events:auto}
+  .bz-seq[data-live] .bz-seq-name{margin-top:12px;max-width:64rem;font-size:clamp(2.6rem,7.6vw,6.6rem);line-height:1;letter-spacing:-.042em;font-weight:300;text-wrap:balance}
+  .bz-seq[data-live] .bz-seq-line{margin-top:20px;max-width:30em;font-size:clamp(17px,2vw,21px);line-height:1.35;color:#fff;text-wrap:balance}
+  .bz-seq[data-live] .bz-seq-note{margin-top:18px}
+  .bz-seq[data-live] .bz-pill{margin-top:22px}
+  .bz-seq[data-live] .bz-seq-progress{list-style:none;margin:26px 0 0;padding:0;display:flex;gap:18px;font-size:12px;font-weight:600;letter-spacing:.08em}
+  .bz-seq[data-live] .bz-seq-progress li{padding-top:8px;min-width:30px;border-top:2px solid rgba(255,255,255,.32);color:rgba(255,255,255,.62);transition:color .3s ease,border-color .3s ease}
+  .bz-seq[data-live] .bz-seq-progress li[data-active]{color:#fff;border-top-color:#fff}
+}
+@media (max-width:700px){.bz-seq-scene{padding:56px 22px 44px}}
+@media (forced-colors:active){.bz-seq{border-block:1px solid CanvasText}}
+@media print{.bz-seq-photos,.bz-seq-scene::before{display:none}.bz-seq,.bz-seq *{color:#000 !important;background:none !important}}
+/* The site sets overflow-x:hidden on both html and body, which stops anything from pinning (the bar included).
+   While a live sequence is on the page, body clips instead so the scene can pin; the bar keeps scrolling away as it does everywhere else. */
+html.bz-seq-live body{overflow-x:clip}
+html.bz-seq-live .bz-header{position:relative}

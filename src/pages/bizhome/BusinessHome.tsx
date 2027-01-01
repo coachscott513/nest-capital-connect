@@ -74,10 +74,12 @@ export default function BusinessHome() {
       />
 
       <div className="bz-stages">
-        <section className="bz-ident" aria-label={market.brand.siteName}>
+        <section className="bz-ident bz-on-dark" aria-label={market.brand.siteName}>
+          <img className="bz-ident-photo" src={skyline.url} srcSet={`${skylineSmall.url} 640w, ${skyline.url} 1200w`} sizes="100vw" width={1200} height={750} alt="" decoding="async" />
           <p className="bz-ident-name">{market.brand.siteName}</p>
           <p className="bz-ident-tag">{market.brand.regionTagline}</p>
           {regionCount.isSuccess && regionCount.data > 0 && <p className="bz-ident-count bz-num">{regionCount.data.toLocaleString('en-US')} companies listed across the Capital Region</p>}
+          <p className="bz-ident-credit">Albany skyline: UpstateNYer (Matt H. Wade), <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, darkened</p>
         </section>
 
         <section className="bz-stage" aria-labelledby="bz-hero-h">
