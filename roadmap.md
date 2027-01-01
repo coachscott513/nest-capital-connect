@@ -16,4 +16,4 @@
 ## Homepage AI list removal
 - [x] Remove only homepage capability list, unused imports/styles; retain photo gateway and AI destination unchanged.
 - [x] Verified desktop/390/320 spacing, photo/link and unchanged destination; typecheck passed.
-- [ ] Final isolated production build running; no publication.
+- [x] Final isolated production build passed (exit 0, 3m20s); homepage capability text absent from static output. No publication.
