@@ -1,8 +1,9 @@
-import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, type MouseEvent } from 'react';
 import { useLocation } from 'react-router-dom';
 import SEOHead from '@/components/SEOHead';
 import BizShell from '@/components/biz/BizShell';
 import AiGateway from '@/components/biz/AiGateway';
+import AiTextReveal from '@/components/biz/AiTextReveal';
 import { AI_LEARN } from '@/components/biz/AiBusinessHero';
 import { COACH_ONE_URL } from '@/components/biz/CoachOneBanner';
 import { resolveMarket } from '@/markets/config';
@@ -61,23 +62,6 @@ const COACH_LINKS = [
 
 const NewTab = () => <><span aria-hidden="true">→</span><span className="bz-sr"> (opens coachonemedia.com in a new tab)</span></>;
 
-/** Gentle one-time reveal on ordinary scrolling. Content is fully visible without script, with reduced motion and at build time. */
-function Rise({ children, className = '', as: Tag = 'div', ...rest }: { children: ReactNode; className?: string; as?: 'div' | 'article' | 'li'; id?: string; tabIndex?: number }) {
-  const ref = useRef<HTMLElement>(null);
-  const [state, setState] = useState<'plain' | 'hidden' | 'shown'>('plain');
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === 'undefined' || navigator.webdriver === true || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
-    setState('hidden');
-    const io = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) { setState('shown'); io.disconnect(); } }, { rootMargin: '0px 0px -8% 0px' });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  const Any = Tag as 'div';
-  return <Any ref={ref as never} className={`bz-ai-rise ${className}`} data-rise={state === 'plain' ? undefined : state} {...rest}>{children}</Any>;
-}
-
 export default function AiForBusiness() {
   const { pathname, hash, key } = useLocation();
   const market = resolveMarket(pathname);
@@ -123,13 +107,13 @@ export default function AiForBusiness() {
 
         <section id="examples" tabIndex={-1} className="bz-ai-frame bz-ai-topics" aria-label="Practical AI examples">
           {AI_READS.map(r => (
-            <Rise as="article" key={r.id} id={r.id} tabIndex={-1} className="bz-ai-topic">
+            <article key={r.id} id={r.id} tabIndex={-1} className="bz-ai-topic">
               <div className={`bz-ai-media${'small' in r && r.small ? ' bz-ai-media-sm' : ''}`}>
                 <img src={r.photo} alt={r.alt} width={r.w} height={r.h} loading="lazy" decoding="async" style={{ objectPosition: r.focus }} />
               </div>
               <div className="bz-ai-copy">
-                <h2>{r.heading}</h2>
-                <p>{r.body}</p>
+                <AiTextReveal><h2>{r.heading}</h2>
+                <p>{r.body}</p></AiTextReveal>
                 <details className="bz-ai-flow">
                   <summary>See the workflow and sample prompt</summary>
                   <div className="bz-ai-flow-in">
@@ -139,22 +123,22 @@ export default function AiForBusiness() {
                   </div>
                 </details>
               </div>
-            </Rise>
+            </article>
           ))}
         </section>
 
         <section className="bz-ai-frame bz-ai-also" aria-labelledby="bz-ai-also-h">
-          <h2 id="bz-ai-also-h">And for the rest of the day.</h2>
+          <AiTextReveal className="bz-ai-section-title"><h2 id="bz-ai-also-h">And for the rest of the day.</h2></AiTextReveal>
           <div className="bz-ai-also-grid">
-            <Rise><AiGateway small photo={tasks.url} w={1600} h={900} focus="82% center" focusSm="88% center" level="h3" heading="Daily tasks"
-              alt="Illustration: a shop owner reading a handwritten list." line="Your notes and reminders, gathered into one short list of what needs doing today." /></Rise>
-            <Rise><AiGateway small photo={training.url} w={1600} h={900} focus="50% center" focusSm="56% center" level="h3" heading="Team training"
-              alt="Illustration: four colleagues talking around a table with a laptop." line="Hands-on sessions so you and your team can use these tools with confidence." /></Rise>
+            <AiGateway small photo={tasks.url} w={1600} h={900} focus="82% center" focusSm="88% center" level="h3" heading="Daily tasks"
+              alt="Illustration: a shop owner reading a handwritten list." line="Your notes and reminders, gathered into one short list of what needs doing today." />
+            <AiGateway small photo={training.url} w={1600} h={900} focus="50% center" focusSm="56% center" level="h3" heading="Team training"
+              alt="Illustration: four colleagues talking around a table with a laptop." line="Hands-on sessions so you and your team can use these tools with confidence." />
           </div>
         </section>
 
         <section className="bz-ai-frame bz-ai-next" aria-labelledby="bz-ai-next-h">
-          <h2 id="bz-ai-next-h">Keep going with Coach One Media.</h2>
+          <AiTextReveal className="bz-ai-section-title"><h2 id="bz-ai-next-h">Keep going with Coach One Media.</h2></AiTextReveal>
           <ul>
             {COACH_LINKS.map(l => (
               <li key={l.href}>

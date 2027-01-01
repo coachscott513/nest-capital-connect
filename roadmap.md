@@ -12,3 +12,9 @@
 - `/biz/the-perfect-blend-cafe` remains held for identity review; do not add a redirect without confirmation.
 - No boards unpublished; housing URLs, feeds, order, brokerage notices and billing preserved.
 - Publication, live-response verification and any Google/Bing activity are separate authorized steps; none performed here.
+
+## Final AI text refinement
+- [x] Preserve approved photo gateway; replace pinned/grid branches with native-scroll editorial text.
+- [x] Check tall/short/mobile/reduced motion, keyboard, anchors and redirects; save selected screenshots.
+- [x] Existing tests: 196/196; typecheck clean.
+- [ ] This revision’s isolated production build is running; commit without publishing.

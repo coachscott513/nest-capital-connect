@@ -238,6 +238,9 @@ export default defineConfig(({ mode }) => ({
             ""
           );
 
+          // Text is fully legible in static HTML; the client re-enables native-scroll enhancement after mounting.
+          renderedRoute.html = renderedRoute.html.replace(/ data-text-enhanced="true"/g, "");
+
           const route = renderedRoute.route;
 
           // Drop a stray homepage canonical that survived on a non-home route.
