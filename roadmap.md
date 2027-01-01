@@ -17,4 +17,4 @@
 - [x] Preserve approved photo gateway; replace pinned/grid branches with native-scroll editorial text.
 - [x] Check tall/short/mobile/reduced motion, keyboard, anchors and redirects; save selected screenshots.
 - [x] Existing tests: 196/196; typecheck clean.
-- [ ] This revision’s isolated production build is running; commit without publishing.
+- [x] This revision’s isolated production build completed successfully (exit 0, 3m25s); all five capabilities in static HTML, no obsolete grid/pinning branches. Saved without publishing.
