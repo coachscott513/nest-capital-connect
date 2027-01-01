@@ -19,10 +19,11 @@ describe('weekly dates', () => {
     expect(isCurrentSpecial(special({ is_active: false }), '2027-01-05')).toBe(false);
     expect(isCurrentSpecial(special({ start_date: null }), '2027-01-05')).toBe(false);
   });
-  it('features an offer with no end date for seven days after it starts', () => {
+  it('features undated offers on start day through day six, but not day seven', () => {
     const open = special({ start_date: '2027-01-01', end_date: null });
-    expect(isCurrentSpecial(open, '2027-01-08')).toBe(true);
-    expect(isCurrentSpecial(open, '2027-01-09')).toBe(false);
+    expect(isCurrentSpecial(open, '2027-01-01')).toBe(true);
+    expect(isCurrentSpecial(open, '2027-01-07')).toBe(true); // start + 6
+    expect(isCurrentSpecial(open, '2027-01-08')).toBe(false); // start + 7
     const item = buildWeeklyNest([open], [], ctx).specials[0];
     expect(item.meta).toEqual(['Example Cafe', 'Started Jan 1']);
   });
@@ -46,7 +47,9 @@ describe('weekly topics and geography', () => {
     const ok = (o: Partial<StoryRow>) => isLocalUpdate(story(o), now, TZ, ctx.places);
     expect(ok({})).toBe(true);
     expect(ok({ published_at: '2026-12-28T12:00:00Z' })).toBe(false);
-    expect(ok({ published_at: '2026-12-29T12:00:00Z' })).toBe(true);
+    expect(ok({ published_at: '2026-12-29T12:00:00Z' })).toBe(false); // today - 7
+    expect(ok({ published_at: '2026-12-30T12:00:00Z' })).toBe(true); // today - 6
+    expect(ok({ published_at: '2027-01-05T18:00:00Z' })).toBe(false); // future instant on today
     expect(ok({ published_at: '2027-01-06T12:00:00Z' })).toBe(false);
     expect(ok({ approved: false })).toBe(false);
     expect(ok({ town: null })).toBe(false);

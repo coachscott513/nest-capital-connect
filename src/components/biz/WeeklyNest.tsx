@@ -1,4 +1,5 @@
-import { Link, useSearchParams } from 'react-router-dom';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import * as Tabs from '@radix-ui/react-tabs';
 import type { MarketConfig } from '@/markets/config';
 import { useWeeklyNest } from '@/markets/useMarketData';
@@ -22,10 +23,9 @@ function Item({ item }: { item: WeeklyItem }) {
 
 /** Current, published items for the featured edition. Empty tabs say so; nothing is sampled or back-filled. */
 export default function WeeklyNest({ market }: { market: MarketConfig }) {
-  const [params, setParams] = useSearchParams();
-  const tab = isTab(params.get('week')) ? (params.get('week') as WeeklyTab) : 'specials';
+  const [tab, setTab] = useState<WeeklyTab>('specials');
   const week = useWeeklyNest(market);
-  const select = (value: string) => setParams(prev => { const next = new URLSearchParams(prev); if (value === 'specials') next.delete('week'); else next.set('week', value); return next; }, { replace: true, preventScrollReset: true });
+  const select = (value: string) => { if (isTab(value)) setTab(value); };
 
   return (
     <section id="this-week" className="bz-week" tabIndex={-1} aria-labelledby="bz-week-h">

@@ -4,11 +4,11 @@
  */
 export type WeeklyTab = 'specials' | 'sales' | 'updates';
 export const WEEKLY_TABS: { id: WeeklyTab; label: string; empty: (place: string) => string }[] = [
-  { id: 'specials', label: 'Specials & Menu Drops', empty: p => `No current specials or menu drops in ${p} this week.` },
-  { id: 'sales', label: 'Sales & Offers', empty: p => `No current sales or offers in ${p} this week.` },
-  { id: 'updates', label: 'Openings & Local Updates', empty: p => `No openings or local updates in ${p} in the last seven days.` },
+  { id: 'specials', label: 'Specials & Menu Drops', empty: p => `No current specials or menu drops posted for ${p}.` },
+  { id: 'sales', label: 'Sales & Offers', empty: p => `No current sales or offers posted for ${p}.` },
+  { id: 'updates', label: 'Openings & Local Updates', empty: p => `No openings or local updates posted for ${p} in the last seven days.` },
 ];
-/** An offer with no end date is featured for this many days after it starts. A display window, never an advertised expiry. */
+/** An offer with no end date is featured for this many calendar days, including its start day. A display window, never an advertised expiry. */
 export const UNDATED_FEATURE_DAYS = 7;
 export const STORY_WINDOW_DAYS = 7;
 
@@ -55,7 +55,7 @@ export function isCurrentSpecial(row: SpecialRow, today: string): boolean {
   if (row.is_active !== true || !row.headline?.trim()) return false;
   if (!row.start_date || !DAY.test(row.start_date) || row.start_date > today) return false;
   if (row.end_date) return DAY.test(row.end_date) && row.end_date >= today;
-  return today <= addDays(row.start_date, UNDATED_FEATURE_DAYS);
+  return today <= addDays(row.start_date, UNDATED_FEATURE_DAYS - 1);
 }
 
 const HIRING = /\b(now hiring|hiring|help wanted|job openings?|careers?|jobs?)\b/i;
@@ -75,7 +75,7 @@ export function isLocalUpdate(row: StoryRow, now: Date, timeZone: string, places
   if (row.approved !== true || !row.headline?.trim() || !row.published_at) return false;
   const at = new Date(row.published_at);
   if (Number.isNaN(at.getTime()) || at.getTime() > now.getTime()) return false;
-  if (calendarDay(at, timeZone) < addDays(calendarDay(now, timeZone), -STORY_WINDOW_DAYS)) return false;
+  if (calendarDay(at, timeZone) < addDays(calendarDay(now, timeZone), -(STORY_WINDOW_DAYS - 1))) return false;
   const town = (row.town || '').trim().toLowerCase();
   if (!town || !places.some(p => p.toLowerCase() === town)) return false;
   if (!safeLink(row.source_article_url)?.external) return false;
