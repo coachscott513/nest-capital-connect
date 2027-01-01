@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { businessDirectoryQuery } from '@/hooks/usePaginatedBusinesses';
 import { marketDirectoryFilter, type Edition, type MarketConfig } from './config';
+import { buildWeeklyNest, calendarDay, STORY_WINDOW_DAYS, type SpecialRow, type StoryRow } from '@/lib/weeklyNest';
 
 export interface CompanyRow {
   id: string; name: string; slug: string; city: string | null; town_name: string | null; category: string | null;
@@ -128,4 +129,45 @@ export function useEditions(market: MarketConfig) {
     return [{ ...e, status: s === 'live' || s === 'upcoming' ? s : e.status }];
   });
   return { editions, upcoming: editions.filter(e => e.status === 'upcoming'), collecting: query.data?.collecting ?? true };
+}
+
+/** Eligible, directory-visible companies across the whole region, through the shared directory query. Omitted by callers when unavailable. */
+export function useRegionCompanyCount(market: MarketConfig) {
+  return useQuery({
+    queryKey: ['region-company-count', market.regionSlug],
+    staleTime: 1000 * 60 * 30,
+    queryFn: async () => {
+      const { count, error } = await businessDirectoryQuery({}, 'id', true, market.regionSlug, true).range(0, 0);
+      if (error) throw error;
+      return count ?? 0;
+    },
+  });
+}
+
+/** Published specials and approved local stories for the featured edition; selection rules live in `@/lib/weeklyNest`. */
+export function useWeeklyNest(market: MarketConfig) {
+  const today = calendarDay(new Date(), market.timezone);
+  return useQuery({
+    queryKey: ['weekly-nest', market.regionSlug, market.marketId, today],
+    staleTime: 1000 * 60 * 5,
+    queryFn: async () => {
+      const now = new Date();
+      const townSlugs = [...new Set([...market.townSlugs, ...market.submarkets.map(s => s.slug)])];
+      const places = [market.name, ...market.submarkets.map(s => s.name)];
+      const [specials, stories] = await Promise.all([
+        supabase.from('business_specials')
+          .select('id,headline,description,category,business_name,cta_label,cta_url,image_url,start_date,end_date,is_active,town_slug')
+          .eq('is_active', true).in('town_slug', townSlugs).lte('start_date', today).or(`end_date.gte.${today},end_date.is.null`)
+          .order('start_date', { ascending: false }).order('id').limit(60),
+        supabase.from('media_stories')
+          .select('id,headline,summary,category,town,source_name,source_article_url,published_at,approved')
+          .eq('approved', true).in('town', places).not('source_article_url', 'is', null)
+          .gte('published_at', new Date(now.getTime() - (STORY_WINDOW_DAYS + 2) * 86400000).toISOString()).lte('published_at', now.toISOString())
+          .order('published_at', { ascending: false }).order('id').limit(40),
+      ]);
+      if (specials.error) throw specials.error;
+      if (stories.error) throw stories.error;
+      return buildWeeklyNest((specials.data ?? []) as SpecialRow[], (stories.data ?? []) as StoryRow[], { now, timeZone: market.timezone, townSlugs, places });
+    },
+  });
 }

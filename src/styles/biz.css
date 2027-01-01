@@ -533,3 +533,52 @@ html .bz .bz-assume .bz-input{min-height:44px;padding:8px 12px;font-variant-nume
   .bz-pill,.bz-hub-pager span[aria-current]{border:1px solid ButtonText}
   .bz-gray img,.bz-stage-skyline img{filter:none}
 }
+
+/* ── Regional identity, This Week and Coach One (Jan 1, 2027) ─────────────────────────────────────────── */
+.bz-ident{background:var(--bz-stone);text-align:center;padding:16px 22px 15px}
+.bz-ident-name{font-family:var(--bz-display);font-size:clamp(20px,5.4vw,26px);line-height:1.15;font-weight:600;letter-spacing:-.02em}
+.bz-ident-tag{margin-top:3px;font-size:clamp(14px,3.9vw,17px);line-height:1.35;color:var(--bz-text);text-wrap:balance}
+.bz-ident-count{margin-top:4px;font-size:13px;color:var(--bz-soft)}
+
+.bz-week{background:#fff;text-align:center;padding:clamp(36px,5vw,56px) 22px clamp(32px,4.4vw,52px)}
+.bz-week:focus{outline:none}
+.bz-week h2{margin-top:6px;font-size:clamp(28px,7vw,40px);line-height:1.08;letter-spacing:-.02em;font-weight:600;text-wrap:balance}
+.bz-week-tabs{max-width:1024px;margin:20px auto 0}
+.bz-week-list{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--bz-stone);max-width:100%}
+.bz-week-tab{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--bz-ink);font-size:15px;letter-spacing:-.015em;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.bz-week-tab:hover{background:var(--bz-cool)}
+.bz-week-tab[data-state="active"]{background:var(--bz-accent);color:#fff;font-weight:600}
+.bz .bz-week-tab:focus-visible{border-radius:999px}
+.bz-week-n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:rgba(0,0,0,.08);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.bz-week-tab[data-state="active"] .bz-week-n{background:rgba(255,255,255,.22)}
+.bz-week-panel{margin-top:18px}
+.bz-week-panel[data-state="inactive"]{display:none}
+.bz .bz-week-panel:focus-visible{outline-offset:6px;border-radius:14px}
+.bz-week-note{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;max-width:760px;margin-inline:auto;padding:14px 18px;border-top:1px solid var(--bz-line);border-bottom:1px solid var(--bz-line);font-size:15px;line-height:1.45;color:var(--bz-text)}
+.bz-week-note .bz-text-link,.bz-week-note .bz-linkbtn{color:var(--bz-ink);font-weight:600;min-height:0;padding:0;font-size:inherit}
+.bz-week-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--bz-gutter);text-align:left}
+.bz-week-item{display:grid;align-content:start;gap:6px;padding:18px 20px 16px;background:var(--bz-stone);min-width:0}
+.bz-week-item img{display:block;width:calc(100% + 40px);max-width:none;margin:-18px -20px 8px;aspect-ratio:16/9;height:auto;object-fit:cover}
+.bz-week-item .bz-meta{font-size:13px;color:var(--bz-soft)}
+.bz-week-item h3{font-size:19px;line-height:1.22;letter-spacing:-.015em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bz-week-detail{font-size:15px;line-height:1.4;color:var(--bz-text);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bz-week-item .bz-text-link{justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--bz-ink);overflow-wrap:anywhere}
+@media (max-width:700px){
+  .bz-week-list{display:grid;width:100%;border-radius:18px}
+  .bz-week-tab{border-radius:14px;white-space:normal}
+  .bz .bz-week-tab:focus-visible{border-radius:14px}
+}
+
+.bz-coach{background:#111111;color:#fff;text-align:center;display:grid;justify-items:center;padding:clamp(56px,8vw,104px) 22px}
+.bz-coach-eyebrow{color:#a1a1a6;font-weight:600}
+.bz-coach h2{margin-top:10px;max-width:16em;font-size:clamp(28px,7.2vw,56px);line-height:1.08;letter-spacing:-.02em;font-weight:600;color:#fff;text-wrap:balance}
+.bz-coach-body{margin-top:12px;max-width:30em;font-size:clamp(17px,2vw,21px);line-height:1.35;color:#e3e3e6;text-wrap:balance}
+.bz-coach .bz-pill{margin-top:22px}
+.bz-coach-compact{max-width:680px;margin-top:16px;padding:26px 24px 24px;text-align:left;justify-items:start}
+.bz-coach-compact h2{font-size:clamp(22px,5.4vw,26px);line-height:1.15}
+.bz-coach-compact .bz-coach-body{font-size:16px;margin-top:8px}
+.bz-coach-compact .bz-pill{margin-top:16px}
+@media (forced-colors:active){.bz-week-tab[data-state="active"]{border:2px solid Highlight}.bz-coach{border-block:1px solid CanvasText}}
+/* Grid tracks may not grow to their widest child: at 320px the search field otherwise widened every stage past the screen. */
+.bz-stages{grid-template-columns:minmax(0,1fr)}
+@media (max-width:834px){.bz-follow-row{grid-template-columns:minmax(0,1fr)}}

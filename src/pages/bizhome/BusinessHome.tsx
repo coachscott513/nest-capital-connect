@@ -6,7 +6,9 @@ import BizShell, { AdvisoryCta } from '@/components/biz/BizShell';
 import CompanyList, { ART_NOTE } from '@/components/biz/CompanyList';
 import CategoryGallery from '@/components/biz/CategoryGallery';
 import { resolveMarket } from '@/markets/config';
-import { useDailyCompanies, useEditions, useFounderStories, useMarketInsights } from '@/markets/useMarketData';
+import { useDailyCompanies, useEditions, useFounderStories, useMarketInsights, useRegionCompanyCount } from '@/markets/useMarketData';
+import WeeklyNest from '@/components/biz/WeeklyNest';
+import CoachOneBanner from '@/components/biz/CoachOneBanner';
 import EditionWaitlistDialog, { EditionWaitlistForm } from '@/components/biz/EditionWaitlist';
 import skyline from '@/assets/home/albany-skyline-1200.webp.asset.json';
 import skylineSmall from '@/assets/home/albany-skyline-640.webp.asset.json';
@@ -25,6 +27,7 @@ export default function BusinessHome() {
   const companies = useDailyCompanies(market);
   const stories = useFounderStories(market, '', 1);
   const insights = useMarketInsights(market);
+  const regionCount = useRegionCompanyCount(market);
   const feature = stories.data?.[0];
   const { editions, upcoming, collecting } = useEditions(market);
   const [wait, setWait] = useState<{ open: boolean; city: string; opener: HTMLElement | null }>({ open: false, city: '', opener: null });
@@ -70,6 +73,12 @@ export default function BusinessHome() {
       />
 
       <div className="bz-stages">
+        <section className="bz-ident" aria-label={market.brand.siteName}>
+          <p className="bz-ident-name">{market.brand.siteName}</p>
+          <p className="bz-ident-tag">{market.brand.regionTagline}</p>
+          {regionCount.isSuccess && regionCount.data > 0 && <p className="bz-ident-count bz-num">{regionCount.data.toLocaleString('en-US')} companies listed across the Capital Region</p>}
+        </section>
+
         <section className="bz-stage" aria-labelledby="bz-hero-h">
           <div className="bz-stage-copy">
             <p className="bz-stage-eyebrow bz-caps">{market.brand.eyebrow}</p>
@@ -85,6 +94,9 @@ export default function BusinessHome() {
               alt="A shop doorway on a brick storefront along a tree-lined street. Illustrative photograph." {...{ fetchpriority: 'high' }} decoding="async" />
           </div>
         </section>
+
+        <WeeklyNest market={market} />
+        <CoachOneBanner />
 
         <section className="bz-stage bz-stage-black bz-on-dark bz-stage-editions" aria-labelledby="bz-editions-h">
           <div className="bz-stage-copy">

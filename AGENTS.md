@@ -31,10 +31,11 @@
 - Listings without their own media show category art from `src/lib/categoryArt.ts` (subcategory first, stable per id, neighbours de-duplicated, local images only, no other municipality's skyline) with empty alt and an "Images illustrate business categories." note; `hasRealBusinessMedia`, profile galleries and metadata never receive category art. `/local`, the dialog and `/biz` use `.nb-*` hooks in `src/styles/business-surface.css` so public-palette substring rules are never fought globally.
 
 - New claims use `submit_business_claim`; desk intake uses `private_desk_submit`, never general leads or outbound messaging. Database policies and triggers own authority review, owner-approved publications, designated/MFA desk access and destination routing; all public real-estate and radar delivery switches remain off until explicitly approved.
-- The grouped business menu is data in `src/components/biz/bizNav.ts` (existing routes only) and planning math stays pure in `src/lib/ownerTools.ts` with saved `break_even`/`cash_flow` records loading unchanged.
+- The business menu is data in `src/components/biz/bizNav.ts` (existing routes only); planning math stays pure in `src/lib/ownerTools.ts`, saved `break_even`/`cash_flow` records load unchanged.
 
-- `scripts/biz-rules.mjs` (pure; re-exported by `src/lib/bizRules.ts`) is the one source for profile eligibility, hubs, titles, descriptions, canonicals, LocalBusiness data and nearby links; prerender, sitemap, `BizPage` and `CompanyHub` all import it.
-- Build-written `/biz` and `/companies/*` head tags carry `data-biz-static` and are dropped only after an authoritative answer; `BizPage` loading/error states never set noindex or a not-found title.
-- `/companies/towns|:town[/all/:page]|:town/:category[/:page]` are Tier B static link hubs; `public/sitemap.xml` is an index (`sitemap-pages.xml` feeds Tier A).
-- `businesses.is_directory_visible`/`is_claimable` gate discovery and claims only, never robots or sitemaps; editions use `market_submarkets.edition_status`; waitlist signups go only through `join_edition_waitlist`.
-- Public colour is monochrome (#111111 on light, white on dark, `.bz-link` secondary); no blue tokens.
+- `scripts/biz-rules.mjs` (pure; re-exported by `src/lib/bizRules.ts`) is the one source for profile eligibility, hubs, head tags, LocalBusiness data and nearby links for prerender, sitemap, `BizPage` and `CompanyHub`.
+- Build-written `/biz` and `/companies/*` head tags carry `data-biz-static`, dropped only after an authoritative answer; `BizPage` loading/error never sets noindex or a not-found title.
+- `/companies/towns|:town[/all/:page]|:town/:category[/:page]` are static link hubs; `public/sitemap.xml` is an index.
+- `businesses.is_directory_visible`/`is_claimable` gate discovery and claims only, never robots/sitemaps; editions use `market_submarkets.edition_status`; waitlist signups only via `join_edition_waitlist`.
+- Public colour is monochrome (#111111/white, `.bz-link` secondary); no blue.
+- Home stages: identity band, hero, `WeeklyNest`, `CoachOneBanner`, editions; weekly rules pure in `src/lib/weeklyNest.ts`; region count via `businessDirectoryQuery`.

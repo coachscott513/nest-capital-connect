@@ -45,7 +45,7 @@ export interface MarketConfig {
   submarkets: Submarket[];
   /** Editorial editions across the region, in display order. Changing a status never sends email or activates referrals. */
   editions: Edition[];
-  brand: { eyebrow: string } & { siteName: string; legalName: string; pin: string; headline: string; lede: string; searchPlaceholder: string };
+  brand: { eyebrow: string; regionTagline: string } & { siteName: string; legalName: string; pin: string; headline: string; lede: string; searchPlaceholder: string };
   seo: { title: string; description: string };
   /** Client-side presentation switches. Gated features are re-checked on the server. */
   features: { ownerTools: boolean; founderStories: boolean; radar: boolean; radarDelivery: boolean; advisoryDesk: boolean };
@@ -80,7 +80,8 @@ const BETHLEHEM: MarketConfig = {
     { slug: 'saratoga-springs', name: 'Saratoga Springs', status: 'upcoming', path: '/companies/saratoga-springs' },
   ],
   brand: {
-    eyebrow: 'Featured editorial edition',
+    eyebrow: 'Featured Edition 01 · Bethlehem',
+    regionTagline: 'The Capital Region’s Business, Deals & Growth Network',
     siteName: 'Capital District Nest',
     legalName: 'Capital District Nest LLC',
     pin: 'Delmar, New York',
@@ -89,8 +90,8 @@ const BETHLEHEM: MarketConfig = {
     searchPlaceholder: 'Search companies, services and stories',
   },
   seo: {
-    title: 'Bethlehem Means Business — Local Companies, Business Planning & Founder Stories | Capital District Nest',
-    description: 'Find Delmar, Elsmere, Glenmont, Slingerlands and Selkirk companies, claim your free business profile, and plan with cash-runway and cost tools for the Town of Bethlehem, New York.',
+    title: 'Capital District Nest — The Capital Region’s Business, Deals & Growth Network',
+    description: 'Capital District Nest is the Capital Region’s business, deals and growth network. Featured edition: Bethlehem Means Business. Find Delmar, Elsmere, Glenmont, Slingerlands and Selkirk companies, claim your free profile and plan with owner tools.',
   },
   features: { ownerTools: true, founderStories: true, radar: true, radarDelivery: false, advisoryDesk: true },
   footerLinks: [

@@ -8,6 +8,7 @@ import { businessDirectoryQuery, escapeIlike } from '@/hooks/usePaginatedBusines
 import { classifyClaimMatches, blocksNewListing } from '@/lib/claimMatching';
 import SEOHead from '@/components/SEOHead';
 import BizShell, { PageIntro } from '@/components/biz/BizShell';
+import CoachOneBanner from '@/components/biz/CoachOneBanner';
 
 interface Candidate { id: string; name: string; slug: string; address: string | null; city: string | null; town_slug: string | null; town_name: string | null; is_claimed: boolean; is_claimable: boolean; is_directory_visible: boolean; }
 const columns = 'id,name,slug,address,city,town_slug,town_name,is_claimed,is_claimable,is_directory_visible';
@@ -120,12 +121,13 @@ export default function FreeClaim() {
       <SEOHead title={`Claim Your Free Profile — Capital District Companies | ${market.brand.siteName}`} description="Free company profiles across the Capital Region. Find your business by name or street in Albany, Schenectady, Troy, Saratoga Springs, Bethlehem and every other listed town, request access, or add a new business free." canonical="https://www.capitaldistrictnest.com/claim-business" />
       <PageIntro eyebrow="Free across the Capital Region" title="Claim your free profile" lede="Find the right location, request access to a managed record, or add a missing business. No signup is needed to search. We confirm your connection to the business before any access changes." />
       <section className="bz-section" style={{ paddingTop: 12 }}><div className="bz-wrap">
-        {done ? (
+        {done ? (<>
           <div className="bz-panel" style={{ maxWidth: 680 }} role="status">
             <h2>Your request is saved for review.</h2><p style={{ marginTop: 14 }}>A reviewer will confirm your connection to the business before any profile access changes. Nothing has been published or changed yet, and no email has been sent.</p>
             <Link to="/companies" className="bz-pill" style={{ marginTop: 24 }}>Back to companies</Link>
           </div>
-        ) : <>
+          <CoachOneBanner compact id="claim-coach-h" />
+        </>) : <>
           {!selected && !newBusiness && <form className="bz-form bz-panel" onSubmit={look} aria-labelledby="claim-find-h">
             <h2 id="claim-find-h">{heading}</h2>
             <div className="bz-field"><label htmlFor="claim-find-name">Business name</label><input id="claim-find-name" className="bz-input" value={name} onChange={e => setName(e.target.value)} maxLength={200} autoComplete="organization" placeholder="Business name" /></div>
