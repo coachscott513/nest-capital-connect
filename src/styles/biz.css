@@ -618,14 +618,10 @@ html .bz .bz-assume .bz-input{min-height:44px;padding:8px 12px;font-variant-nume
 @media (min-width:768px){.bz-gw{min-height:34rem;padding:40px}.bz-gw-sm{min-height:24rem;padding:32px}}
 @media (forced-colors:active){.bz-gw{border:1px solid CanvasText}}
 
-/* One photographic entry and five spacious editorial text reveals, on every viewport. */
+/* Approved photographic homepage gateway. */
 .bz-seq{background:#fff;padding:12px 0 24px}
 .bz-seq-entry{width:min(1240px,100% - 24px);margin-inline:auto}
 .bz-seq-note{margin-top:10px;font-size:12px;line-height:1.4;color:var(--bz-soft)}
-.bz-seq-editorial{width:min(1000px,100% - 56px);margin-inline:auto;padding:clamp(40px,6vw,80px) 0}
-.bz-seq-topic{padding:clamp(40px,6vw,76px) 0;min-width:0}
-.bz-seq-topic h3{max-width:15em;font-size:clamp(30px,4.5vw,64px);font-weight:300;line-height:1.06;letter-spacing:-.035em;color:var(--bz-ink);text-wrap:balance}
-.bz-seq-topic p{margin-top:18px;max-width:32em;font-size:clamp(17px,1.65vw,21px);line-height:1.5;color:var(--bz-text)}
 .bz-text-reveal{--ai-text-progress:1}
 @media screen and (prefers-reduced-motion:no-preference){
   .bz-text-reveal[data-text-enhanced]>:is(h2,h3,p){transform:translateY(calc((1 - var(--ai-text-progress)) * 12px));opacity:calc(.46 + var(--ai-text-progress) * .54)}
