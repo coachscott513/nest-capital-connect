@@ -37,12 +37,13 @@ export function bizNavGroups(market: MarketConfig): BizNavGroup[] {
       { label: 'Nearby Property Updates', to: '/radar', note: 'Storefront and commercial building updates within three miles of an area.' },
     ] }] : [],
   });
-  if (market.features.ownerTools) groups.push({
-    id: 'planning', label: 'Owner Tools',
-    primary: { label: 'Business Planning', to: '/owner-tools', note: 'See how a change affects cash, costs and the sales you need.' },
-    sections: [{ heading: 'Tools', links: [
-      { label: 'Cash runway', to: '/owner-tools?view=cash-runway', note: 'Compare a baseline with a scenario, month by month.' },
-      { label: 'Cost impact', to: '/owner-tools?view=cost-impact', note: 'Extra orders needed to cover a new monthly cost.' },
+  groups.push({
+    id: 'ai', label: 'AI for Business',
+    primary: { label: 'Practical AI for Business', to: '/ai-for-business', note: 'Short reads on follow-up, weekly updates and everyday admin.' },
+    sections: [{ heading: 'One-minute reads', links: [
+      { label: 'Never miss a customer inquiry', to: '/ai-for-business#inquiries', note: 'Draft a helpful reply, then approve it yourself.' },
+      { label: 'Weekly specials, ready in a minute', to: '/ai-for-business#specials', note: 'Turn a voice note or photo into a draft to review.' },
+      { label: 'Receipts and to-dos, in one place', to: '/ai-for-business#receipts', note: 'Capture, organize and choose what comes next.' },
     ] }],
   });
   if (market.features.founderStories) groups.push({

@@ -31,7 +31,7 @@
 - Listings without their own media show category art from `src/lib/categoryArt.ts` (subcategory first, stable per id, neighbours de-duplicated, local images only, no other municipality's skyline) with empty alt and an "Images illustrate business categories." note; `hasRealBusinessMedia`, profile galleries and metadata never receive category art. `/local`, the dialog and `/biz` use `.nb-*` hooks in `src/styles/business-surface.css` so public-palette substring rules are never fought globally.
 
 - New claims use `submit_business_claim`; desk intake uses `private_desk_submit`, never general leads or outbound messaging. Database policies and triggers own authority review, owner-approved publications, designated/MFA desk access and destination routing; all public real-estate and radar delivery switches remain off until explicitly approved.
-- The business menu is data in `src/components/biz/bizNav.ts` (existing routes only); planning math stays pure in `src/lib/ownerTools.ts`, saved `break_even`/`cash_flow` records load unchanged.
+- The business menu is data in `src/components/biz/bizNav.ts` (existing routes only); editorial `/ai-for-business` replaces planning (`/owner-tools`, `/planning` redirect); `OwnerTools.tsx`, `src/lib/ownerTools.ts` and saved records stay, unrouted.
 
 - `scripts/biz-rules.mjs` (pure; re-exported by `src/lib/bizRules.ts`) is the one source for profile eligibility, hubs, head tags, LocalBusiness data and nearby links for prerender, sitemap, `BizPage` and `CompanyHub`.
 - Build-written `/biz` and `/companies/*` head tags carry `data-biz-static`, dropped only after an authoritative answer; `BizPage` loading/error never sets noindex or a not-found title.

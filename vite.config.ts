@@ -10,7 +10,7 @@ import fs from "fs";
 // are excluded — they need a build-time data fetch (separate task).
 const PRERENDER_ROUTES = [
   "/",
-  "/companies", "/owner-tools", "/founder-stories", "/radar", "/advisory-desk", "/home-search",
+  "/companies", "/ai-for-business", "/founder-stories", "/radar", "/advisory-desk", "/home-search",
   "/analyze",
   "/analyze-any-property",
   "/analyze-any-deal",

@@ -21,7 +21,7 @@ import BusinessHome from "./pages/bizhome/BusinessHome";
 import Companies from "./pages/bizhome/Companies";
 import CompanyHub from "./pages/bizhome/CompanyHub";
 import FreeClaim from "./pages/bizhome/FreeClaim";
-import OwnerTools from "./pages/bizhome/OwnerTools";
+import AiForBusiness from "./pages/bizhome/AiForBusiness";
 import FounderStories, { FounderStory } from "./pages/bizhome/FounderStories";
 import ShareFounderStory from "./pages/bizhome/ShareFounderStory";
 import Radar from "./pages/bizhome/Radar";
@@ -404,7 +404,7 @@ const NotFoundOrLegacyTown = () => {
 // the existing single route-aware contact system and its analytics contracts.
 const RouteContactTools = () => {
   const { pathname } = useLocation();
-  if (/^\/(?:companies|owner-tools|founder-stories|radar|advisory-desk|claim-business|get-listed|local)(?:\/|$)/.test(pathname) || pathname === "/") return null;
+  if (/^\/(?:companies|ai-for-business|founder-stories|radar|advisory-desk|claim-business|get-listed|local)(?:\/|$)/.test(pathname) || pathname === "/") return null;
   return <><MobileCtaBar /><PropertyToolsDock /><FloatingLiveAgent /></>;
 };
 
@@ -438,7 +438,10 @@ const App = () => {
           <Route path="/companies/:town" element={<CompanyHub />} />
           <Route path="/companies/:town/:category" element={<CompanyHub />} />
           <Route path="/companies/:town/:category/:page" element={<CompanyHub />} />
-          <Route path="/owner-tools" element={<OwnerTools />} />
+          <Route path="/ai-for-business" element={<AiForBusiness />} />
+          {/* Retired planning tools: old and saved links lead to the AI for Business page. */}
+          <Route path="/owner-tools" element={<Navigate to="/ai-for-business" replace />} />
+          <Route path="/planning" element={<Navigate to="/ai-for-business" replace />} />
           <Route path="/founder-stories" element={<FounderStories />} />
           <Route path="/founder-stories/share" element={<ShareFounderStory />} />
           <Route path="/founder-stories/:slug" element={<FounderStory />} />

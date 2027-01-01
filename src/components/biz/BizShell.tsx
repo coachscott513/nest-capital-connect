@@ -120,7 +120,7 @@ export default function BizShell({ children, market = DEFAULT_MARKET }: Props) {
               {market.features.advisoryDesk && (
                 <div className="bz-panel-aside">
                   <h2>Private Advisory Desk</h2>
-                  <p>Media, technology and planning-tool questions, handled in confidence.</p>
+                  <p>Media, technology and practical AI questions, handled in confidence.</p>
                   <Link to="/advisory-desk" onClick={() => setOpenId(null)}>Speak privately <ArrowRight aria-hidden /></Link>
                 </div>
               )}
@@ -148,14 +148,14 @@ export default function BizShell({ children, market = DEFAULT_MARKET }: Props) {
           <a href={HOME_CONFIG.BROKERAGE_URL} target="_blank" rel="noopener noreferrer">Real estate brokerage: {HOME_CONFIG.BROKERAGE_NAME}</a>
         </nav>
         {disclosure?.body && <p className="bz-footer-note">{disclosure.body}</p>}
-        <p className="bz-footer-note">Business profiles, planning tools and founder stories are not real estate services. Photography on these pages is illustrative unless credited to a named business.</p>
+        <p className="bz-footer-note">Business profiles, AI guides and founder stories are not real estate services. Photography on these pages is illustrative unless credited to a named business.</p>
       </footer>
     </div>
   );
 }
 
 /** Institutional contact band used in place of any personal message button. */
-export const AdvisoryCta = ({ line = 'Media, technology and planning-tool questions, handled in confidence.' }: { line?: string }) => (
+export const AdvisoryCta = ({ line = 'Media, technology and practical AI questions, handled in confidence.' }: { line?: string }) => (
   <section className="bz-desk-band" aria-labelledby="bz-desk-band-h">
     <div className="bz-wrap bz-desk-band-in">
       <div><h2 id="bz-desk-band-h">Private Advisory Desk</h2><p>{line}</p></div>
@@ -168,8 +168,7 @@ export const AdvisoryCta = ({ line = 'Media, technology and planning-tool questi
 const MASTHEAD: [RegExp, { src: string; focus: string } | null][] = [
   [/^\/companies\/./, null],
   [/^\/companies/, CATEGORY_ART.mainStreetEvening],
-  [/^\/owner-tools/, CATEGORY_ART.meetingRoom],
-  [/^\/radar/, CATEGORY_ART.rooftopsAerial],
+    [/^\/radar/, CATEGORY_ART.rooftopsAerial],
   [/^\/founder-stories/, { src: bakery.url, focus: '70% 62%' }],
   [/^\/advisory-desk/, CATEGORY_ART.officeWindows],
   [/^\/(claim-business|get-listed)/, CATEGORY_ART.shopWindow],

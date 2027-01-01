@@ -19,25 +19,25 @@ const trigger = (name: string) => screen.getByRole('button', { name });
 describe('business navigation', () => {
   it('groups only existing destinations and names the property page plainly', () => {
     const groups = bizNavGroups(DEFAULT_MARKET);
-    expect(groups.map(g => g.label)).toEqual(['Companies', 'Insights', 'Owner Tools', 'Founder Stories']);
+    expect(groups.map(g => g.label)).toEqual(['Companies', 'Insights', 'AI for Business', 'Founder Stories']);
     const all = groups.flatMap(g => [g.primary, ...g.sections.flatMap(s => s.links)]);
     expect(all.find(l => l.to === '/radar')?.label).toBe('Nearby Property Updates');
-    expect(all.map(l => l.to)).toEqual(expect.arrayContaining(['/companies', '/claim-business', '/owner-tools?view=cash-runway', '/owner-tools?view=cost-impact', '/#insights', '/founder-stories', '/founder-stories/share', '/companies?area=delmar', '/companies/albany', '/local']));
+    expect(all.map(l => l.to)).toEqual(expect.arrayContaining(['/companies', '/claim-business', '/ai-for-business', '/ai-for-business#inquiries', '/ai-for-business#specials', '/ai-for-business#receipts', '/#insights', '/founder-stories', '/founder-stories/share', '/companies?area=delmar', '/companies/albany', '/local']));
     // No residential promotion in the business navigation, and one exact label for the free claim.
-    expect(all.map(l => l.to).join(' ')).not.toMatch(/home-search|\/homes|rentals|listings/);
+    expect(all.map(l => l.to).join(' ')).not.toMatch(/home-search|\/homes|rentals|listings|owner-tools|planning/);
     expect(all.filter(l => l.to === '/claim-business').map(l => l.label)).toEqual(['Claim your free profile']);
-    expect(all.map(l => `${l.label} ${l.note || ''}`).join(' ')).not.toMatch(/radar|3-Mile|Room to grow|benchmark/i);
+    expect(all.map(l => `${l.label} ${l.note || ''}`).join(' ')).not.toMatch(/radar|3-Mile|Room to grow|benchmark|Cash runway|Cost impact|Business News/i);
   });
 
   it('opens one full-width panel per trigger and reports it with aria-expanded', () => {
     renderAt();
-    const planning = trigger('Owner Tools');
+    const planning = trigger('AI for Business');
     expect(planning).toHaveAttribute('aria-expanded', 'false');
     fireEvent.click(planning);
     expect(planning).toHaveAttribute('aria-expanded', 'true');
     const panel = document.getElementById(planning.getAttribute('aria-controls')!)!;
     expect(panel).not.toHaveAttribute('hidden');
-    expect(within(panel).getByRole('link', { name: /Cost impact/ })).toHaveAttribute('href', '/owner-tools?view=cost-impact');
+    expect(within(panel).getByRole('link', { name: /Weekly specials/ })).toHaveAttribute('href', '/ai-for-business#specials');
     fireEvent.click(trigger('Companies'));
     expect(planning).toHaveAttribute('aria-expanded', 'false');
     expect(trigger('Companies')).toHaveAttribute('aria-expanded', 'true');
@@ -62,12 +62,12 @@ describe('business navigation', () => {
     expect(t).toHaveAttribute('aria-expanded', 'false');
   });
 
-  it('closes after following a link, including one that only changes the query', () => {
-    renderAt('/owner-tools');
-    const t = trigger('Owner Tools');
+  it('closes after following a link, including one that only changes the section', () => {
+    renderAt('/ai-for-business');
+    const t = trigger('AI for Business');
     fireEvent.click(t);
-    fireEvent.click(within(document.getElementById(t.getAttribute('aria-controls')!)!).getByRole('link', { name: /Cost impact/ }));
-    expect(screen.getByTestId('where')).toHaveTextContent('/owner-tools?view=cost-impact');
+    fireEvent.click(within(document.getElementById(t.getAttribute('aria-controls')!)!).getByRole('link', { name: /Weekly specials/ }));
+    expect(screen.getByTestId('where')).toHaveTextContent('/ai-for-business#specials');
     expect(t).toHaveAttribute('aria-expanded', 'false');
   });
 });

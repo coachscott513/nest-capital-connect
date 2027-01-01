@@ -591,3 +591,34 @@ html .bz .bz-assume .bz-input{min-height:44px;padding:8px 12px;font-variant-nume
 /* Grid tracks may not grow to their widest child: at 320px the search field otherwise widened every stage past the screen. */
 .bz-stages{grid-template-columns:minmax(0,1fr)}
 @media (max-width:834px){.bz-follow-row{grid-template-columns:minmax(0,1fr)}}
+
+/* AI for Business: the Coach One photo treatment with the training photo, plus three short reads. */
+.bz-coach-photo h1{margin-top:10px;max-width:64rem;font-size:clamp(2.6rem,7.6vw,6.6rem);line-height:1;letter-spacing:-.042em;font-weight:300;color:#fff;text-wrap:balance}
+.bz-ai-photo .bz-coach-image{object-position:40% 20%}
+@media (max-width:700px){.bz-ai-photo .bz-coach-image{object-position:45% center}}
+.bz-ai{padding-bottom:clamp(40px,6vw,72px)}
+.bz-ai:focus,.bz-ai-card:focus{outline:none}
+.bz-ai-grid{list-style:none;margin:0 auto;padding:0 22px;width:min(1180px,100%);display:grid;gap:var(--bz-gutter);grid-template-columns:minmax(0,1fr)}
+@media (min-width:960px){.bz-ai-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bz-ai-card{display:flex;flex-direction:column;gap:14px;padding:clamp(24px,2.6vw,32px);background:var(--bz-stone);border:1px solid var(--bz-line);border-radius:var(--bz-radius);min-width:0}
+.bz-ai-time{color:var(--bz-soft);font-weight:600}
+.bz-ai-card h3{font-size:clamp(22px,2.2vw,26px);line-height:1.15;letter-spacing:-.022em;font-weight:600;color:var(--bz-ink);text-wrap:balance}
+.bz-ai-intro{font-size:17px;line-height:1.45;color:var(--bz-text)}
+.bz-ai-steps{margin:0;padding:0;list-style:none;counter-reset:ai;display:grid;gap:10px}
+.bz-ai-steps li{counter-increment:ai;display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;font-size:16px;line-height:1.45;color:var(--bz-ink)}
+.bz-ai-steps li::before{content:counter(ai);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#111111;color:#fff;font-size:13px;font-weight:600}
+.bz-ai-prompt{margin-top:auto;padding:14px 16px;background:#fff;border:1px solid var(--bz-line);border-radius:12px;display:grid;gap:6px}
+.bz-ai-prompt p:first-child{color:var(--bz-soft);font-weight:600}
+.bz-ai-prompt p:last-child{font-size:15px;line-height:1.45;color:var(--bz-text)}
+.bz-ai-more{padding:clamp(40px,6vw,72px) 0;border-top:1px solid var(--bz-line)}
+.bz-ai-more h2{font-size:clamp(26px,3vw,32px);letter-spacing:-.02em;line-height:1.12;font-weight:600}
+.bz-ai-more ul{list-style:none;margin:18px 0 0;padding:0;display:grid}
+.bz-ai-more li{padding:16px 0;border-top:1px solid var(--bz-line)}
+.bz-ai-more a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:19px;font-weight:600;letter-spacing:-.015em;color:var(--bz-ink) !important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.bz-ai-more a:hover{text-decoration-thickness:2px}
+.bz-ai-more a svg{width:16px;height:16px;flex:none}
+.bz-ai-more li p{font-size:16px;line-height:1.45;color:var(--bz-text);max-width:44em}
+.bz-ai-close{background:var(--bz-stone);text-align:center;display:grid;justify-items:center;gap:24px;padding:clamp(56px,8vw,104px) 22px}
+.bz-ai-close h2{max-width:20em;font-size:clamp(28px,6.4vw,48px);line-height:1.08;letter-spacing:-.03em;font-weight:300;color:var(--bz-ink);text-wrap:balance}
+.bz-ai-close h2 span{display:block}
+.bz-ai-close .bz-pill svg{width:16px;height:16px}

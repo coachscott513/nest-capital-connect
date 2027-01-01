@@ -91,7 +91,7 @@ const BETHLEHEM: MarketConfig = {
   },
   seo: {
     title: 'Capital District Nest — The Capital Region’s Business, Deals & Growth Network',
-    description: 'Capital District Nest is the Capital Region’s business, deals and growth network. Featured edition: Bethlehem Means Business. Find Delmar, Elsmere, Glenmont, Slingerlands and Selkirk companies, claim your free profile and plan with owner tools.',
+    description: 'Capital District Nest is the Capital Region’s business, deals and growth network. Featured edition: Bethlehem Means Business. Find Delmar, Elsmere, Glenmont, Slingerlands and Selkirk companies, claim your free profile and explore practical AI for business.',
   },
   features: { ownerTools: true, founderStories: true, radar: true, radarDelivery: false, advisoryDesk: true },
   footerLinks: [

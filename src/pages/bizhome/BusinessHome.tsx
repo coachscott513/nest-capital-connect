@@ -9,6 +9,7 @@ import { resolveMarket } from '@/markets/config';
 import { useDailyCompanies, useEditions, useFounderStories, useMarketInsights, useRegionCompanyCount } from '@/markets/useMarketData';
 import WeeklyNest from '@/components/biz/WeeklyNest';
 import CoachOneBanner from '@/components/biz/CoachOneBanner';
+import AiBusinessHero from '@/components/biz/AiBusinessHero';
 import EditionWaitlistDialog, { EditionWaitlistForm } from '@/components/biz/EditionWaitlist';
 import skyline from '@/assets/home/albany-skyline-1200.webp.asset.json';
 import skylineSmall from '@/assets/home/albany-skyline-640.webp.asset.json';
@@ -173,36 +174,7 @@ export default function BusinessHome() {
           </div>
         </section>
 
-        <section className="bz-stage bz-stage-pale" aria-labelledby="bz-growth-h">
-          <div className="bz-stage-copy">
-            <p className="bz-stage-eyebrow">Owner Tools</p>
-            <h2 id="bz-growth-h">Business Planning</h2>
-            <p className="bz-stage-sub">See how a change affects cash, costs and the sales you need.</p>
-            <div className="bz-stage-actions">
-              <Link to="/owner-tools" className="bz-pill">Open planning tools</Link>
-              <Link to="/owner-tools?view=cost-impact" className="bz-link">Cost impact</Link>
-            </div>
-          </div>
-          {/* A drawing of the planning tool, not data: two paths from one starting point, no values. */}
-          <div className="bz-stage-media bz-stage-plan" aria-hidden="true">
-            <div className="bz-sheet">
-              <div className="bz-sheet-bar">
-                <div className="bz-sheet-tabs"><span>Cash runway</span><span>Cost impact</span></div>
-                <span className="bz-sheet-tag">Example scenario</span>
-              </div>
-              <svg viewBox="0 0 840 300" fill="none" focusable="false">
-                <defs><linearGradient id="bz-plan-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#111111" stopOpacity=".16" /><stop offset="1" stopColor="#111111" stopOpacity="0" /></linearGradient></defs>
-                <g stroke="#e8e8ed" strokeWidth="1"><path d="M40 40h780M40 100h780M40 160h780M40 220h780" /></g>
-                <path d="M40 250h780" stroke="#c7c7cc" strokeWidth="1" />
-                <path d="M40 170 C 200 150, 360 128, 520 104 S 760 66, 820 58 L820 250 L40 250Z" fill="url(#bz-plan-fill)" />
-                <path d="M40 170 C 220 164, 420 150, 820 132" stroke="#86868b" strokeWidth="2.5" strokeDasharray="6 7" strokeLinecap="round" />
-                <path d="M40 170 C 200 150, 360 128, 520 104 S 760 66, 820 58" stroke="#111111" strokeWidth="3.5" strokeLinecap="round" />
-                <circle cx="40" cy="170" r="6" fill="#1d1d1f" /><circle cx="820" cy="132" r="5" fill="#86868b" /><circle cx="820" cy="58" r="6.5" fill="#111111" />
-                <g fontFamily="inherit" fill="#6e6e73"><text x="806" y="156" textAnchor="end">Baseline</text><text x="806" y="42" textAnchor="end" fill="#111111" fontWeight="600">Scenario</text><text x="40" y="278">Today</text><text x="820" y="278" textAnchor="end">Month 12</text></g>
-              </svg>
-            </div>
-          </div>
-        </section>
+        <AiBusinessHero />
       </div>
 
       <section id="companies" tabIndex={-1} aria-labelledby="bz-companies-h">
